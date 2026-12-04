@@ -1,0 +1,475 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1.12in]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{booktabs}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\Span}{span}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\llim}{\liminf_{\substack{s\to\infty\\s\ {\rm odd}}}}
+
+\title[A lower bound for irrational odd zeta values]{A lower bound of order \(s^{2/3}/(\log s)^{1/3}\) for irrational odd zeta values}
+\author{JanaHesse580}
+\address{GitHub: \url{https://github.com/janahesse580-star}}
+\date{5 December 2026}
+\subjclass[2020]{11J72, 11M06, 11J13}
+\keywords{Odd zeta values, irrationality, auxiliary polynomials, Siegel's lemma, Casoratian}
+
+\begin{document}
+\begin{abstract}
+Let \(N_s\) be the number of irrational values among
+\(\zeta(3),\zeta(5),\ldots,\zeta(s)\) for odd \(s\). We prove
+\(\llim N_s(\log s)^{1/3}/s^{2/3}\ge 0.03964143\).
+We construct a separate low-height polynomial for each sampling denominator and impose pointwise cancellation of the irrational coordinates. A difference equation bounds the degree needed to find a nonzero linear form. Common zeros of its Casoratian coefficients lower this degree, and maximal-minor divisibility lowers the coefficient height. A dense family of composite denominators gives the stated order of growth.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Fischler, Lai, Sprang and Zudilin obtained the lower bound
+\((2\sqrt c-o(1))\sqrt{s\log\log s/\log s}\), where
+\(c=\zeta(2)\zeta(3)/\zeta(6)\), by combining elimination with Hankel determinants \cite{flssz}. Auxiliary forms constructed using Siegel's lemma also play a role in Fischler's work on linear independence \cite{fischler}.
+The present construction combines a common rational kernel with polynomial numerators that depend on the sampling denominator. We use a scalar difference equation to prove that a sufficiently low-degree test has a nonzero value.
+
+\begin{theorem}\label{thm:main}
+For the classical Riemann zeta function,
+\[
+ \llim\frac{N_s(\log s)^{1/3}}{s^{2/3}}\ge
+ \frac{3964143}{100000000}.
+\]
+\end{theorem}
+
+The prime-denominator case already gives a lower bound of order
+\(s^{2/3}/\log s\). The composite case requires a further rank estimate: when residue classes coincide, their polynomial profiles add, and some of the resulting profiles may vanish identically. We control the lost degree by combining the rank of the elimination matrix with the ranks of blocks indexed by large prime factors.
+
+All logarithms are natural. Throughout the proof the odd integer \(s\) and the finite denominator set are fixed while the even integer \(n\) tends to infinity. Estimates as \(s\to\infty\) are taken after those in \(n\). Constants denoted by \(O_s(1)\) may also depend on parameters fixed with \(s\), including any fixed common denominator of the rational zeta values.
+
+\section{The common kernel and integral linear forms}
+\label{sec:kernel}
+
+For a real or complex variable \(w\), let
+\((w)_j=w(w+1)\cdots(w+j-1)\). Use
+\[
+ R_n(t)=\frac{(n!)^s}{(t)_{n+1}^s},\qquad
+ \widehat R(x)=R_n(x-n/2),\qquad d_n=\operatorname{lcm}(1,\ldots,n).
+\]
+Since \(s\) is odd and \(n\) even, \(\widehat R\) is odd. For \(j=an+r\), \(0\le r<n\), set
+\[
+ V_j(x)=\binom{x+n/2}{n}^{a}\binom{x+n/2}{r},\qquad
+ E_j(x)=V_j(x)+V_j(-x)\quad (j\ {\rm even}).
+\]
+The \(V_j\) have distinct degrees and nonzero leading coefficients, and the even \(E_j\) give a triangular basis of the even polynomials.
+
+We allow two types of grid. A primitive grid for \(b\) consists of the fractions \(a/b\) in \((0,1]\) with \(\gcd(a,b)=1\). A full noninteger grid consists of \(a/b\) for \(1\le a<b\). We use the same type throughout a given denominator set \(\mathcal B\), write \(\Theta_b\) for its fractions, and put
+\[
+ J_i(b)=\sum_{d\mid b}\mu(d)(b/d)^i
+ \quad\text{or}\quad J_i(b)=b^i-1,
+\]
+respectively. In both cases the Hurwitz multiplication identity gives
+\(\sum_{\theta\in\Theta_b}\zeta(i,\theta)=J_i(b)\zeta(i)\) for \(i>1\).
+If a fraction \(\theta\) occurs in several grids, define its aggregate profile by
+\(P_\theta^\sharp=\sum_{b:\,\theta\in\Theta_b}P_b\).
+Let \(\mathcal I\) be a set of odd indices in \([3,s]\) containing all those with irrational zeta value. We require even polynomials \(P_b\) satisfying
+\begin{equation}
+ \sum_{b\in\mathcal B}J_i(b)P_b(x)=0\qquad(i\in\mathcal I).
+ \label{eq:pointwise}
+\end{equation}
+We also require \(P_\theta^\sharp(t+n/2)=0\) at \(t=-k+\theta\), \(1\le k\le n\), for all fractions \(\theta\ne1\). For a cutoff \(T=\tau n\) with \(\tau n\) integral, we impose the same zero condition at \(0<t=\nu+\theta\le T\), \(\nu\ge0\).
+
+Define, whenever the sum converges absolutely,
+\begin{equation}
+ \mathcal L(Q)=
+ \sum_{b\in\mathcal B}\sum_{\theta\in\Theta_b}\sum_{\nu\ge0}
+ R_n(t)P_b(t+n/2)\bigl(Q(t+n/2)+Q(-t-n/2)\bigr),\quad t=\nu+\theta .
+ \label{eq:functional}
+\end{equation}
+
+\begin{lemma}[Integerization]\label{lem:integer}
+Suppose the \(P_b\) are integral linear combinations of the \(E_{2h}\), \(2h\le D\), and satisfy \eqref{eq:pointwise} and the central zero conditions. There is a positive integer \(A_s\), independent of \(n\) and of the \(P_b\), such that
+\[
+ A_s d_n^s\mathcal L(V_j)\in\Z
+ \qquad \bigl(D+j\le(n+1)s-2\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+At an integer \(x_0\), the coefficient of \(z^h\) in a binomial block
+\(\binom{x_0+n/2+z}{r}\), \(r\le n\), becomes integral after multiplication by \(d_n^h\).
+Indeed, the numerator coefficient is a sum of products obtained by deleting \(h\) factors from \(r\) consecutive integers. For each prime power \(p^a\le r\), deletion loses at most \(h\) multiples. Comparing with \(r!\) proves the assertion. Products, integral translations and reflection preserve this property.
+
+Take partial fractions for each rational summand of \eqref{eq:functional} before sampling, and let \(a_{i,k}^{(b)}\) be its coefficient at \((t+k)^{-i}\).
+The regular factor of \(n!/(t)_{n+1}\) at \(-k\) has constant term
+\((-1)^k\binom nk\). In the local variable \(z=t+k\) its remaining factors are \((1+z/(h-k))^{-1}\), \(h\ne k\). Thus
+\(d_n^{s-i}a_{i,k}^{(b)}\) is integral. Reflection makes the sum of the coefficients for every even \(i\) vanish. The sum of the coefficients for \(i=1\) vanishes by the degree condition and the residue identity. In the series summation, the divergent common \(i=1\) tail therefore cancels; the finite displacement from shifting each summand remains rational.
+For odd \(i\ge3\) the coefficient of \(\zeta(i)\) is the sum of the \((-i)\)-order coefficients of the kernel times
+\((V_j(x)+V_j(-x))\sum_b J_i(b)P_b(x)\). It vanishes for \(i\in\mathcal I\).
+
+For the remaining rational heads, first group by \(\theta\). The contribution at a fixed head position is
+\(\sum_i a_{i,k}^{(\theta)}/(\ell+\theta)^i\), \(0\le\ell<k\), for the aggregate polynomial. For a prime \(p\), it is \(p\)-integral after multiplication by \(d_n^s\) if \(v_p(\ell+\theta)\le v_p(d_n)\). Otherwise \(\theta\ne1\), and the central zero condition gives value zero for the entire rational summand at \(t_0=-k+\ell+\theta\). One may replace its \(k\)-part by the negative sum of the other polar parts. For any \(h\ne k\), \(v_p(t_0+h)=v_p(h-k)\le v_p(d_n)\), so each replacement term is \(p\)-integral after multiplication by \(d_n^s\). Finally take \(A_s\) to clear the finitely many rational zeta values outside \(\mathcal I\).
+\end{proof}
+
+\section{A low-degree nonzero test}
+\label{sec:nonzero}
+
+Assume the \(P_b\) are not all zero. Put \(k=\dim_{\Q}\Span\{P_b\}\). For each grid let
+\[
+ f_b(z)=\sum_x\frac{\mu_b(x)}{z-x},
+ \qquad
+ \mu_b(x)=\operatorname{sgn}(x)\widehat R(x)
+\]
+on those points of the grid outside \([-n/2,n/2]\), and put \(\mu_b(x)=0\) at its other points. The grid on the line is \(\Z+\Theta_b\), which is stable under negation since \(n/2\) is an integer. Let
+\[
+ F(z)=\sum_{b,x}\frac{\mu_b(x)P_b(x)}{z-x}.
+\]
+Thus \(F\) is meromorphic with moments \(\mathcal L(x^j)\), and
+\(F=\sum_b P_b f_b+\Pi\) for some polynomial \(\Pi\), by the difference-quotient identity for \(P_b(z)-P_b(x)\). The degrees below ensure the convergences of these expressions.
+
+Write \(A(z)=(z+n/2+1)^s\) and \(B_*(z)=(z-n/2)^s\). The ratio of the common kernel satisfies
+\(A(z)\widehat R(z+1)=B_*(z)\widehat R(z)\).
+Consequently \(A(z)f_b(z+1)-B_*(z)f_b(z)\) is rational: after taking the respective coefficients \(A,B_*\) inside the Cauchy sums, the discrepancy of the shifted weights has finite support within distance one of the two endpoints. The difference quotients left over from this operation give polynomials. Choose one polynomial \(T_0\) cancelling every pole in these rational discrepancies. Its degree is bounded in terms of \(s,\mathcal B\), independently of \(n\). With \(K=|\mathcal B|\) define
+\[
+ H_j(z)=\prod_{\ell=0}^{j-1}\frac{B_*(z+\ell)}{A(z+\ell)},\qquad
+ T_0^*(z)=\prod_{\ell=0}^{K-1} A(z+\ell)B_*(z+\ell)T_0(z+\ell).
+\]
+Iteration gives \(f_b(z+j)=H_j(z)f_b(z)+r_{b,j}(z)\). For \(0\le j\le K\), both \(T_0^*/H_j\) and \(T_0^*r_{b,j}/H_j\) are polynomials, by the product definition and the first-order recurrence.
+
+Choose a polynomial basis \(S_1,\ldots,S_k\) for the span of the \(P_b\).
+The matrix \((S_i(z+j))_{0\le j<k,\,1\le i\le k}\) has nonzero determinant. To see this, change to a basis with distinct degrees and replace shift rows by successive finite differences. The leading determinant is the Vandermonde determinant of the degrees, expressed in the falling-factorial basis. Take the signed maximal minors \(q_j(z)\) of the matrix with rows \(0\le j\le k\), deleting row \(j\). Both end minors are nonzero and all have degree at most \(kD\). For any common divisor \(G(z)\) of all the \(q_j(z)\), put \(\widetilde q_j=q_j/G\). The relation
+\(\sum_{j=0}^k\widetilde q_j(z)P_b(z+j)=0\) holds for every \(b\). Hence
+\begin{equation}
+ \sum_{j=0}^k \widetilde q_j(z)\frac{T_0^*(z)}{H_j(z)}F(z+j)=C(z)
+ \label{eq:shift}
+\end{equation}
+for a polynomial \(C\), by substituting the expression for \(F\) in terms of the \(f_b\) and cancelling those functions.
+
+\begin{lemma}[Nonvanishing]\label{lem:nonzero}
+Suppose some aggregate profile \(P_\theta^\sharp\) is not identically zero. Let
+\[
+ d=kD-\deg G+\deg T_0^*.
+\]
+If \(D+d\le(n+1)s-2\), then \(\mathcal L(V_j)\ne0\) for some \(0\le j<d\).
+\end{lemma}
+
+\begin{proof}
+If \(C=0\), divide \eqref{eq:shift} by \(T_0^*(z)\widehat R(z)\). Since \(H_j=\widehat R(z+j)/\widehat R(z)\), the function \(Y=F/\widehat R\) satisfies the same homogeneous recurrence as the \(S_i\). Solve the first \(k\) shifted equations to express
+\(Y(z+j)=\sum_i h_i(z)S_i(z+j)\) for \(0\le j<k\), with meromorphic \(h_i\). The last cofactor is nonzero, so the recurrence extends the representation to \(j=k\). Comparing with the shifted system proves \(h_i(z+1)=h_i(z)\).
+
+On the orbit \(\Z+\theta\) of a nonzero aggregate profile, sufficiently far from the origin the shifted system is invertible and the shifts of \(Y\) have at most simple poles. Each \(h_i\) has at most a simple pole there. By periodicity its residue is constant on that orbit. It follows that the residues of \(Y\) along the orbit agree with a single polynomial in the pole position. Far to the right those residues equal \(P_\theta^\sharp(x)\); far to the left they equal \(-P_\theta^\sharp(x)\). Either identity holds at infinitely many positions, a contradiction.
+
+Thus \(C\ne0\). The moment condition makes the \(d\)-th absolute moment finite. If all moments of degrees \(0,\dots,d-1\) vanish, expansion of the Cauchy kernel with the remainder \(x^d/(z^d(z-x))\) gives \(F(iy+j)=O(|y|^{-d-1})\) for each fixed shift \(j\). All coefficients on the left of \eqref{eq:shift} have degree at most \(d\), contradicting the nonzero polynomial \(C\). Triangularity of the \(V_j\) proves the assertion.
+\end{proof}
+
+At any position \(x\) where one nonzero profile \(P_\theta^\sharp\) vanishes at \(x,x+1,\ldots,x+k\), every cofactor \(q_j(x)\) vanishes, since that profile supplies a nontrivial column relation. With the central and tail zeros imposed above, for each active noninteger fraction there are \((1+2\tau)n-k\) such positions, counting also the reflected tail. Distinct fractions give disjoint sets of positions. If integer fractions are also sampled, it suffices to omit them in this count.
+
+\section{Height and real size}
+\label{sec:height}
+
+Let \(u\) denote the dimension of the kernel of the coefficient matrix in \eqref{eq:pointwise}, and use a fixed integral basis of that rational kernel to write each profile as a combination of \(u\) unknown even polynomials.
+If there are at most \(F_n\) distinct scalar zero conditions after reflection, let
+\[
+ D=2\left\lceil(1+\eta)F_n/u\right\rceil,\qquad M=u(D/2+1),
+\]
+and use the \(E_{2h}\) through degree \(D\). Here \(\eta>0\) may depend on \(s\).
+For a point of reduced denominator \(d_0\), the multiplier
+\[
+ d_0^D\prod_{q\mid d_0,\ q\ {\rm prime}}q^{\lfloor D/(q-1)\rfloor}
+\]
+clears its row. For \(q\nmid d_0\), the numerator of each binomial block runs through a unit-step progression modulo \(q^a\), giving the needed factorial divisibility. For \(q\mid d_0\), the first factor clears the linear terms and the product clears the factorials.
+If \(b\le B\) for all selected denominators, this multiplier has logarithm at most \(D(\log B+o(\log B))\), uniformly in \(d_0\le B\) as \(B\to\infty\), since \(\sum_{q\mid d_0}\log q/(q-1)=o(\log B)\).
+On the root constraints the binomial basis values are bounded by \(\exp(O_\tau(D+n))\), by the product formula and factorial bounds. The fixed integer basis of the kernel contributes \(O_s(1)\) to the logarithm.
+
+Write \(H_n\) for the maximum absolute entry after clearing all rows. The elementary pigeonhole bound gives a nonzero integral solution with logarithmic height at most
+\((\log(2M H_n+1))/\eta+O(1)\). Later we improve this estimate by using the common divisor of the maximal minors.
+
+For real \(t>0\), define \(K_n(t)=(t+1)_n/n!\), so \(R_n(t)=t^{-s}K_n(t)^{-s}\).
+At \(x=\pm(t+n/2)\), a complete block in \(V_j\) is bounded in absolute value by \(K_n(t)\); a partial block is bounded by \(2^n K_n(t)\), by comparing its magnitude to \(\binom{t+n}{r}\le\binom nr K_n(t)\).
+Only \(t>\tau n\) contribute to \eqref{eq:functional}, by the zero conditions on the aggregate profiles. With a solution of maximum coordinate \(L_n\), for \(j<d\) and \(s-(D+d)/n-2>0\) this gives
+\begin{equation}
+ |\mathcal L(V_j)|\le
+ \exp(O(n)+o_s(n)) L_n K_n(\tau n)^{-s+(D+d)/n+2}\,C_s ,
+ \label{eq:real}
+\end{equation}
+where \(C_s=\sum_{b,\theta,\nu}(\nu+\theta)^{-s}\) is finite. The factor \(\exp(o_s(n))\) includes the fixed kernel basis and the number of polynomial coefficients. Finally,
+\[
+ \frac{\log K_n(\tau n)}{n}\longrightarrow
+ I(\tau)=(1+\tau)\log(1+\tau)-\tau\log\tau,\qquad
+ \frac{\log d_n}{n}\longrightarrow1 .
+\]
+The first limit follows from Stirling's formula and the second from the prime number theorem. Thus, if \eqref{eq:real} forces \(A_s d_n^s|\mathcal L(V_j)|<1\) for every \(j<d\), Lemmas~\ref{lem:integer} and \ref{lem:nonzero} contradict the assumed rationality pattern.
+
+\section{Dense composite denominators}
+\label{sec:dense}
+
+\subsection{The pool of denominators}
+Put \(\delta=49/100\). Consider integers \(a\le B^\delta\) coprime to \(30\). Retain those satisfying
+\(\sum_{q\mid a,\ q\ {\rm prime}}1/q\le 39/200\). For each retained \(a\), take the denominators \(b=pa\) with \(p\) prime in \((3B/(20a),B/a]\). For sufficiently large \(B\), the prime \(p\) is the unique prime factor of \(b\) greater than \(B^{1/2}\); also \(\varphi(b)\ge (4/5)b\).
+The denominators lie in \((.15B,B]\) and are coprime to \(30\). Two distinct such denominators cannot divide one another, since the integer quotient would be at least \(7\), larger than \(20/3\).
+
+We show that this pool has more than \(.111B\) members and mean \((.575+o(1))B\).
+In the coprime set use weights \(1/(a\log(B/a))\). Partial summation from
+\[
+ \sum_{\substack{a\le x\\(a,30)=1}}\frac1a=\frac4{15}\log x+O(1)
+\]
+shows that their total tends to \((4/15)\log(1/(1-\delta))\).
+For a fixed \(q\ge7\) prime, substitute \(a=qm\) to see that the total weight on \(q\)-multiples is asymptotically \(1/q\) times the total. The same substitution and \(\log(B/a)\ge(1-\delta)\log B\) bound the relative weight of the multiples by \(O(1/q)\), uniformly in \(q\). By dominated convergence the weighted mean of \(\sum_{q\mid a}1/q\) tends to \(\sum_{q\ge7,\ q\ {\rm prime}}q^{-2}<13/250\). This last strict inequality follows by summing to 2000 and bounding the tail by \(1/2000\). Markov's inequality leaves at least \(11/15\) of the original weight.
+
+Uniformly for \(a\le B^\delta\), the prime number theorem gives at least \(.849B/(a\log(B/a))\) primes in the stated interval for large \(B\). The denominator pool therefore has size at least
+\[
+ \left(.849\cdot\frac4{15}\cdot\frac{11}{15}\log\frac{100}{51}+o(1)\right)B
+ > .111B .
+\]
+Another partial summation by the prime number theorem, uniformly in the same range, gives mean \((.575+o(1))B\) within each \(a\)-slice. The large prime factor makes the slices disjoint, so the whole pool has this mean. From the sorted pool take \(K=\lfloor .111B\rfloor\) consecutive entries whose mean differs from the full mean by at most \(B/K\). Such a window exists, since the first and last means bracket the full mean and adjacent window means differ by at most \(B/K\). The chosen mean is in \([.574B,.576B]\) for large \(B\).
+
+\subsection{The rank estimate for lost aggregate profiles}
+\label{sec:rank}
+Let \(\mathcal B\) be this chosen set, using full noninteger grids. Suppose \(N_s\le r_0:=\lfloor .71K\rfloor\); add indices to \(\mathcal I\) to obtain precisely \(r_0\). The matrix \((b^i-1)_{i\in\mathcal I,b\in\mathcal B}\) has any \(r_0\) columns independent. Otherwise a nonzero polynomial \(\sum_i c_i(x^i-1)\) has the \(r_0\) positive roots in that column selection and the root \(1\). A nonzero linear combination of at most \(r_0+1\) distinct monomials has at most \(r_0\) positive roots, by induction using division by the lowest power and Rolle's theorem. Thus \(u=K-r_0\).
+
+Write \(\mathcal D=\{d_0>1:d_0\mid b\text{ for some }b\in\mathcal B\}\),
+\(Z=\sum_{d_0\in\mathcal D}\varphi(d_0)\), and
+\(Z_a=\sum_{d_0:\,P_{d_0}^\sharp\ne0}\varphi(d_0)\).
+Here \(P_{d_0}^\sharp=\sum_{b:\,d_0\mid b}P_b\). Since each selected \(b\) has a private set of \(\varphi(b)\) fractions, the mean bounds give
+\begin{equation}
+ .8\cdot .574 K B \le Z \le .576 KB .
+ \label{eq:z-bounds}
+\end{equation}
+Let \(m_0\) count the zero original profiles \(P_b\), put \(A_0=K-m_0\), and \(u_a=A_0-r_0\). At least \(r_0+1\) profiles are active because a nonzero coefficient vector in the elimination kernel cannot be supported on \(r_0\) columns. The active elimination row space \(\mathcal R\) therefore has rank \(r_0\) and each nonzero vector in it has support of size at least \(u_a+1\).
+
+To bound \(Z-Z_a\), first charge each divisor with no active multiple to one of its inactive multiples \(b\); the total charge is at most \(m_0B\), since \(\sum_{d_0\mid b}\varphi(d_0)=b\).
+Divisors without a large prime factor contribute at most \(O(B^{2\delta})\) in total. For the remaining lost divisors \(d_0\), group the nonzero incidence rows \((\boldsymbol 1_{d_0\mid b})_b\) on active coordinates according to their large prime \(p\). Let \(V_p\) be their span, \(v_p=\dim V_p\), and \(g_p\) the number of active coordinates in the \(p\)-block. These spaces have disjoint supports. A projection of \(V_p\) to \(v_p\) suitable coordinate positions is injective. Each lost divisor in this block is therefore a proper divisor of some selected coordinate \(b\). The charge at each such coordinate is at most \(b-\varphi(b)\le .2B\). Writing \(V=\bigoplus_p V_p\) and \(v=\dim V\), the total charge in this third class is at most \(.2Bv\).
+
+Set \(\ell=\dim(V\cap\mathcal R)\), \(h=v-\ell\). The row space \(\mathcal R+V\) annihilates all the polynomial coefficient vectors, so \(h\le u_a-k\).
+For \(\ell>0\), order the blocks with \(v_p>0\) by increasing \(g_p/v_p\) and take the shortest prefix of dimension at least \(h+1\). Its dimension is at most \(h+1+\max v_p\), and its support has size at most \(A_0(h+1+\max v_p)/v\) by the weighted mean bound. The prefix intersects \(V\cap\mathcal R\) nontrivially, so this support has at least \(u_a+1\) coordinates. As \(\max v_p\le\max g_p=O(B^\delta)\), and \(v\le A_0\), this gives, for \(\alpha_0=r_0/K\),
+\[
+ (1-\alpha_0)v\le h+\alpha_0 m_0+O(B^\delta).
+\]
+Indeed \(u_a/A_0=1-\alpha_0-\alpha_0m_0/A_0\). The same inequality is immediate if \(\ell=0\), since then \(v=h\). Therefore
+\begin{equation}
+ Z-Z_a\le B\left[\left(1+\frac{.2\cdot .71}{.29}\right)m_0
+                  +\frac{.2}{.29}h\right]+O(B^{1+\delta}).
+ \label{eq:loss}
+\end{equation}
+The root construction has \(F_n=(\tau+1/2)n Z\) conditions. Put \(A=1+2\tau\) and use \(D\) as in Section~\ref{sec:height}. Every nonzero aggregate orbit gives \(An-k\) common roots of the shift cofactors. In \eqref{eq:loss} both coefficients of \(Bm_0,Bh\) are smaller than \(.8\cdot .574/.29\), while \(D/(AnB)\ge Z/(uB)\ge .8\cdot .574/.29+o_s(1)\). Using \(m_0+h\le u-k\) in Lemma~\ref{lem:nonzero}, we may take its degree bound to satisfy
+\begin{equation}
+ d\le kD-(An-k)Z_a+O_s(1)
+ \le A\eta n Z+O(nB^{1+\delta})+O_s(1).
+ \label{eq:test-degree}
+\end{equation}
+There is a nonzero aggregate profile because each original nonzero \(P_b\) has a private orbit.
+
+\section{Common divisors of the root-equation minors}
+\label{sec:gcd}
+
+Let \(C\) be a maximal independent set of rows of the cleared integer system in Section~\ref{sec:height}, with \(R\) rows and \(M\) columns. Let \(g(C)\) be the positive greatest common divisor of its maximal minors. The Bombieri--Vaaler form of Siegel's lemma \cite{bv} gives a nonzero integer vector in its kernel of height \(L_n\) satisfying
+\begin{equation}
+ \log L_n\le \frac{\frac12\log\det(CC^{\mathsf T})-\log g(C)}{M-R}.
+ \label{eq:BV}
+\end{equation}
+We use two disjoint sets of prime factors of \(g(C)\).
+
+\subsection{Private denominators}
+For every selected original \(b\), let \(R_b\) count the independent rows belonging to fractions of reduced denominator \(b\), the private group. If \(q\mid b\) is prime, write such a point as \(x=m/b\). After clearing, its row is a sum of fixed row vectors indexed by \(j=0,\ldots,D/2\), weighted by \(m^{D-2j}q^{2jv_q(b)}\) times \(q\)-adic integer constants. This follows by expanding the even basis in powers of \(x\); the factorial loss has already been cleared. The vector in each layer \(j\) is fixed within the group \(b\), because the private aggregate is \(P_b\) itself. In the multilinear expansion of any maximal minor, two rows in the same group contributing the same layer give zero. The remaining terms are divisible by
+\(q^{v_q(b)R_b(R_b-1)}\).
+When \(q\) divides several of the selected \(b\), perform the expansions simultaneously. The restrictions apply in every group and the valuations add. Hence the private denominator contribution to \(\log g(C)\) is at least
+\begin{equation}
+ \sum_{b\in\mathcal B}R_b(R_b-1)\log b .
+ \label{eq:inner}
+\end{equation}
+
+\subsection{Auxiliary primes}
+Fix \(n<p\le Bn\), with \(n>B\). The Taylor basis has \(p\)-integral coefficients and all row multipliers are \(p\)-adic units. Group the independent rows by \(y=x^2\bmod p\). For one class, expand each even basis polynomial as a polynomial in \(x^2\) around a lift of \(y\). Its \(j\)-th Taylor layer contributes a factor \(p^j\). The row vectors in each layer span a space of dimension at most \(u\): the only row-dependent linear factors are the coordinates of the aggregate profile in the \(u\)-dimensional elimination kernel. With \(R_y\) rows in the class, every maximal minor thus contains at least
+\(\sum_{j=0}^{R_y-1}\lfloor j/u\rfloor\ge R_y^2/(2u)-R_y/2\) powers of \(p\). The inequality follows by writing \(R_y=qu+r\), \(0\le r<u\).
+There are at most \((p+1)/2\) square classes including zero, so
+\[
+ v_p(g(C))\ge \frac{R^2}{u(p+1)}-\frac R2 .
+\]
+For fixed \(B\), the prime number theorem gives the estimates
+\[
+ \sum_{n<p\le Bn}\frac{\log p}{p+1}=\log B+o_s(1),
+ \qquad \sum_{n<p\le Bn}\log p=(B-1)n+o_s(n).
+\]
+Hence the auxiliary primes contribute at least
+\begin{equation}
+ (R^2/u)\log B-O(RBn)+o_s(n^2)
+ \label{eq:outer}
+\end{equation}
+to \(\log g(C)\). They are disjoint from the primes occurring in \eqref{eq:inner}.
+
+\subsection{The resulting height}
+Write \(F_n=F\). Hadamard's inequality and the row estimate give
+\[
+ \tfrac12\log\det(CC^{\mathsf T})
+ \le (1+o_s(1))DR\log B+o_s(n^2).
+\]
+Here and below \(o_s(n^2)\) means \(o(n^2)\) with \(s\) fixed. We will take
+\(B\asymp(s^2/\log s)^{1/3}\) and \(\eta\asymp s/B^2\). If \(R<(1-\sqrt\eta)F\), the numerator in \eqref{eq:BV} without any common divisor, divided by \(M-R\ge\sqrt\eta F\), gives
+\(\limsup_n n^{-1}\log L_n=O(B\log B/\sqrt\eta)=o(s)\).
+
+Otherwise \(R=(1-o_s(1))F\). At least \(.8F\) of the original rows belong to private groups, since
+\(\sum_b\varphi(b)\ge .8\sum_b b\ge .8Z\). Discarding at most \(F-R\) rows leaves \(\sum_b R_b\ge(.8-o_s(1))F\).
+Since \(b>.15B\), \eqref{eq:inner} and Cauchy--Schwarz give
+\((.64-o_s(1))F^2\log B/K+o_s(n^2)\).
+In \eqref{eq:outer}, \(O(RBn)=O(n^2 B^3)\) is lower order than
+\(F^2\log B/u\). Use also \(D=2(1+\eta)F/u+O_s(1)\) and \(M-R\ge\eta F\). In either rank case we have
+\begin{equation}
+ \limsup_n\frac{\log L_n}{n}\le
+ \left(\frac A2\cdot .576\left(\frac1{.29}-.64\right)+o_s(1)\right)
+ \frac{B\log B}{\eta}.
+ \label{eq:height-final}
+\end{equation}
+Indeed the leading numerator after division by the common divisor is at most
+\(F^2\log B(1/u-.64/K+o_s(1/K))\), and \(F/n=(A/2)Z\le(A/2).576KB\).
+
+\section{Proof of the main theorem}
+
+Take
+\[
+ \tau=\frac74,\quad A=\frac92,\quad
+ B=\left\lfloor .503\left(\frac{s^2}{\log s}\right)^{1/3}\right\rfloor,\quad
+ \eta=\frac{.775s}{B^2}.
+\]
+Let \(n\) tend to infinity through multiples of four.
+By \eqref{eq:z-bounds} and \eqref{eq:test-degree},
+\[
+ \limsup_n\frac{d}{sn}\le .2229768+o_s(1).
+\]
+The error \(B^{1+\delta}\) is \(o(s)\) since \(\delta<1/2\), and \(D/n=O(B)=o(s)\).
+By \eqref{eq:height-final} and \(\log B/\log s\to2/3\),
+\[
+ \limsup_n\frac{\log L_n}{sn}
+ \le \frac{2}{3}\cdot
+ \frac{(A/2)\cdot.576(1/.29-.64)(.503)^3}{.775}
+ +o_s(1)<.3986 .
+\]
+For large \(s\) and then large \(n\), we can use \((D+d)/(sn)\le .2231\).
+Since \(I(7/4)>1.802\), the logarithm of the right of \eqref{eq:real} after multiplication by \(A_sd_n^s\), divided by \(sn\), has upper limit at most
+\[
+ 1+.3986-.7769\,I(7/4)+o_s(1)<0.
+\]
+The degree condition in Lemma~\ref{lem:nonzero} holds, and that lemma gives a nonzero test. The positive lower bound \(1\) for its absolute normalized integer value from Lemma~\ref{lem:integer} gives the contradiction. Thus \(N_s>r_0\), and
+\(.71\cdot.111\cdot.503=.03964143\) proves Theorem~\ref{thm:main}.
+
+\section{Two intermediate bounds}
+
+The two intermediate stages distinguish the improvement obtained by changing the size of the denominator pool from the improvement obtained by lowering the height of its root equations. Both use the same nonvanishing argument.
+
+\begin{proposition}\label{prop:prime}
+The prime-grid construction by itself gives
+\[
+ \llim \frac{N_s\log s}{s^{2/3}}\ge \frac{14193}{200000}.
+\]
+\end{proposition}
+
+\begin{proof}
+Put \(B=\lfloor .19s^{2/3}\rfloor\) and suppose \(1\le r=N_s\le .249B/\log B\);
+the lower inequality holds by Apéry's theorem.
+Choose the smallest \(2r\) primes in \((.501B,B]\), use their primitive grids, and impose the \(r\) elimination constraints. The interval contains enough primes by the prime number theorem, and \(u=r\). With \(\tau=3/2\), \(A=4\) and \(Z=\sum_b(b-1)\), partial summation gives
+\[
+ 1.002 B-2\le Z/u\le 1.51B,\qquad Z\le 3B^2/(8\log B).
+\]
+For the upper bound on the mean, the first \(2r\) primes have mean at most that of the whole interval. A zero profile costs at most \(B\) fractions and one dimension. Since \(D\ge4n B\) for large \(s\), dividing out the common roots gives \(d\le4\eta nZ+O_s(1)\) with no overlap penalty. For \(\eta=(27/200)s\log B/B^2\), this is at most \((81/400)sn+O_s(1)\).
+
+Using only the elementary height bound, \(D/n\le (6.04+o_s(1))B+O_s(1/n)\) gives row log height at most \(6.1nB\log B+o_s(n)\) for large \(s\). The solution height divided by \(sn\) is at most
+\((1220/27)(.19)^3+o_s(1)<.31\).
+Since \(D/n=o(s)\), the real exponent is bounded above by
+\(1+.31-.79 I(3/2)+o_s(1)<0\).
+This contradicts the integerization and proves \(N_s>.249B/\log B\), giving the stated constant.
+\end{proof}
+
+\begin{proposition}\label{prop:dense-early}
+Dense composite denominators with the elementary height bound give
+\[
+ \llim\frac{N_s(\log s)^{1/3}}{s^{2/3}}\ge \frac{737}{250000}.
+\]
+\end{proposition}
+
+\begin{proof}
+Put \(B=\lfloor .67(s^2/\log s)^{1/3}\rfloor\) and suppose
+\(1\le r=N_s\le .0044B\). Use \(2r\) denominators in \((.8B,B]\) with
+\(b=pa\), \(a\le B^{.49}\), \((a,Q_0)=1\), where
+\(Q_0=\prod_{q<101,\ q\ {\rm prime}}q\), and
+\(\sum_{q\mid a}1/q\le1/20\). Then \(\varphi(b)\ge .9b\).
+For existence of at least \(.0089B\) such denominators, use weights \(1/a\) as in Section~\ref{sec:dense}. The total weight on the coprime set is
+\((\varphi(Q_0)/Q_0)(.49\log B)+O(1)\); the weighted mean of \(\sum_{q\mid a}1/q\) is at most \(\sum_{m\ge101}m^{-2}<1/100\).
+At least \(4/5\) of the weight is retained. The prime interval \((.8B/a,B/a]\) gives at least \(.19B/(a\log B)\) primes uniformly, and \(\varphi(Q_0)/Q_0>.12\). The product \(.19\cdot.8\cdot.49\cdot.12=.0089376\) exceeds the required density.
+
+Use \(K=2r\), \(u=r\), \(\tau=3/2\), and \(\eta=5.9s/B^2\).
+In the loss proof the charge at a pivot is at most \(.1B\), and \(\alpha_0=1/2\). Thus \(Z-Z_a\le B(1.1m_0+.2h)+O(B^{1+.49})\).
+Since \(Z/u\ge1.44B\), the common-factor argument gives
+\(d\le4\eta nZ+O(nB^{1+.49})+O_s(1)\).
+With \(Z\le 2rB\), its upper limit divided by \(sn\) is at most
+\(.20768+o_s(1)\).
+As \(D/n\le(8+o_s(1))B+O_s(1/n)\) and every prime factor of a denominator is at least \(101\), the row log height is at most \(9nB\log B+o_s(n)\) for large \(s\). The elementary height bound gives solution log height divided by \(sn\) at most
+\((60/59)(.67)^3+o_s(1)<.306\).
+The real exponent is at most \(1+.306-.79 I(3/2)+o_s(1)<0\).
+Therefore \(N_s>.0044B\), giving the claimed constant.
+\end{proof}
+
+\section{Finite cutoffs}
+
+The same argument also gives an effective test for a specified odd \(s\).
+Take all prime denominators up to a prime \(p_*\), put \(K=\pi(p_*)\),
+\(Z=\sum_{p\le p_*}(p-1)\), and choose an integer \(0\le r<K\) with \(2r\le s-1\). Assuming \(N_s\le r\), pad the set of eliminated indices to \(r\) and put \(u=K-r\). For rational \(\tau\ge1\) and \(\eta>0\), define
+\[
+ D_*=(1+2\tau)(1+\eta)Z/u,\quad
+ d_*=(1+2\tau)\eta Z,\quad
+ \Lambda_*=\frac{p_*\log p_*}{p_*-1}.
+\]
+If \(D_*\ge (1+2\tau)(p_*-1)\) and
+\begin{equation}
+ s-(s-D_*-d_*-2)I(\tau)
+ +\frac{D_*(\Lambda_*+I(\tau))+I(\tau)}{\eta}<0 ,
+ \label{eq:finite}
+\end{equation}
+then \(N_s\ge r+1\). Indeed the first inequality absorbs the loss from any vanishing prime profile, so the required test degree is at most \(d_*n+O_s(1)\). For every \(r'<n\), \(t\ge n\) implies
+\(\binom{t+n}{r'}\le K_n(t)\), by comparing the remaining factors with \(n!/r'!\). This holds for the real tail \(t\ge\tau n\) and at the envelope \(t=\tau n\) for root constraints. In the tail it removes the \(2^n\) loss in each partial block used in \eqref{eq:real}. The basis values at the root constraints therefore have log-size at most
+\((D_*+1) I(\tau)n+o_s(n)\), and the row multipliers cost at most \(D_*\Lambda_*n+o_s(n)\). This yields the final term of \eqref{eq:finite} by the elementary height estimate. Finally \(n\to\infty\) proves the required contradiction; this limit leaves \(s,p_*,r\) fixed.
+
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+\(s\) & certified lower bound for \(N_s\) & \(p_*\)\\
+\midrule
+1,001 & 4 & 7\\
+10,001 & 12 & 47\\
+100,001 & 43 & 271\\
+1,000,001 & 166 & 1,381\\
+10,000,001 & 654 & 6,719\\
+\bottomrule
+\end{tabular}
+\end{center}
+The accompanying program certifies \eqref{eq:finite} in these examples using rational intervals for logarithms.
+
+\begin{remark}
+The present upper bounds for the test degree and height have contributions of respective orders \(\eta B^2\) and \(B\log B/\eta\). Their minimum over \(\eta\) has order \(\sqrt{B^3\log B}\). Improving the order in Theorem~\ref{thm:main} within this strategy would require a stronger estimate for at least one of these contributions.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{bv}
+E.~Bombieri and J.~Vaaler,
+\emph{On Siegel's lemma},
+Invent. Math. \textbf{73} (1983), 11--32.
+\href{https://doi.org/10.1007/BF01393823}{doi:10.1007/BF01393823}.
+
+\bibitem{fischler}
+S.~Fischler,
+\emph{Linear independence of odd zeta values using Siegel's lemma},
+J. Lond. Math. Soc. (2026).
+\href{https://doi.org/10.1112/jlms.70535}{doi:10.1112/jlms.70535}.
+
+\bibitem{flssz}
+S.~Fischler, L.~Lai, J.~Sprang and W.~Zudilin,
+\emph{Many more odd zeta values are irrational},
+preprint (2026).
+\href{https://arxiv.org/abs/2611.16156}{arXiv:2611.16156}.
+\end{thebibliography}
+\end{document}
