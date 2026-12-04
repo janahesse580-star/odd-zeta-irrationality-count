@@ -1,5 +1,15 @@
 # A lower bound for irrational odd zeta values
 
+**Follow-up · 5 December 2026 · JanaHesse580**
+
+The follow-up improves the lower limit of $N_s(\log s)^{1/3}/s^{2/3}$ over odd $s$ to $137514134039/214375000000=0.6414653482868805\ldots$. It collects three refinements using the full reduced-denominator orbit set, integral probe determinants, and Chebyshev approximation in a squared variable.
+
+- [Follow-up preprint](followup/paper.pdf)
+- [Follow-up LaTeX source](followup/paper.tex)
+- [Companion proofs and reproducible checks](followup/README.md)
+
+## First preprint
+
 **Preprint v1 · 5 December 2026 · JanaHesse580**
 
 Let $N_s$ count the irrational numbers among $\zeta(3),\zeta(5),\ldots,\zeta(s)$ for odd $s$. This paper proves

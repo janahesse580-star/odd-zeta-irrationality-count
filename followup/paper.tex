@@ -1,0 +1,219 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\DeclareMathOperator{\lcm}{lcm}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\vol}{\operatorname{covol}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\li}{\liminf_{\substack{s\to\infty\\s\ \mathrm{odd}}}}
+\title[Determinants of rational probes and odd zeta values]{Determinants of rational probes and an improved bound for irrational odd zeta values}
+\author{JanaHesse580}
+\address{GitHub: \url{https://github.com/janahesse580-star}}
+\date{5 December 2026}
+\subjclass[2020]{11J72, 11M06, 11J13}
+\keywords{Riemann zeta function, irrationality, root lattices, singular values, Chebyshev approximation}
+\begin{document}
+\begin{abstract}
+Let \(N_s\) count the irrational values among \(\zeta(3),\zeta(5),\ldots,\zeta(s)\) for odd \(s\). We prove that the lower limit of \(N_s(\log s)^{1/3}/s^{2/3}\) is at least \(137514134039/214375000000\), or about \(0.64146535\). We use all reduced denominators in the root equations and replace a single test by a determinant of integral rational probes. An even change of basis makes it possible to bound that determinant by Chebyshev approximation.
+\end{abstract}
+\maketitle
+
+\section{Result and setting}
+
+\begin{theorem}
+For the classical Riemann zeta function,
+\[
+\li\frac{N_s(\log s)^{1/3}}{s^{2/3}}\ge
+\frac{137514134039}{214375000000}.
+\]
+\end{theorem}
+
+The lower bound in the first manuscript \cite{first} was \(0.03964143\) in this normalization. The proofs below give successive constants \(75000829297/214375000000\), \(1362275406/3349609375\), and the constant of the theorem. For comparison, Fischler, Lai, Sprang and Zudilin \cite{flssz} obtain a bound of order \(\sqrt{s\log\log s/\log s}\) by elimination and Hankel determinants. Our argument uses the integrality of a maximal minor of a matrix of rational probes. It gives a count of irrational values among the indicated arguments.
+
+All logarithms are natural. We take \(n\to\infty\) through suitable even integers with \(s\) fixed, and then \(s\to\infty\) through odd integers. A term \(o(1)\) in an asymptotic rate below is with respect to this sequence of limits. The proof uses the Cauchy-transform difference equation and the saturation calculation of \cite{first}. Details for the half-grid adaptation, the nonvanishing test, and the arithmetic of the scale family are included in the companion notes \cite{notes}.
+
+\subsection{Elimination and root equations}
+Fix \(c=91/1000\). The selected scales \(m\in\B\subset(cB,B]\) form an antichain under taking odd multiples. Use the grids
+\[
+ \Theta_m=\{(2b+1)/(2m):0\le b<m\}.
+\]
+The Hurwitz multiplication formula gives
+\(\sum_{\theta\in\Theta_m}\zeta(i,\theta)=(2^i-1)m^i\zeta(i)\) for \(i>1\). Put \(K=|\B|\), \(r_0=\lfloor \alpha K\rfloor\), and \(u=K-r_0\), with \(\alpha=29/50\). Under the assumption \(N_s\le r_0\), choose \(r_0\) odd indices containing the irrational ones. The matrix with rows \((m^i)_{m\in\B}\) for these indices has every \(r_0\)-column minor nonzero by the positive-root bound for sparse polynomials. We choose an integral basis for its rational kernel and use \(u\) even polynomials in the binomial-block basis of \cite{first} as coordinates. The resulting polynomials \(P_m\) obey \(\sum_m m^iP_m=0\) at every chosen index.
+
+For a reduced phase of denominator \(2a\) the aggregate polynomial is \(P_a^\sharp=\sum_{m/a\text{ odd integer}}P_m\). Each selected scale has a private orbit at \(a=m\). Let \(Z\) be the number of distinct phases and \(Z_*\) the limit of \(Z/B^2\). Write \(L=\tau n\), \(A=1+2\tau\), and \(\eta=Es/B^2\). Require \(P_a^\sharp(t+n/2)=0\) on its phase whenever \(-n-L<t<L\). Reflection halves the number of root equations, giving \(F=(A/2)nZ+O_s(1)\). Let
+\[
+ D=2\left\lfloor(1+\eta)F/u\right\rfloor,\qquad M=u(D/2+1),
+\]
+and let \(\Lambda\) be the kernel lattice in \(\Z^M\) with this degree bound. It has rank \(m_0=M-R>0\), where \(R\) is the rank of the root equations. To avoid confusion with the scale, \(m_0\) always denotes the lattice rank in the remaining argument.
+
+\subsection{Scale family and the uniform degree bound}
+Start with the minimal scales under odd divisibility in \((cB,B]\). All phase denominators from this initial family are either \(2m\) for a selected scale or \(2a\) for \(a\le cB\). For the latter inclusion choose an odd prime \(q\) with \(cB/a<q\le3cB/a\); then \(aq\) is minimal in the interval. Write each candidate scale uniquely as \(ad\), where \((a,105)=1\) and \(d\) is supported on \(3,5,7\). Multiplication by an odd integer inside \((cB,B]\) can involve only these primes. Within each such component make the following replacements; the last column lists all surviving large orbit multipliers.
+\begin{center}
+\renewcommand\arraystretch{1.18}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\(a/B\)& Old multipliers & Selected multipliers & Large orbit multipliers\\
+\midrule
+\((.013,.0182]\)&\(7,9,15,25\)&\(9,15,21,25,35,49\)&\(7,9,15,21,25,35,49\)\\
+\((.0182,1/49]\)&\(5,7,9\)&\(9,15,21,25,35,49\)&\(5,7,9,15,21,25,35,49\)\\
+\((1/49,.024]\)&\(5,7,9\)&\(7,9,15,25\)&\(5,7,9,15,25\)\\
+\((.091,.127]\)&\(1\)&\(3,5,7\)&\(1,3,5,7\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The antichain and coverage assertions are finite checks on the intervals split at \(c/d\) and \(1/d\). The new scales cover each old removed scale by an odd multiple, with the small orbits therefore retained. The normalized counts, total phase weights, and squared phase weights are computed from the zeroth, first, and second moments of
+\(\varphi(2a)/a=\prod_{p\mid a,\ p\ {\rm odd}}(1-1/p)\).
+For example, in a fixed finite divisibility class the moments follow from Chinese remaindering and partial summation. For moment \(j=1,2\) the effect of omitting primes above \(P\) is bounded in the mean by a constant times \(j\sum_{p>P}p^{-2}\). The normalized scale count is \(K_*=2609723/4287500=\lim K/B\). Let \(z_\pm\) bound \(Z_*\) below and above, let \(U_+\) bound the normalized nonprivate orbit weight above, and let \(W_-\) bound \(\lim_{B\to\infty}B^{-3}\sum_a\varphi(2a)^2\) below, with the sum over the union of the orbits. The four rows update each moment by multiplicativity. A selected multiplier uses the third column and the union of large orbits uses the last column. The small orbits use the complete interval \(a\le cB\). These computations are detailed in \cite{notes} and in the companion scripts.
+
+Here is the uniform rank input. If the span of the \(P_m\) has dimension \(k\), the original Cauchy-transform difference equation gives a nonzero polynomial combination of \(k+1\) translates, with coefficient degrees at most
+\[
+ kD-AnZ_{\rm a}+O_s(1),
+\]
+where \(Z_{\rm a}\) counts phases with nonzero aggregate. The bound follows by dividing the shift minors by the common strip factors at these phases. Nonvanishing uses the opposite signs of the residues far out on a private orbit of a nonzero numerator \cite{first,notes}.
+The support estimate
+\[
+ Z-Z_{\rm a}\le Z(u-k)/u+O(B)
+\]
+holds for this family. For clarity, let \(b_0\) be the number of zero numerators and \(h\) the rank of the inactive orbit indicators on active coordinates modulo the elimination row space. Then \(b_0+h\le u-k\). The weight carried only on zero numerators is at most \(Bb_0\). On the active coordinates each nonzero elimination row combination has support at least \(u-b_0+1\). For \(a>T\) each indicator has support at most \(v_0 B/T+1\), \(v_0=(1-c)/2\). If \((h+1)(v_0B/T+1)\le u-b_0\), the high indicators have actual rank at most \(h\); their pivot coordinates carry weight at most \(Bh\). The low indicators carry weight at most \(T(T+1)/2\).
+In normalized variables \(x=b_0/u,\ y=h/u\), put \(C_*=(1-\alpha)K_*\) and \(g=z_--C_*\). For \(gx+z_-y\ge U_+\), bound all the inactive nonprivate weight by \(U_+B^2\). Otherwise choose \(T/B=v_0y/(1-x-y)+O(1/B)\) using the least admissible integer. The resulting bound on the active loss divided by \(B^2\) is \(C_*y+(v_0^2/2)(y/(1-x-y))^2+O(1/B)\). Its difference from \(gx+z_-y\) is convex in \(x\) at fixed \(y\). The two endpoints give the sufficient conditions
+\[
+ U_+<g,\qquad \frac{v_0^2}{2}\frac{U_+/z_-}{(1-U_+/z_-)^2}<g.
+\]
+Both are strict in the certificates. Together with \(uD\le2(1+\eta)F\) this gives a common degree bound
+\begin{equation}\label{dstar}
+ d_*\le 2\eta F+O(nB)+O_s(1).
+\end{equation}
+
+\section{All reduced denominators in the root lattice}
+
+Write \(G_{\rm root}\) for the gcd of maximal minors of an independent set of \(R\) cleared root rows \(C\). Saturation and Hadamard's inequality yield
+\[
+ \log\vol(\Lambda)=\tfrac12\log\det(CC^{\mathsf T})-\log G_{\rm root},
+ \qquad
+ \tfrac12\log\det(CC^{\mathsf T})\le DR\log B+o(n^2B^3\log B).
+\]
+For rows at \(x=t+n/2=b/(2a)\) use the clearing factor in \cite{first}: \((2a)^D\) times the product over primes \(q\mid 2a\) of \(q^{\lfloor D/(q-1)\rfloor}\). For a fixed \(q\mid 2a\), the layer \(x^{D-2j}\) has the factor \(q^{2jv_q(2a)}\), after clearing the factorial coefficients. Every row with the same reduced denominator uses the same aggregate profile. Thus the coefficient vector of a layer is independent of the numerator \(b\), even for a shared orbit. When expanding a minor, \(R_a\) rows with this denominator must pick distinct layers. For each \(q\) the savings add across its denominator groups. They give the lower bound \(\sum_a R_a(R_a-1)\log(2a)\) for the part of \(\log G_{\rm root}\) from denominator primes.
+
+There is also a disjoint contribution from \(n<p\le Bn\). All phases and factorial denominators are \(p\)-integral. Group the nodes by \(x^2\bmod p\). Taylor expansion in \(x^2\) gives at most \(u\) independent coefficient rows per layer in each residue class. There are at most \((p+1)/2\) square classes, so the valuation is at least \(R^2/(u(p+1))-R/2\). Summing by the prime number theorem with \(s\) fixed gives \((R^2/u)\log B-O(RBn)+o_s(n^2)\).
+
+If \(R<(1-\sqrt{\eta})F\), Hadamard alone gives \(\log\vol(\Lambda)/(m_0sn)=o(1)\) on the chosen scale for \(B\). Otherwise at most \(\sqrt{\eta}F\) rows are omitted. A denominator has at most \(O(nB)\) rows, and the omission changes the sum of squares by \(O(\sqrt{\eta}\,n^2 B^3)\). For any fixed \(\varepsilon>0\), denominators below \(\varepsilon B\) contribute \(O(\varepsilon^3 B^3)\) to the phase square moment, and on larger denominators \(\log(2a)/\log B\to1\) uniformly. Letting \(\varepsilon\downarrow0\), the leading saving from this part is at least \((A/2)^2 n^2 B^3 W_-\log B\). Combine the two savings, use \(D=2(1+\eta)F/u+O_s(1)\) and \(m_0\ge\eta F+O_s(1)\), and take
+\(B=\lfloor\beta(s^2/\log s)^{1/3}\rfloor\).
+This gives the common height budget
+\begin{equation}\label{height}
+ \frac{\log\vol(\Lambda)}{m_0sn}\le
+ \mathcal H+o(1),\qquad
+ \mathcal H=\frac{A}{3E}
+ \left(\frac{z_+}{C_*}-\frac{W_-}{z_+}\right)\beta^3 .
+\end{equation}
+
+\section{Integral probes and their average decay}
+
+Let \(U_b(t)=b!/(t)_{b+1}\), \(d_b=\lcm(1,\dots,b)\), and put
+\[
+ Q_{j,a}(t)=(t+n+j)^{s-a}\bigl(U_{n+j}(t)/U_n(t)\bigr)^s,
+ \qquad 1\le j\le H,\quad 1\le a\le s .
+\]
+Multiply the common kernel \(U_n^s\) by \(Q_{j,a}(t)+Q_{j,a}(-n-t)\) and sum the resulting forms over the positive half grids against the associated numerators. Denote the linear functional after scaling by \(A_0d_{n+j}^s\) by \(T_{j,a}\), where \(A_0\) clears the rational zeta values that remain. This functional is integral on \(\Lambda\). Indeed the one-sided rational summand has a kernel with polar span \(n+j\) and a factor \((t+n+j)^{s-a}\) with integer Taylor coefficients. Its polar coefficient of order \(i\) is integral after multiplication by \(d_{n+j}^{s-i}\). Splitting the two sides, the finite Hurwitz heads can be cleared at each prime individually. At a head position \(t_0\), if a pole \(c_0\) is too close \(p\)-adically, its entire polar part equals the negative of the other polar parts, by the imposed zero at \(t_0\). Those other poles are within the allowed polar span from \(c_0\), hence sufficiently far from \(t_0\). The head positions lie in the root strip because \(H<L\). The first-order tails cancel by the residue sum, the paired reflection cancels even orders, and the pointwise equations cancel the chosen odd orders. This proves the integrality assertion.
+
+The one-sided \(Q_{j,a}\) span all the partial fractions with poles at \(-n-j\), orders at most \(s\), by eliminating the highest pole and the highest order first. If all \(T_{j,a}\) vanished, the Cauchy transform of the even measure would have zeros of order at least \(s\) at both sets of centered points \(\pm(n/2+j)\). Its nonzero polynomial combination of translates then has at least \(2s(H-k)\) zeros counted with multiplicity and degree at most \(d_*\). This contradicts \(2s(H-k)>d_*\). This argument also applies to real coefficient vectors and gives injectivity on the real span of the lattice.
+
+For \(h=j/n\), the bound on the log norm of a row divided by \(sn\) is
+\[
+ 1-I(\tau)+G_\tau(h)+o(1),\qquad
+ \begin{aligned}
+ I(\tau)&=(1+\tau)\log(1+\tau)-\tau\log\tau,\\
+ G_v(h)&=h+(1+h)\log(1+h)+(v-h)\log(v-h)-v\log v.
+ \end{aligned}
+\]
+The common tail of \(U_n^s\) on \(t>\tau n\) gives \(-I(\tau)\) by Stirling's formula. The original binomial blocks cost \(o(1)\) in this rate since \(D/n=O(B)=o(s)\); the tail is summable uniformly after this polynomial growth. The least common multiple gives \(1+h\), and the reflected denominator gives the integral \(\int_0^h\log((1+w)/(\tau-w))\,dw\), which dominates the one-sided denominator at the same \(t\). The leftover factors \(n^{s-a}\) and the conversion to Euclidean operator norms cost \(O_s(\log n)\) in the logarithm. The bounds are uniform when the probe window stays strictly inside the cutoff.
+
+For the first result in this paper one uses \(H=\lfloor\xi n\rfloor\) with \(AEz_+<2\xi<2\tau\). The shortest-vector estimate in \cite{first}, or Minkowski's theorem combined with \eqref{height}, gives a nonzero vector whose cost in the row rate is at most \(\mathcal H+o(1)\). By convexity, \(G_\tau\le\max(0,G_\tau(\xi))\) on this interval. It therefore suffices that \(\mathcal H<I(\tau)-1-\max(0,G_\tau(\xi))\).
+
+For the second result choose \(H=\lfloor d_* /(2s)\rfloor+u+1\). Since \(m_0\ge\eta F+O_s(1)\) and the probes give an injection, we have
+\[
+ \eta F+O_s(1)\le m_0\le p:=sH\le\eta F+O(nB)+O_s(1).
+\]
+In particular \(p-m_0=o(sn)\), and both \(m_0/(sn)\) and \(H/n\) tend to \(\xi=AEZ_*/2\). An independent set of \(m_0\) rows evaluated on an integral basis of \(\Lambda\) has a nonzero integer determinant. It is at most \(\vol(\Lambda)\) times the product of the row norms. Omitting \(p-m_0\) rows changes the leading average by \(o(1)\), by uniform boundedness of \(G_\tau\) on the probe window. Thus the sufficient strict inequality becomes
+\begin{equation}\label{avg}
+ \mathcal H<I(\tau)-1-\frac1\xi\int_0^\xi G_\tau(h)\,dh .
+\end{equation}
+
+\section{Squared variables and Chebyshev approximation}
+
+Put \(x=t/n+1/2\) and \(p_j=1/2+j/n\). List each \(p_j\) successively \(s\) times as \(b_1,\dots,b_p\). For \(i=(j-1)s+a\), write
+\[
+ L_i(x)=\prod_{\ell\le i}(x+b_\ell),\quad
+ R_i(x)=L_i(x)^{-1}+L_i(-x)^{-1},\quad
+ E_i(X)=\prod_{\ell\le i}(X-b_\ell^2)^{-1}.
+\]
+The row kernel is \(S_iR_i(x)\), with
+\[
+ S_i=A_0d_{n+j}^s n^{s-a}\prod_{\ell\le j}(1+\ell/n)^s.
+\]
+The \(E_\ell\), \(\ell\le i\), form a basis for proper rational functions with the prefix denominator in \(X\). The coefficient of \(E_i(x^2)\) in \(R_i(x)\) is
+\(\theta_i=(-1)^i(2p_j)^a\prod_{\ell<j}(p_j+p_\ell)^s\), as seen at the newest pole of order \(a\). Replacing \(S_iR_i(x)\) by \(S_i\theta_i E_i(x^2)\) thus gives a unit lower triangular change of rows \(V\) from the new kernels to the original ones.
+
+The inverse satisfies \(\|V^{-1}\|\le\exp(O(sn)+O_s(\log n))\). In fact, writing
+\[
+ E_i(x^2)=\frac{A_i(x)}{L_i(x)}+\frac{A_i(-x)}{L_i(-x)},\qquad
+ A_i(x)\equiv\frac{(-1)^i}{L_i(-x)}\pmod{L_i(x)}
+\]
+reduces the inverse to Hermite interpolation at the negative nodes. The interpoland is holomorphic in fixed-radius disks about their whole interval, since all positive poles are distance at least one away. On these disks its absolute value is bounded by \(C^i\), uniformly in \(n\). Cauchy's estimates and the divided-difference formula bound the reversed Newton coefficients by \(C_1^i\), including repeated nodes. Dividing the reversed Newton polynomials by \(L_i\) gives the prefixes \(1/L_\ell\); reflection then gives the \(R_\ell\). The additional factors \(\theta_i,S_i/S_\ell\) and their inverses used in this conversion satisfy the claimed exponential bound with \(H/n\) fixed. As \(\det V=1\) and \(p-m_0=o(sn)\),
+\[
+ \|\bigwedge^{m_0}V\|\le\|V^{-1}\|^{p-m_0}=\exp(o(m_0sn)).
+\]
+
+On the real tail, set \(T=\tau+1/2\), \(y=T^2/x^2\), so \(0<y\le1\). Choose \(q>1\) and define \(r=(q+q^{-1})/2\) and \(v=T/r-1/2>\xi\). On the Bernstein ellipse \(y=(2+z+z^{-1})/4\) with \(|z|=q^2\), we have \(|y|\le r^2\). For every factor \(y/(T^2-b_\ell^2y)\) the modulus is bounded by its positive-real value at \(r^2\). Let \(M_i>0\) be the resulting analytic bound on the new \(i\)-th kernel, including \(S_i\theta_i\). Its normalized Chebyshev coefficients are bounded by \(2q^{-2k}\) in degree \(k\), by the Laurent coefficient formula in \(z\). Across all the rows the first \(k\) Chebyshev terms give a rank-at-most-\(k\) operator, since the same \(k\) polynomial moments of the common kernel occur in every row. If \(W\) bounds the common tail operator on the coefficient space against bounded scalar functions on \([0,1]\), the next singular value of the normalized matrix \(\mathcal U\) is at most \(O_q(\sqrt p)Wq^{-2k}\). Here \(\log W/(sn)\le-I(\tau)+o(1)\). The product of the largest \(m_0\) singular values therefore saves \(m_0(m_0-1)\log q\) from its logarithm.
+
+The normalization row bound has rate \(1+G_v(h)+K_v(h)\) with
+\[
+ K_v(h)=\int_0^h\log\frac{1+w+h}{v+1+w}\,dw .
+\]
+Indeed, after cancellation with the bound using \(v+1/2-p_\ell\), the even denominator contributes the factor \((p_j+p_\ell)/(v+1/2+p_\ell)\) per previous pole. The highest pole and powers of \(n\) contribute only \(O_s(\log n)\) to the logarithm. All these rates are uniformly bounded in the window, so the leading average of the \(m_0\) largest \(\log M_i\) equals the leading average of all \(p\) values. If \(\mathcal T\) is the original probe operator restricted to the lattice span, then
+\[
+ 1\le \vol(\Lambda)\|\bigwedge^{m_0}\mathcal T\|
+ \le \vol(\Lambda)\|\bigwedge^{m_0}V\|\,
+ \|\bigwedge^{m_0}\operatorname{diag}(M_i)\|
+ \prod_{k=1}^{m_0}\sigma_k(\mathcal U).
+\]
+The first inequality uses the original integral minor. This proves the final sufficient inequality
+\begin{equation}\label{cheb}
+ \mathcal H<I(\tau)-1-
+ \frac1\xi\int_0^\xi [G_v(h)+K_v(h)]\,dh+\xi\log q .
+\end{equation}
+
+\section{Parameters and reproducibility}
+
+The three certificates use \(\alpha=29/50\) and the same scale family. Each strict inequality is tested over rational intervals for the Euler moments and logarithms. For the latter the scripts use the power series for \(2\operatorname{arctanh}((x-1)/(x+1))\), with a geometric bound for the remainder; integration uses elementary antiderivatives. The first row uses the fixed window \(\xi=473/125\); the last two use \(\xi=AEZ_*/2\). In the final row \(q=2\) and \(v=159.9>\xi\).
+\begin{center}
+\renewcommand\arraystretch{1.18}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Argument & \(\tau\) & \(E\) & \(\beta\) & Exponent margin \(>\)\\
+\midrule
+All orbit groups & \(9.21\) & \(1.3956\) & \(0.991\) & \(0.00246\)\\
+Average, \eqref{avg} & \(21\) & \(2.2\) & \(1.152\) & \(0.002756\)\\
+Even basis, \eqref{cheb} & \(200\) & \(2.84\) & \(1.817\) & \(0.0813\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+First fix sufficiently large odd \(s\), and then let \(n\) tend to infinity through even integers with \(L\) integral. The strict margin forces an integer determinant or a nonzero integer test to have absolute value below one. Thus \(N_s>\lfloor\alpha K\rfloor\) for all sufficiently large odd \(s\), giving the respective constants \(\alpha K_*\beta\). With the final parameters this is \(137514134039/214375000000\).
+
+This argument retains the factor \((\log s)^{-1/3}\). In the root-lattice estimate the residual leading cost is proportional to \(B^3\log B/s^2\); increasing \(B\) changes that cost even with the improved probe estimate. The argument also retains the use of the Goldbach workbench as a source of earlier arithmetic estimates in the project, as documented in \cite{first}; the half-grid construction above uses the ordinary prime number theorem and the Euler moments for its scale family.
+
+\begin{thebibliography}{9}
+\bibitem{first}
+JanaHesse580, \emph{A lower bound of order \(s^{2/3}/(\log s)^{1/3}\) for irrational odd zeta values}, preprint v1, 2026.
+\href{https://github.com/janahesse580-star/odd-zeta-irrationality-count/tree/v1.0.0}{GitHub version v1.0.0}.
+\bibitem{notes}
+JanaHesse580, \emph{Companion notes for the half-grid construction and rational probe bounds}, 2026.
+\href{https://github.com/janahesse580-star/odd-zeta-irrationality-count/tree/main/followup}{Notes and exact certificates}.
+\bibitem{flssz}
+S. Fischler, L. Lai, J. Sprang and W. Zudilin, \emph{Many more odd zeta values are irrational}, 2026.
+\href{https://arxiv.org/abs/2611.16156v1}{arXiv:2611.16156v1}.
+\end{thebibliography}
+\end{document}
