@@ -104,6 +104,14 @@ For the same family the least square degree at which the genuine short image is 
 
 Suppose $p^2>B$, $T\ge p$, the number of arbitrary distinct eliminated odd indices is proportional to $B$, and the degree is $O(TB)$. A nonzero polynomial in the own-boundary residual span needs $\Omega(TBp)$ nonzero compact pivot evaluations. Exact representation using compact root kernels requires $\Omega(\min(T,B))$ nonpivot axes. The statements concern rational matching. The proof gives explicit bounds from actual divisor supports and a shifted Casoratian. [Compact pivot obstruction and scope](notes/odd-zeta-count-round47-pivot-obstruction.md)
 
+### Scalar interpolation and the joint deep quotient
+
+For a single compact denominator $d\le B$ with $p^2>B$, the saturation defect of the full signed scalar evaluation at a complete degree block is killed by $p^{O_\epsilon(B^\epsilon)}$, uniformly in $T=p^k$. The proof selects roots by rounding populations at every residue level and uses balanced Lagrange cardinals. In the dense prime band the sum of the scalar lengths is $o(TB^2)$. The exact sequence for the complete observation quotient therefore confines its deep layers to a sublinear shift of the corresponding joint elimination layers. [Balanced compact cardinals](notes/odd-zeta-count-round48-balanced-cardinals.md) · [Exact residue and valuation checks](checks/odd-zeta-count-round48-balanced-cardinals.py)
+
+### Higher-layer cutoff at every seven-power window
+
+For the fixed $B=24,p=7$ root family, the minimum square degree for the short absolute quotient to be killed by $7$ is $(\lfloor2221T/84\rfloor-1)/2-3\,\mathbf 1_{\{k=2\}}$, where $T=7^k$ and $k\ge1$. The computation keeps the late Newton columns in each Smith component modulo $49$. Their finite phase-state recurrence proves the formula for every window. At precision $343$, the asymptotic physical cutoff ratio for annihilation by $49$ lies in $[26-4/343,26]$. The finite-state proof yields rational asymptotic cutoff ratios for fixed phase families and precision $2\le P<p$ under the stated hypotheses. [Higher-layer threshold and phase recurrence](notes/odd-zeta-count-round48-fractional-depth.md) · [Even phase cycle](checks/odd-zeta-count-round48-even-depth.py)
+
 ## Mean-tail addendum
 
 The argument gives the stronger bound
@@ -232,6 +240,8 @@ Include $41$ in the cap filter and the Euler conditioning set. With $c=4363/1000
 
 Include $43$ in both the cap filter and the Euler conditioning set. Use $c=4363/10000$ and $\gamma=1736203/5000000$. The counting coefficient is strictly greater than $1.72553498$. The exact rank proof accepts 1,319 rectangles, of which 60 use the additional support cutoffs, and excludes five. Rational cube comparisons give the interval $(1.72553498,1.72553519)$. [Proof and parameters](notes/odd-zeta-count-fourteen-prime.md) · [Exact verification](checks/odd-zeta-count-fourteen-prime-check.py)
 
+The arithmetic coefficient envelope converges uniformly as the Euler conditioning set increases, including in the small-cap limit. Its change from adjoining a prime $p$ is $O(p^{-2})$. The envelope optimizes the moment expression under the positive-slope constraint. The global rank inequalities determine which parameter values yield counting bounds. [Uniform cap-tail estimate](notes/odd-zeta-count-round48-cap-tail.md)
+
 ## Reproduce the finite arithmetic
 
 Use Python 3.10 or later. Run these from the repository root. The fourth-layer, Padé, joint-pairing, interval and grouped-packet checkers, including `--free-tail`, use NumPy for blocked exact arithmetic. The other commands listed here use the standard library.
@@ -290,6 +300,10 @@ python advances/checks/odd-zeta-count-round47-full-law.py
 python advances/checks/odd-zeta-count-round47-full-law.py --cutoff 26
 python advances/checks/odd-zeta-count-round47-full-law.py --group 7 --zero-only --check-direct
 python advances/checks/odd-zeta-count-round47-fractional-cycle.py
+python advances/checks/odd-zeta-count-round48-balanced-cardinals.py
+python advances/checks/odd-zeta-count-round48-even-depth.py --steps 8
+python advances/checks/odd-zeta-count-round48-even-depth.py --verify-direct
+python advances/checks/odd-zeta-count-round48-cap-tail.py
 ~~~
 
 The first nine commands check the rank budgets for the counting addenda and the original counting paper. The remaining commands check the root-lattice certificates and their finite instances. At $T=15625$, the local certificate supplies the zero rank of the growing component and `--controls` computes the two bounded components. Rebuild either PDF with Tectonic.
