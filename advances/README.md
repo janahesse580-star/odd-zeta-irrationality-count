@@ -24,6 +24,26 @@ For $p=5$, take the five scales $\{2,3,5,6,10\}$, eliminate the indices $3,5$, a
 
 An independent construction uses the scales $2,\ldots,13$, $p=13$, and $T=13^r$. At square degree $(33T-1)/2$, it interpolates arbitrary integral values at the $45T$ compact roots while vanishing at the $12T$ own-denominator roots. For a specified square-residue selection at precision $13^{8T}$, sufficiently large $T$ rules out a common fixed eigenline at that degree. The construction uses the exact ranks of 23 finite shifted windows and Lucas interpolation across the residue classes. It gives an infinite family at fixed scales and prime. [Matrix-selection proof](notes/odd-zeta-count-round40-literature.md) · [Exact finite rank and denominator checks](checks/odd-zeta-count-round40-literature-check.py)
 
+### The third Smith layer
+
+In the five-scale family above, set $U=T/5$. For all $k\ge4$ the third layer has exactly
+
+$$
+\#\{i:e_i\ge3\}=
+\begin{cases}
+ (U-59)/6,&k\ \text{even},\\
+ (U-61)/6,&k\ \text{odd}.
+\end{cases}
+$$
+
+The calculation reduces the pairing at precision $125$ to twelve local matrices. The resulting left kernel consists of odd low-digit Mahler functions vanishing on two residue classes modulo six. This gives 11 and 94 factors at $T=625$ and $3125$, respectively. The third layer is asymptotically one fifth the size of the second. [Third-layer proof](notes/odd-zeta-count-round41-hankel.md) · [Exact local pairing check](checks/odd-zeta-count-round41-hankel-check.py)
+
+### Dense true-root interpolation for growing primes
+
+For each prime $p\ge31$, take $Q=p^a$ with $a\ge2$, $T=p^r$, $B=(Q-1)/2$ and square degree $D=(QT-1)/2$. There is a dense scale family with a single genuine elimination, at index $3$. The own-root kernel interpolates arbitrary integral compact data, so the relative compact quotient is zero. For $r\ge1$ a matrix interpolating one specified compact labeling has no common right eigenline over $\overline{\mathbb Q}_p$. For this family the degree is asymptotically optimal by the primitive orbit of a prime scale near $B$. Each construction uses its chosen prime and dedicated near-endpoint scales. A simultaneous estimate across many primes of one family and many eliminated indices remains open. [Construction and degree bound](notes/odd-zeta-count-round41-literature.md) · [Omission-pattern checks](checks/odd-zeta-count-round41-literature-check.py)
+
+For every sufficiently large $p$, auxiliary compact scales extend this exact interpolation to $\nu=\lfloor p/1000\rfloor$ simultaneous eliminated indices $3,5,\ldots,2\nu+1$ at the same degree. The correction handles every reduced denominator of the compact pivots, including proper divisors. The entire selector can be chosen to have no common right eigenline. For $Q=p^2$ the number of eliminated indices is of order $\sqrt B$. The proof is still adapted to one prime and leaves a gap to the linear-in-$B$ elimination regime of the counting proof. [Multiple-elimination proof](notes/odd-zeta-count-round41-multiple-elimination.md) · [Exact pivot and correction checks](checks/odd-zeta-count-round41-multiple-elimination-check.py)
+
 ## Mean-tail addendum
 
 The argument gives the stronger bound
@@ -78,11 +98,42 @@ where $z_-$ is the rational lower bound on the normalized weight and $C(\lambda)
 
 For $c=43/100$, $\gamma=333803/1000000$, and the same six cap primes and refinement floor $1/10$, the [exact checker](checks/odd-zeta-count-balanced-private-check.py) accepts 11,202 rational rectangles and excludes 2,352. The least accepted margin exceeds $3.70\cdot10^{-8}$. Rational cube comparisons give the strict coefficient interval $(1.72536404,1.72536423)$.
 
+## Euler-tail addendum
+
+The counting bound improves to
+
+$$
+\liminf_{\substack{s\to\infty\\s\text{ odd}}}
+\frac{N_s(\log s)^{1/3}}{s^{2/3}}>1.72540225.
+$$
+
+Keep the same masks and the same decomposition into signed hinge integrals. Write $Y=Y_0R$, where $Y_0$ uses the unmasked primes through 997 and $R$ uses the remaining primes. For a finite set of primes the divisibility states are independent in the limiting density by the Chinese remainder theorem, also after the original mask and smooth-core conditions. The infinite product limit follows from the mean tail bound $\sum_{p>K}p^{-2}$ and the Lipschitz bound of the hinge in its weight.
+
+Start the two finite product distributions at $1$. At a prime $p$, leave a state unchanged with probability $1-1/p$. In the other branch multiply by $1-1/p$ and round onto the grid of step $1/50000$, down or up respectively. For each fixed mask of included primes, induction gives $Y^-\le Y_0\le Y^+$. The transitions use integer probability numerators with common denominator $\prod p$, giving 23,504 lower states and 23,367 upper states.
+
+Let $r_-\le\mathbb E R\le r_+$ be the outward rational ratios of the full and finite Euler means. Jensen's inequality for $R$ conditional on the finite factors gives the lower estimate. The chord bound $(bz-a)_+\le z(b-a)_+$ for $z\in[0,1]$ gives the upper estimate. For $b,a\ge0$ the resulting bracket is
+
+$$
+\mathbb E[(br_-Y^--a)_+]
+\ \le\ \mathbb E[(bY-a)_+]\ \le\ r_+\mathbb E[(bY^+-a)_+].
+$$
+
+For $b=ft$ the interval integral needs only three suffix sums for the directed product distribution. At an endpoint $t$, put $x=a/(ft)$ and let $M_j(x)$ be the sum of probability times $y^j$ over states $y>x$. The antiderivative is
+
+$$
+\frac{ft^2}{2}\bigl(M_1(x)-2xM_0(x)+x^2M_{-1}(x)\bigr).
+$$
+
+The checker rounds every suffix sum outward and reverses its rounding direction for each subtraction. It applies the upper integral to the private cost and negative hinges, and the lower integral to positive hinges in each saving term. The earlier price $z_-/(2\gamma)$ is kept. Thus the only change in the rank proof is a stronger certified private envelope.
+
+At $c=43/100$ and $\gamma=166997/500000$, with the same cap primes and refinement floor, the [exact verifier](checks/odd-zeta-count-euler-tail-check.py) accepts 6,709 rational rectangles and excludes 1,359. The least normalized accepted margin exceeds $9.14\cdot10^{-7}$. Rational comparisons of the cubes give the strict coefficient interval $(1.72540225,1.72540243)$.
+
 ## Reproduce the finite arithmetic
 
 Use Python 3.10 or later. Run these from the repository root. The checkers and their sibling helper scripts use the standard library.
 
 ~~~sh
+python advances/checks/odd-zeta-count-euler-tail-check.py
 python advances/checks/odd-zeta-count-balanced-private-check.py
 python advances/checks/odd-zeta-count-mean-private-check.py
 python advances/checks/odd-zeta-count-smooth-private-check.py
@@ -92,9 +143,12 @@ python advances/checks/odd-zeta-count-round37-compact-cardinal-check.py
 python advances/checks/odd-zeta-count-round39-hankel-search.py
 python advances/checks/odd-zeta-count-round40-hankel-check.py
 python advances/checks/odd-zeta-count-round40-literature-check.py
+python advances/checks/odd-zeta-count-round41-hankel-check.py
+python advances/checks/odd-zeta-count-round41-literature-check.py
+python advances/checks/odd-zeta-count-round41-multiple-elimination-check.py
 ~~~
 
-The first three commands check the rank budgets for the two counting addenda and the original counting paper. The remaining commands check finite instances of the root-lattice results. The proofs give the general statements. Rebuild either PDF with Tectonic.
+The first four commands check the rank budgets for the three counting addenda and the original counting paper. The remaining commands check finite instances of the root-lattice results. The proofs give the general statements. Rebuild either PDF with Tectonic.
 
 ~~~sh
 tectonic -X compile --outdir advances advances/paper.tex
