@@ -152,8 +152,8 @@ def periodic_offsets(p, compact, phase, marks, zero, mean):
     return period_modulus,len(offsets),min(offsets),max(offsets)
 
 
-def run(group, precision, upper_layer=False):
-    p, T, cutoff = 7,7**5,25
+def run(group, precision, upper_layer=False, cutoff=25):
+    p, T = 7,7**5
     assert T%group==0
     chart = PACKET["exact_chart"]()
     compact = chart[2]
@@ -173,8 +173,11 @@ def run(group, precision, upper_layer=False):
         mean = sum(layer*width for layer,(_,_,width) in zip(layers,phase))
         open_count = sum(layer*weight for layer,(_,weight,_) in zip(layers,phase))
         assert open_count%2==0 and layers==layers[::-1]
-        if (group,precision)==(7,4):
+        if (group,precision,cutoff) in ((7,4,25),(7,2,27)):
             assert layers==[0]*88 and zero_layer==0
+        if (group,precision,cutoff)==(7,3,26):
+            assert Counter(layers)=={0:16,1:72} and zero_layer==0
+            assert mean==F(9,11) and open_count//2==982
         print(f"group={group}, P={precision}: inner coker top census={dict(sorted(Counter(layers).items()))}, "
               f"mean={mean}, zero={zero_layer}, intrinsic upper={zero_layer+open_count//2}",flush=True)
         return
@@ -192,18 +195,55 @@ def run(group, precision, upper_layer=False):
           f"open contribution={open_contribution//2}, zero={zero}, "
           f"lower bound={open_contribution//2+zero}",flush=True)
     print(f"period modulus/order={period[:2]}, exact offsets=[{period[2]},{period[3]}]",flush=True)
-    if (group,precision)==(1,2):
+    if (group,precision,cutoff)==(1,2,25):
         assert mean==F(993,440) and open_contribution//2==18965 and zero==1
-    if (group,precision)==(7,2):
+    if (group,precision,cutoff)==(7,2,25):
         assert census=={54:2,55:70,56:16}
         assert mean==F(7273,132) and open_contribution//2==66118 and zero==27
         assert period==(7920,60,F(-241,264),F(65,264))
-    if (group,precision)==(7,3):
+    if (group,precision,cutoff)==(7,3,25):
         assert census=={0:16,1:70,2:2}
         assert mean==F(119,132) and open_contribution//2==1082 and zero==1
         assert period==(7920,60,F(-65,264),F(241,264))
-    if (group,precision)==(7,4):
+    if (group,precision,cutoff)==(7,2,26):
+        assert census=={7:60,8:8,9:16,10:4}
+        assert mean==F(5059,660) and open_contribution//2==9198 and zero==3
+        assert period==(7920,60,F(-3037,1320),F(-571,1320))
+    if (group,precision,cutoff)==(7,4,25):
         assert profile==[0]*len(profile) and zero==0
+
+
+def exact_first_layer(cutoff):
+    p, T = 7,7**5
+    chart = PACKET["exact_chart"]()
+    compact = chart[2]
+    phase = list(PACKET["weights"](T,compact))
+
+    def defect(theta, short, zero=False):
+        matrix = PACKET["matrix"](theta,p,cutoff,chart,1,short,True,zero=zero)
+        return PACKET["smith_layers"](matrix,p,1)[0]
+
+    short = [defect(theta,True) for theta,_,_ in phase]
+    full = [defect(theta,False) for theta,_,_ in phase]
+    short_zero, full_zero = defect(F(0),True,True), defect(F(0),False,True)
+    average_short = sum(value*width for value,(_,_,width) in zip(short,phase))
+    average_full = sum(value*width for value,(_,_,width) in zip(full,phase))
+    marks = [a-b for a,b in zip(short,full)]
+    assert min(marks)>=0 and marks==marks[::-1]
+    zero = short_zero-full_zero
+    exact = zero+F(sum(mark*weight for mark,(_,weight,_) in zip(marks,phase)),2)
+    mean = average_short-average_full
+    period = periodic_offsets(p,compact,phase,marks,zero,mean)
+    if cutoff==27:
+        assert (average_short,average_full)==(F(131,165),F(17,132))
+        assert exact==5589 and zero==0
+        assert period==(7920,60,F(-1999,1320),F(767,1320))
+    if cutoff==28:
+        assert mean==F(17,44) and exact==3247 and zero==0
+        assert period==(7920,60,F(-73,88),F(73,88))
+    print(f"cutoff={cutoff}, exact first layer T={T}: {exact}, even zero={zero}, "
+          f"coefficient={mean/2}, census={dict(sorted(Counter(marks).items()))}",flush=True)
+    print(f"period modulus/order={period[:2]}, exact offsets=[{period[2]},{period[3]}]",flush=True)
 
 
 if __name__ == "__main__":
@@ -211,6 +251,13 @@ if __name__ == "__main__":
     parser.add_argument("--group",type=int,choices=(1,7),default=1)
     parser.add_argument("--precision",type=int,choices=(2,3,4),default=2)
     parser.add_argument("--upper-layer",action="store_true")
+    parser.add_argument("--cutoff",type=int,choices=(25,26,27,28),default=25)
+    parser.add_argument("--exact-first-layer",action="store_true")
     args = parser.parse_args()
     check_small()
-    run(args.group,args.precision,args.upper_layer)
+    if args.exact_first_layer:
+        if args.cutoff not in (27,28):
+            parser.error("--exact-first-layer requires a cutoff of 27 or 28")
+        exact_first_layer(args.cutoff)
+    else:
+        run(args.group,args.precision,args.upper_layer,args.cutoff)

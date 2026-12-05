@@ -84,6 +84,8 @@ Coarsening the $p$-power window by $h\mid T$ reduces the weighted packet error t
 
 The same example has genuine maximum Smith exponent exactly $3$ for every $T=7^k$, $k\ge1$. The short inner charts modulo $7^4$ have fourth layer zero throughout all 88 open intervals and at the even zero packet. The third-layer marker at zero is nonzero. Eliminating the rows common to the open intervals gives the uniform lower bounds $N_2\ge(1039T-241)/264$ and $N_3\ge(17T-65)/264$. At $T=7^5$, the exact lower counts are 66,145 and 1,083. The total relative length lies between 139,657 and 229,404 in that window. [Common-row reduction and proof](notes/odd-zeta-count-round45-common-rows.md) · [Exact marked and inner packet checks](checks/odd-zeta-count-round45-common-rows.py)
 
+At the larger complete signed cutoffs $27T-1$ and $28T-1$, taking the even part gives genuine elementary abelian $7$-groups. At $T=7^5$, their exact dimensions are 5,589 and 3,247, respectively. In both cases the dimension for every $T=7^k$, $k\ge1$, is a linear function of $T$ plus a bounded error determined by $T\bmod7920$. [Exact higher-degree counts](notes/odd-zeta-count-round45-common-rows.md#5-次数增加后的精确初等商)
+
 ## Mean-tail addendum
 
 The argument gives the stronger bound
@@ -248,6 +250,9 @@ python advances/checks/odd-zeta-count-round45-elimination-check.py --free-tail
 python advances/checks/odd-zeta-count-round45-common-rows.py --group 7 --precision 2
 python advances/checks/odd-zeta-count-round45-common-rows.py --group 7 --precision 3
 python advances/checks/odd-zeta-count-round45-common-rows.py --group 7 --precision 4 --upper-layer
+python advances/checks/odd-zeta-count-round45-common-rows.py --group 7 --precision 2 --upper-layer --cutoff 27
+python advances/checks/odd-zeta-count-round45-common-rows.py --cutoff 27 --exact-first-layer
+python advances/checks/odd-zeta-count-round45-common-rows.py --cutoff 28 --exact-first-layer
 ~~~
 
 The first seven commands check the rank budgets for the counting addenda and the original counting paper. The remaining commands check the root-lattice certificates and their finite instances. At $T=15625$, the local certificate supplies the zero rank of the growing component and `--controls` computes the two bounded components. Rebuild either PDF with Tectonic.
