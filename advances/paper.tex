@@ -1,0 +1,739 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,xcolor}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[colorlinks,allcolors=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\note}[1]{\href{https://github.com/janahesse580-star/odd-zeta-irrationality-count/blob/main/advances/notes/odd-zeta-count-#1.md}{\texttt{#1}}}
+\title[Full-grid bounds for irrational odd zeta values]{Full-grid bounds for irrational odd zeta values}
+\author{JanaHesse580}
+\address{GitHub: \url{https://github.com/janahesse580-star}}
+\date{5 December 2026}
+\subjclass[2020]{11J72, 11M06, 11J13}
+\keywords{Riemann zeta function, irrationality, full grids, rational Chebyshev functions}
+\begin{document}
+\begin{abstract}
+Let \(N_s\) count the irrational numbers among
+\(\zeta(3),\zeta(5),\ldots,\zeta(s)\) for odd \(s\).
+We prove that the lower limit of \(N_s(\log s)^{1/3}/s^{2/3}\)
+is strictly larger than \(1.72534339\). Fixed-span rational probes reduce
+the analytic exponent condition to an explicit integral. Full noninteger
+grids enlarge the scale set, and simultaneous accounting for the
+shared denominator directions controls the loss of active orbits.
+We give the intermediate estimates and link each refinement to its
+proof and rational-arithmetic certificate.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+The \href{https://github.com/janahesse580-star/odd-zeta-irrationality-count/tree/v1.0.0}{first preprint}
+gives a constant \(0.03964143\) in this normalization using the
+common-root lattice and rational linear forms. The
+\href{https://github.com/janahesse580-star/odd-zeta-irrationality-count/tree/c5186ee897f1e274a68ceae923e64674bc6b94d5/followup}{first follow-up}
+gives \(0.6414653482868805\ldots\) by estimating determinants of probes.
+Section~\ref{sec:coefficient-bridge} accounts for the earlier steps
+leading to that follow-up. Sections~\ref{sec:probes} and
+\ref{sec:full-grids} give the subsequent analytic and arithmetic
+refinements, including the strongest bound. The companion proofs
+specify the original constructions, intermediate parameters and all
+finite inference steps used by the exact rational certificates.
+
+All logarithms are natural. The auxiliary window limit is taken with
+the zeta cutoff fixed, followed by the limit through odd zeta cutoffs.
+For background on the elimination and Hankel method, see Fischler,
+Lai, Sprang and Zudilin,
+\href{https://arxiv.org/abs/2611.16156}{arXiv:2611.16156}.
+
+
+\section{From denominator bands to full-decay probes}
+\label{sec:coefficient-bridge}
+
+Let \(N_s\) be the number of irrational values among
+\(\zeta(3),\zeta(5),\ldots,\zeta(s)\) for odd \(s\), and put
+\[
+ \mathcal C=\liminf_{\substack{s\to\infty\\s\ {\rm odd}}}
+ \frac{N_s(\log s)^{1/3}}{s^{2/3}} .
+\]
+The earlier dense-denominator argument gives \(\mathcal C\ge0.03964143\).
+The intervening results replace its denominator pool, then its tests,
+then its analysis of vanishing numerators. The last stage in this section
+supplies the denominator family used by the ensuing covolume and probe
+improvements.
+
+\begin{theorem}\label{thm:coefficient-bridge}
+The band, core, probe, and antichain refinements give the successive
+lower bounds in the following table. In particular,
+\[
+\mathcal C\ge \frac{6688720049}{19140625000}.
+\]
+\end{theorem}
+
+\begin{center}
+\small
+\begin{tabular}{c l r}
+Round & Refinement & Exact lower bound for \(\mathcal C\)\\ \hline
+10 & \href{https://github.com/janahesse580-star/odd-zeta-irrationality-count/blob/main/advances/notes/odd-zeta-count-eight-band.md}{Eight denominator bands}
+ & \(563469633/10000000000\)\\
+10 & \href{https://github.com/janahesse580-star/odd-zeta-irrationality-count/blob/main/advances/notes/odd-zeta-count-mixed-band.md}{Mixed bands}
+ & \(13348903/200000000\)\\
+11 & \href{https://github.com/janahesse580-star/odd-zeta-irrationality-count/blob/main/advances/notes/odd-zeta-count-rough-core.md}{Large-prime cores}
+ & \(362562047/5000000000\)\\
+12 & \href{https://github.com/janahesse580-star/odd-zeta-irrationality-count/blob/main/advances/notes/odd-zeta-count-smooth-cores.md}{Smooth cofactors}
+ & \(318289729/4000000000\)\\
+13 & \href{https://github.com/janahesse580-star/odd-zeta-irrationality-count/blob/main/advances/notes/odd-zeta-count-rational-tests.md}{Reflected rational probes}
+ & \(1556332899/12500000000\)\\
+14 & \href{https://github.com/janahesse580-star/odd-zeta-irrationality-count/blob/main/advances/notes/odd-zeta-count-half-step.md}{Half-step grids}
+ & \(12353227799/62500000000\)\\
+15 & \href{https://github.com/janahesse580-star/odd-zeta-irrationality-count/blob/main/advances/notes/odd-zeta-count-prime-band-filter.md}{Small-prime band filters}
+ & \(105456118691/500000000000\)\\
+16 & \href{https://github.com/janahesse580-star/odd-zeta-irrationality-count/blob/main/advances/notes/odd-zeta-count-shared-orbit.md}{Shared-orbit deduction}
+ & \(85240888271/400000000000\)\\
+17 & \href{https://github.com/janahesse580-star/odd-zeta-irrationality-count/blob/main/advances/notes/odd-zeta-count-full-antichain.md}{Complete half-step antichain}
+ & \(2426338/9765625\)\\
+18 & \href{https://github.com/janahesse580-star/odd-zeta-irrationality-count/blob/main/advances/notes/odd-zeta-count-full-decay.md}{Full-decay rational probes}
+ & \(677236/1953125\)\\
+19 & \href{https://github.com/janahesse580-star/odd-zeta-irrationality-count/blob/main/advances/notes/odd-zeta-count-branched-antichain.md}{Three-multiplier branching}
+ & \(1524344511/4375000000\)\\
+20 & \href{https://github.com/janahesse580-star/odd-zeta-irrationality-count/blob/main/advances/notes/odd-zeta-count-multiplier-antichain.md}{Four local antichain replacements}
+ & \(6688720049/19140625000\)
+\end{tabular}
+\end{center}
+
+\subsection{Denominator moments and the large-prime partition}
+
+Write \(B=\lfloor\beta(s^2/\log s)^{1/3}\rfloor\).
+The initial denominator pool consists of \(b=ap\) with \(p\) prime and
+\(a\) odd and at most \(B^{499/1000}\). For \(b/B\) in a fixed positive
+interval the factor \(p>B^{1/2}\) is unique. The prime number theorem,
+with partial summation, weights the possible \(a\) by
+\(1/(a\log(B/a))\). Fixed small-prime divisibility patterns give a
+finite sieve for \(\varphi(a)/a\), and the contribution of the
+remaining primes to the mean deficit is bounded by the tail of
+\(\sum_p p^{-2}\). This permits different cutoffs for the absolute
+deficit \(b-\varphi(b)\) on different bands.
+
+In a band with limiting count \(k_j B\), limiting mean \(c_jB\), and
+deficit at most \(U_j B^2+o(B^2)\), the private weight is at least
+\(g_jB^2+o(B^2)\), where \(g_j=(k_jc_j-U_j)_+\).
+The private square moment is consequently at least
+\(\sum_j g_j^2/k_j\) after dividing by \(B^3\). This is the
+Cauchy--Schwarz estimate applied separately in each band. Ordered
+windows in the available pool realize the prescribed counts and means.
+In the mixed bands one can start at \(b>0.201B\). The sole possible
+nontrivial divisibility ratio of two chosen odd denominators is then
+three. Excluding multiples of three only in \(0.603B<b\le B\)
+prevents that ratio and preserves the private primitive orbits.
+
+The second pool uses the intervals
+\[
+ B^{i/1000}<p\le B^{(i+1)/1000},
+ \qquad 251\le i\le498.
+\]
+One first takes two large primes from distinct windows
+with \(i+j\ge751\), adding denominators with largest prime below
+\(B^{1/2}\). Let \(c(b)\) be the product, with multiplicity, of the
+prime factors of \(b\) exceeding \(B^{251/1000}\). A reduced
+denominator \(d\mid b\) which omits one of these factors satisfies
+\(d\le B^{749/1000}\). Such reduced denominators have total totient
+weight \(O(B^{1498/1000})\). The remaining supports are disjoint
+between different values of \(c(b)\), and each block has at most
+\(O(B^{499/1000})\) original columns. The previous block rank bound
+therefore remains applicable.
+
+The smooth-cofactor refinement admits all pairs of distinct windows
+with a \(B^{251/1000}\)-smooth cofactor, and triples of distinct
+windows with \(i+j+k\le994\). For a pair \(p,q\), put \(X=B/(pq)\),
+\(\sigma=251/1000\), and \(\ell=\log X/\log B\).
+The cofactor has at most one prime exceeding \(B^\sigma\).
+Counting its multiples in each fixed divisibility class and using
+partial summation gives the uniform retained proportion
+\[
+ 1-\max(0,\log(\ell/\sigma)).
+\]
+For the triples the cofactor is automatically smooth.
+Each prime window has limiting reciprocal-prime mass
+\(\log((i+1)/i)\), so the new density and private-weight estimates
+reduce to finite sums with certified logarithmic bounds. The
+companion proofs give the per-band parameters and the uniform error
+bounds used in passing to these limits.
+
+\subsection{Reflected rational tests and half-step grids}
+
+For even \(n\) and odd \(s\) put \(U_m(t)=m!/(t)_{m+1}\), using
+the rising factorial, and let the base kernel be \(U_n(t)^s\).
+The coordinate \(x=t+n/2\) gives an even numerator. Root equations
+make its merged numerator vanish on each fractional orbit for
+\(-n-L<t<L\), where \(L/n\longrightarrow\tau\).
+For \(1\le j\le H\), \(1\le i\le s\), introduce
+\[
+ Q_{j,i}(t)=\left(\frac{U_{n+j}(t)}{U_n(t)}\right)^i,\qquad
+ Q_{j,i}(t)+Q_{j,i}(-n-t).
+\]
+The second expression is the multiplier on the positive tail.
+The first expressions span all \((t+n+j)^{-i}\), by eliminating
+successively at the latest pole and its highest remaining order.
+If every paired test vanishes, the Cauchy transform \(F\) of the
+even two-sided discrete measure has zeros of order at least \(s\) at
+\(-n/2-j\) and \(n/2+j\) for every \(1\le j\le H\).
+The parity \(F(-z)=-F(z)\) gives the second set of zeros.
+The shift elimination gives a nonzero polynomial
+\(\sum_{v=0}^k W_v(z)F(z+v)\) of degree at most \(d\), where
+\(k\) is the numerator span dimension. It inherits \(H-k\)
+zeros of order at least \(s\) on each side. Thus \(2s(H-k)>d\)
+ensures a nonzero test. The nonvanishing proof for this polynomial
+uses the opposite signs of the residues in the two tails of a
+private orbit.
+
+Let \(d_M=\operatorname{lcm}(1,\ldots,M)\).
+Each side of the paired test is a product of \(s\) simple-pole
+kernels with integral residues, and the pole span on each side is
+at most \(n+H\). The integer Taylor basis for the numerator needs
+at most \(d_n^r\) to clear its order-\(r\) Taylor coefficient.
+Combining the multipliers clears the Laurent coefficient at
+order \(h\) by \(d_{n+H}^{s-h}\).
+Finite Hurwitz heads are cleared separately on the two sides.
+If one pole difference from a finite-head point has valuation
+above \(v_p(d_{n+H})\), every other difference on that side has
+valuation at most \(v_p(d_{n+H})\). The merged numerator vanishes
+at that point, so the exceptional pole group equals the negative
+of the integral others after clearing. The paired kernel is odd
+under reflection. Its even-index zeta contributions disappear,
+and the designated odd-index terms are removed by the original
+coefficient equations. Thus each test is integral after
+multiplication by \(A_0d_{n+H}^s\), with \(A_0\) a common
+denominator for the remaining rational zeta values for fixed \(s\).
+
+The half-step family is
+\begin{align*}
+ \Theta_m&=\{(2j+1)/(2m):0\le j<m\},\\
+ \sum_{\theta\in\Theta_m}\zeta(i,\theta)
+   &=(2^i-1)m^i\zeta(i)\quad(i>1).
+\end{align*}
+The matrix for eliminating selected odd indices can therefore use
+the pure powers \(m^i\). Descartes' rule gives independence of any
+prescribed \(r_0\) columns for \(r_0\) distinct indices. A reduced
+orbit of denominator \(2a\) occurs exactly when \(m/a\) is an odd
+integer. It is private at \(a=m\) in any odd-divisibility antichain.
+Moreover \(\varphi(2m)/m\) depends only on the odd prime factors of
+\(m\). Dropping the former requirement that \(m\) be odd doubles
+the count and the limiting orbit moments in the same sieve.
+
+The next band filter keeps \(0.094B<m\le B\) and excludes multiples
+of \(p=3,5,7\) only where \(m>0.094pB\). These three conditions
+rule out all nontrivial odd divisibility ratios in that range.
+For the shared-orbit refinement, several selected odd multiples
+of the same \(a\) produce the same orbit of denominator \(2a\).
+The estimate subtracts the largest possible missing weight due
+to selecting only ordered windows of the candidates. A verified
+reduction of \(0.0022B^2\) in the orbit upper bound suffices for
+the round 16 row of the table.
+
+\subsection{The complete antichain and its adaptive rank bound}
+
+For \(0<c<1/3\), use all \(m\) with \(cB<m\le B\) such that
+\(p\not\mid m\) whenever \(p\) is odd prime and \(m>pcB\).
+Any proper divisor with an odd quotient is at most \(cB\).
+Conversely every \(a\le cB\) occurs as such a divisor.
+Choose an odd prime \(cB/a<q\le3cB/a\) by Bertrand's
+postulate, with \(q=3\) allowed when \(cB/a<2\).
+The scale \(qa\) satisfies all the exclusion conditions.
+The orbit weight is therefore exactly
+\[
+ Z=\sum_{\text{retained }m}\varphi(2m)
+     +\sum_{a\le cB}\varphi(2a).
+\]
+
+Here is the rank estimate that allows the complete antichain.
+Let \(K\) be the number of scales, \(u=K-r_0\), and let \(b_0\)
+raw numerators vanish identically. Put \(u_a=u-b_0\).
+The inactive orbit rows that still meet active columns span a
+space of dimension \(h\) modulo the elimination rows.
+The pure-power independence implies that a nonzero elimination
+row on active columns has support at least \(u_a+1\).
+For a fraction with reduced half-step denominator \(2a\), \(a>T\),
+the number of retained odd multiples of \(a\) is at most
+\(vB/T+1\), where \(v=(1-c)/2\). If
+\((h+1)(vB/T+1)\le u_a\), any quotient relation using a basis
+and one further such row already holds in the original
+coordinates. Thus at most \(h\) pivots meet all such high rows.
+Their weight is at most \(Bh\). The low rows weigh at most
+\(T(T+1)/2\), and the orbits confined to zero raw columns weigh
+at most \(Bb_0\).
+
+Using \(T=\lceil vB(h+1)/(u_a-h-1)\rceil\) when the resulting
+estimate is needed, and the entire shared weight otherwise,
+the exact parameter conditions give
+\[
+ Z-Z_a\le \frac Zu(b_0+h)+O(B).
+\]
+Here \(Z_a\) is the weight of surviving orbits.
+The moment calculation splits \(m/B\) at the positions \(pc\).
+On \((l,r]\) with excluded odd primes \(Q\), the \(j\)-th moment
+for \(j=0,1,2\) is
+\[
+ \frac{r^{j+1}-l^{j+1}}{j+1}
+ \prod_{p\in Q}(1-p^{-1})
+ \prod_{\substack{p\ {\rm odd}\\p\notin Q}}
+ \bigl(1-p^{-1}+p^{-1}(1-p^{-1})^j\bigr).
+\]
+The rank inequality is uniform over \(b_0,h\), rather than a
+numerical assumption about which zeta indices are irrational.
+Its sufficient conditions and their strict rational margins are
+detailed in the complete-antichain companion proof.
+
+\subsection{Full pole decay and local antichain replacements}
+
+The full-decay tests replace \(Q_{j,i}\) by
+\[
+ (t+n+j)^{s-a}\left(\frac{U_{n+j}(t)}{U_n(t)}\right)^s,
+ \qquad 1\le a\le s .
+\]
+The order of the latest pole is still \(a\). After including
+the base kernel, the full \(s\)-fold factorial decay is retained,
+and each tested term needs only \(d_{n+j}^s\) for its variable
+denominator. The extra integer polynomial contributes at most
+\(O_s(\log n)\) to the logarithmic estimate. With \(h=j/n\) and
+\(H/n\longrightarrow\xi<\tau\), dividing by \(sn\) gives the
+following extra cost relative to the base denominator exponent:
+\[
+ G_\tau(h)
+   =h+\int_0^h\log\frac{1+v}{\tau-v}\,dv
+   =h+(1+h)\log(1+h)+(\tau-h)\log(\tau-h)-\tau\log\tau .
+\]
+This convex function has \(G_\tau(0)=0\).
+For \(\tau=917/100\) and \(\xi=751/200\), the certified
+inequality \(G_\tau(\xi)<0\) supplies a uniform bound of zero
+on the leading extra cost. The proof first fixes \(s\) and
+lets \(n\) grow. The decay and denominator bounds are uniform
+in \(j/n\in[0,\xi]\).
+
+Branching replaces eligible \(a\) coprime to \(105\) by
+\(3a,5a,7a\). All previous orbits remain, \(2a\) becomes
+shared, and the private square moment increases by
+\((2^2+4^2+6^2-1)\varphi(2a)^2=55\varphi(2a)^2\).
+The last replacement partitions \(m=ad\) by the \(3,5,7\)-free
+part \(a\). For \(c=91/1000\), any odd divisibility ratio in the
+scale range is less than eleven, so an interaction stays in the
+same component. In four specified \(a/B\) intervals the old
+minimal multipliers are replaced by explicit larger antichains.
+Each old multiplier divides at least one new multiplier.
+The orbit union retains all old points. The newly represented
+large reduced denominators are enumerated by the same finite
+divisor poset. Totients factor as
+\(\varphi(2ad)=\varphi(2a)\varphi(d)\).
+Let \(z_+\) bound the normalized orbit weight from above and let
+\(W_-\) bound the normalized private square moment from below.
+Writing \(A=1+2\tau\) and taking the excess root-equation dimension
+parameter to be \(\eta=Es/B^2\), the degree rate is at most
+\(AEz_++o_s(1)\). The coefficient height rate is at most
+\(\mathcal H+o_s(1)\), where
+\[
+ \mathcal H=\frac A2
+ \left(\frac{z_+}{(1-\alpha)K_*}-\frac{W_-}{z_+}\right)
+ \frac{2\beta^3}{3E}.
+\]
+The companion certificate checks \(AEz_+<2\xi\) and
+\[
+ (1+\tau)\log(1+\tau)-\tau\log\tau
+      -1-\max(0,G_\tau(\xi))-\mathcal H>0
+\]
+with fixed positive margin in the limiting parameters.
+
+The resulting density is \(K_*=\frac{2609723}{4287500}\).
+With \(\alpha=\frac{233}{400}\) and \(\beta=\frac{616}{625}\), the final
+coefficient is
+\[
+ \alpha K_*\beta=\frac{6688720049}{19140625000}.
+\]
+
+The companion checkers use rationals, with directed rational
+enclosures for logarithms and Euler products where necessary.
+The displayed coefficient bounds and the pole-decay inequality
+use those enclosures. The finite certificates establish the
+parameters for the asymptotic implications, which use the prime
+number theorem, the integerization argument, and the nonzero-test
+criterion. The search for removing the height term involving
+\(\log B\) is separate from the coefficient bounds in this
+section.
+
+
+\section{Probe determinants and a closed analytic budget}
+\label{sec:probes}
+
+Write
+\[
+\mathcal L=\liminf_{\substack{s\to\infty\\s\ \mathrm{odd}}}
+      \frac{N_s(\log s)^{1/3}}{s^{2/3}},
+\]
+where \(N_s\) counts the irrational values among
+\(\zeta(3),\zeta(5),\ldots,\zeta(s)\). The previous paper gives
+\(\mathcal L\ge 137514134039/214375000000\).
+Its root equations, rational probes and determinant argument supply
+the starting point for the following refinements.
+
+\subsection{Divisibility of the integral probe matrix}
+
+Use the half-grid family and the integer probe matrix of the preceding paper.
+Write \(n+j\) for the rightmost pole parameter of the \(j\)-th window, \(1\le
+j\le H\), let \(N=n+H\), and suppose \(H/n\to\xi>1\). There are \(sH\)
+probe rows. The rank \(m\) of the kernel lattice satisfies
+\(sH-m=O(nB)+O_s(1)\), where \(B=o(s)\) bounds the scales.
+For a prime \(p>\delta n\), group the poles of each window by their
+residue \(k\) modulo \(p\). With \(e=\lfloor(n+j)/p\rfloor\),
+the residue classes with \(e+1\) poles have local denominator
+\((z)_{e+1}^{s}\) in the coordinate \(t=-k+pz\).
+Expansion of the unit factors gives a common family of integral linear
+functionals indexed by \((e,k,d)\), with a factor \(p^d\) at level \(d\).
+The paired finite heads use all sample points between adjacent poles in
+each class. The complete principal part of a class drops out modulo
+\(p^{s-E_p}\), with \(E_p\le D/(p-1)\) clearing the polynomial coefficients.
+For a head point in the class, this uses the zero of the combined
+reduced-denominator numerator at that point. For a head point outside the
+class, it uses the coprimality of the pole blocks. These steps also include
+the rational zeta terms in the same functionals.
+See the detailed argument in \note{probe-image-index}.
+
+In an untruncated block of \(J\) windows there are at most \(J\)
+functionals at each level. In a wedge of \(sJ\) rows this forces a total
+valuation of at least \(Js(s-1)/2\), before subtracting the truncation
+error. The first block with \(p\le n\) can lose at most \(s^2p/8\);
+omitting a row loses at most \(s\). For \(p>n\) only the \(N-p+1\) windows
+with right endpoint at least \(p\) contribute. Thus if \(G\) is the gcd of
+the maximal probe minors, the prime number theorem, with \(n\) tending
+to infinity first, gives
+\[
+ \liminf\frac{\log G}{msn}\ \ge\
+ \frac{\xi}{4}+\frac{1-\delta}{2}-\frac{1-\delta^2}{16\xi}.
+\]
+This lower bound applies to the original integer matrix. The real
+change of basis used for its upper bound can therefore be optimized
+independently. This argument gives
+\[
+\mathcal L\ge \frac{604169142561}{857500000000}.
+\]
+
+\subsection{Prescribed poles and fixed-span windows}
+
+After the even change of variable, the \(i\)-th rational kernel has
+the form \(D_i F_i(y)\), where
+\[
+ F_i(y)=\frac{y^i}{\prod_{\ell\le i}(1-a_\ell y)},\qquad
+ u_\ell=\sqrt{1-a_\ell},\qquad r_\ell=\frac{1-u_\ell}{1+u_\ell}.
+\]
+The numbers \(a_\ell\) belong to a fixed compact subinterval of \((0,1)\)
+when the window proportion is fixed away from the end of the tail.
+Use \(y=(2+z+z^{-1})/4\) and set
+\[
+ B_i(z)=\prod_{\ell\le i}\frac{z-r_\ell}{1-r_\ell z},\qquad
+ C_i(y)=\tfrac12(B_i(z)+B_i(z)^{-1})-(-1)^i.
+\]
+The symmetry \(z\mapsto z^{-1}\) and the denominator identity
+\[
+ 1-a_\ell y=\frac{(z-r_\ell)(1-r_\ell z)}{z(1+r_\ell)^2}
+\]
+put \(C_i\) in \(\operatorname{span}(F_1,\ldots,F_i)\).
+It vanishes at \(y=0\) and has absolute value at most two on \([0,1]\).
+Comparing the newest highest-order pole gives its diagonal coefficient
+\(\tfrac12\prod_{\ell\le i}(u_i+u_\ell)^2\), including repeated poles.
+Bounded-node Newton divided differences show that the change-of-basis
+norm is exponential in the number of rows. Its diagonal is normalized
+to one. Passing to the complementary exterior power makes the
+change-of-basis cost \(o(msn)\), since \(sH-m=o(sn)\).
+This gives \(\mathcal L\ge331714061361/428750000000\).
+See \note{rational-chebyshev} for the divided-difference and integral
+estimates.
+
+The next probe family keeps the factorial span fixed and slides its
+window. With \(U_b(t)=b!/(t)_{b+1}\), the positive-side kernel in
+window \(j\) is
+\[
+U_{n+1}(t+j-1)^s(t+j-1)^{a-1}(t+n+j)^{s-a},
+\qquad 1\le a\le s.
+\]
+Its poles lie between \(-n-j\) and \(1-j\), an interval of length
+\(n+1\).
+The change in the finite head is handled by the existing common roots.
+For the squared probe basis the diagonal uses the same prescribed-pole
+formula. Its arithmetic benefit in the real exponent budget is
+\(\xi/2\); the finite-parameter estimate gives a coefficient exceeding
+\(0.8335166138\). The window normalization and integrality proof are in
+\note{fixed-span}.
+
+Let \(K_*\) be the scale count divided by \(B\), \(Z_*\) the sum of the
+orbit weights divided by \(B^2\), and \(W_*\) the sum of the squared
+orbit weights divided by \(B^3\), in the limit. Let
+\(\gamma=\lim u/B\) be the normalized dimension left after elimination.
+The quantity in the leading covolume estimate is
+\[
+ V_*=\frac{Z_*^2}{\gamma}-W_*.
+\]
+For the half-grid family \(\gamma=(1-\alpha)K_*\). In the fixed-span
+method choose \(r=\xi/\tau<1\), with \(\tau\) the tail-proportion
+parameter, first fix a sufficiently large finite \(\tau\), then apply
+the successive limits in \(n,s\). Its normalized exponent condition
+becomes, as \(\tau\) tends to infinity,
+\[
+ \frac{2V_*}{3}\beta^3<F(r),\qquad
+ F(r)=r^2\bigl(\tfrac32-\log(2r)\bigr)
+ +\int_0^r\int_0^r\log(\sqrt{1-x^2}+\sqrt{1-y^2})\,dx\,dy,
+\]
+with \(B=\lfloor\beta(s^2/\log s)^{1/3}\rfloor\).
+For \(v=\sqrt{1-y^2}\), integration by parts in \(x\), followed by
+averaging with the transposed expression, converts the integrand
+from the derivative term to
+\(\frac12((\sqrt{1-x^2}\sqrt{1-y^2})^{-1}-1)\).
+The integral on the unit square therefore equals
+\(\log 2+\pi^2/8-3/2\).
+It follows that \(F(1)=\pi^2/8\).
+Also \(F'(r)\ge-2r\log r>0\) for \(0<r<1\), by using
+\(\log\sqrt{1-y^2}\) as a lower bound on the moving edge.
+Every strict \(\beta^3<3\pi^2/(16V_*)\) is obtained with finite
+parameters. The coefficient for the original half-grid family is
+strictly above \(0.8339132\). The proof of the limit and the associated
+Euler product estimates are in \note{fixed-span-limit}.
+
+\section{Full grids and the loss of active orbits}
+\label{sec:full-grids}
+
+\begin{theorem}\label{thm:main}
+For the Riemann zeta function, \(\mathcal L>1.72534339\).
+\end{theorem}
+
+For the full grids use
+\(\Theta_m=\{b/m:1\le b<m\}\).
+The \(i\)-th Hurwitz sum equals \((m^i-1)\zeta(i)\).
+For any \(r_0\) distinct positive indices \(i\), all \(r_0\)-column
+minors of the elimination matrix \((m^i-1)\) are nonzero.
+A relation on the columns would give a generalized polynomial
+\(\sum_i c_i(x^i-1)\) with \(r_0+1\) positive roots, counting \(1\),
+contrary to the sparse-polynomial root bound. The quotient dimension
+is \(u=|\mathcal S_B|-r_0\).
+
+Choose a divisor-closed family \(\mathcal S_B\) of scales in
+\(\{2,\ldots,B\}\). The combined numerator for reduced denominator \(d\)
+is \(P_d^\sharp=\sum_{d\mid m,\ m\in\mathcal S_B}P_m\).
+This transform is unit triangular, so a nonzero tuple gives a nonzero
+combined orbit. In the Cauchy-transform difference equation, that orbit
+has opposite endpoint residues. A periodic combination of the Cauchy
+transforms would identify the two residues of the same translated
+numerator, forcing the numerator to vanish. This is the step that
+lets the earlier Casoratian test use the full grids, even when many
+denominators have multiple original scales.
+
+Let \(b_0\) count identically zero \(P_m\). Among the zero
+\(P_d^\sharp\), consider those with \(P_d\ne0\), and let \(h\) be
+the rank of their support rows modulo the restricted elimination row
+space. If the polynomial tuple spans a \(k\)-dimensional space,
+\(b_0+h\le u-k\). On the surviving scales every nonzero elimination row
+has support of size at least \(u-b_0+1\). Hence a collection of high
+support rows in the quotient can have rank at most \(h\) only if there
+are at most \(h\) such rows, provided the union of any \(h+1\) supports
+under consideration has size at most \(u-b_0\).
+Indeed the quotient dependence then holds before taking the quotient,
+and the rows have a triangular minor on their own active scale
+columns. In the final certificates the choice of high group enforces
+that support condition.
+
+Put \(Z=\sum_{d\in\mathcal S_B}\varphi(d)\).
+The loss bound required by the earlier probe rank argument is
+\[
+ Z_{\rm lost}\le Z(b_0+h)/u+O(B\log B).
+ \tag{1}
+\]
+Combined with the common-minor divisibility and the fixed-span budget,
+it gives
+\[
+ \mathcal L\ge(K_*-\gamma)
+       \left(\frac{3\pi^2}{16(Z_*^2/\gamma-W_*)}\right)^{1/3}.
+ \tag{2}
+\]
+Here the support estimate ensures the same degree bound in the
+Casoratian argument. The two classes of root-minor divisors use the
+squared weights and the common denominator bound \(B\).
+For the full family, \(K_*=1\), \(Z_*=3/\pi^2\),
+and \(W_*=\frac5{24}\prod_{p>2}(1-2p^{-2}+p^{-3})\).
+Taking \(\gamma\uparrow Z_*\) from below in the verified range gives
+\(\mathcal L>1.57011\).
+For the first cap, keep \(m\le3B/4\) and all \(m\) divisible by \(2\) or
+\(3\). The denominator weights then stay below \(3B/4\) and the three
+moments in (2) are computed by removing a fixed residue class family.
+This proves \(\mathcal L>1.6450225\).
+The full proof of (1) in these cases is in
+\note{all-full-grids} and \note{capped-full-grids}.
+
+\subsection{Finite divisibility masks and support budgets}
+
+For the rest of the argument let \(\mathcal P\) be a fixed prime set,
+put \(f_M=\prod_{p\in M}(1-1/p)\) and
+\(\rho_M=\prod_{p\in M}p^{-1}\prod_{p\in\mathcal P\setminus M}(1-p^{-1})\).
+Keep \(m\le B\) when \(m f_{M(m)}\le cB\), where
+\(M(m)=\{p\in\mathcal P:p\mid m\}\).
+This is a divisor-closed set since the truncated totient function
+is monotone under divisibility. Its moments can be written
+\[
+ \begin{split}
+ t_M&=\min(1,c/f_M),\qquad K_*=\sum_M\rho_Mt_M,\\
+ Z_*&=\tfrac12\!\prod_{p\notin\mathcal P}(1-p^{-2})
+       \sum_M\rho_Mf_Mt_M^2,\\
+ W_*&=\tfrac13\!\prod_{p\notin\mathcal P}(1-2p^{-2}+p^{-3})
+       \sum_M\rho_M f_M^2 t_M^3.
+ \end{split}
+\]
+For a fixed mask, residue counting and partial summation give the
+finite-prime formulas. The omitted tail changes the normalized moments
+by \(O(\sum_{p>P}p^{-2})\). Also \(w_d=\varphi(d)/B\le c\).
+
+Put \(x=b_0/u\), \(y=h/u\). A high group is constructed by choosing
+a cutoff \(v\) and retaining all shared denominators above \(vB\),
+as well as some with small supports. A denominator with mask \(M\)
+has multiplier \(a\) in its support precisely when
+\[
+ d/B\le \min(1,c/f_{M\cup M(a)})/a.
+\]
+Consequently the union of \(h+1\) supports can be bounded using the
+tail distribution of multiplier counts and by subtracting overlaps.
+If both \(a d\) and \(a'd'\) give the same column, the common column
+is counted once. The group conditions and the strict weight inequality
+are verified throughout \(x,y\ge0,\ x+y\le1\).
+The support-count argument and its exact continuous extension appear
+in \note{multiple-support}, \note{overlap-support} and
+\note{private-high-split}.
+
+Let \(J\) be the private denominators, let \(G_0\) cover the low
+shared group, and let \(E_0\) be the remaining shared denominators.
+Use prices \(0\le\mu\le\lambda\le c\) for high cancellation rows
+and zero columns, respectively. The weight bound has the form
+\[
+ \frac{Z_{\rm lost}}{B}
+ \le \sum_{d\in G_0} w_d+\lambda b_0+\mu h
+       +\sum_{d\in J}(w_d-\lambda)_+
+       +\sum_{d\in E_0}(w_d-\mu)_+.
+ \tag{3}
+\]
+A high shared row is charged at most once. When it comes from a zero
+column, its positive excess at \(\lambda\) is at most its excess at
+\(\mu\). When its own column is active, its charge is allocated to
+one of at most \(h\) high cancellations.
+Finite Euler tails bound the positive excesses, and a lower bound
+for the excess on certified low intervals is deducted from the high
+estimate. The successive refinements, including support overlap,
+joint costs for related scales, and using the actual multiplier
+endpoints for the low group, lead to the bounds through round 36
+listed below. Their analytic estimates and exact finite tests appear
+in the companion notes.
+
+\subsection{Simultaneous accounting for complete scale groups}
+
+For the last step write \(d=ma\), with \(m\) supported on \(2,3\) and
+\((a,6)=1\). For each \(a\ge B/20\), group all the selected scales
+\(d>B/5\) with that value of \(a\). A column supporting such an orbit
+has multiplier at most \(4\), and hence belongs to the same group.
+Different groups involve disjoint columns.
+For a fixed group \(C\) and active column set \(A\subset C\),
+a row with exactly one active column cannot vanish.
+Let \(b_i\) be the maximum over states with \(i\) zero columns of
+the sum of \(\varphi(m)\) over the rows with other than one active
+column. With \(z=\varphi(a)/B\) the exact upper envelope of net charges
+in this model is
+\[
+ L_C(z,\lambda)=\max_i(b_i z-i\lambda).
+\]
+Use this envelope in the branch that charges all shared rows at
+full weight. The baseline charges shared rows fully and each private
+row with the positive excess \((\varphi(m)z-\lambda)_+\).
+That baseline dominates the maximum in every state, so the
+difference is nonnegative. Being piecewise linear and homogeneous,
+it has the form \(\sum_j g_j(z-r_j\lambda)_+\) with rational
+coefficients and breakpoints. This savings test discards regions
+already covered by full shared mass and the improved private
+allowance. On the remaining regions the checker tests the earlier
+conditional high-group and two-threshold inequalities, with their
+own excess estimates.
+
+In a fixed residue mask and interval for \(a/B=t\), write
+\(z=f_MtY\) with \(0<Y\le1\) the unfixed Euler factor.
+For \(g_j>0\), convexity and the certified lower mean of \(Y\)
+give a lower estimate for the contribution. For \(g_j<0\),
+use \(Y\le1\) to give a lower estimate. Take the maximum of the
+summed lower estimate and zero on each structural interval.
+The old pair, triple and four-scale deductions belong to the
+same coprime-part decomposition. Only the portion with \(a<B/20\)
+is included in the new estimate. For a fixed exact \(2,3\)-part \(m\)
+its density is \((1-1/2)(1-1/3)/m\), times the density in the
+other prime mask. This subtraction prevents overlapping savings.
+The certificate takes the better of the original and improved
+estimates at each tested price.
+
+For the final instance set
+\[
+ c=43/100,\qquad\gamma=3337/10000,\qquad
+ \mathcal P=\{2,3,5,7,11,13\}.
+\]
+The checker uses all price indices \(35\le i\le60\) for the new
+envelope, with \(\lambda=ci/90\) in the private excess.
+It proves (1) by accepting 1650 rational rectangles and excluding
+303 outside the necessary region. The least strict accepted
+margin exceeds \(8.42\cdot10^{-8}\). The checker propagates rational
+bounds on the Euler products and \(\pi\) and compares the cube
+of (2) to the cube of each rational decimal endpoint. The coefficient
+in (2) lies strictly between \(1.72534339\) and \(1.72534358\).
+This proves Theorem~\ref{thm:main}. See \note{smooth-private}
+and the companion verifier for the state maximizations, threshold
+integration and rectangle tests.
+
+\begin{center}
+\begin{tabular}{rll}
+\toprule
+Round & Main change & Certified lower decimal \\
+\midrule
+24 & Integral probe image index       & \(0.7045704286\) \\
+25 & Prescribed rational poles        & \(0.7736771110\) \\
+26 & Fixed span of factorial windows  & \(0.8335166138\) \\
+27 & Closed limiting integral         & \(0.8339132\) \\
+28 & Full grids, then an initial cap  & \(1.6450225\) \\
+29 & Weighted caps                    & \(1.6722059\) \\
+30 & Exact support-count tails         & \(1.6782294\) \\
+31 & Unions of overlapping supports    & \(1.6880673\) \\
+32 & Joint orbit prices                & \(1.7119925\) \\
+33 & Mask-dependent shared endpoints   & \(1.7240128\) \\
+34 & Conditional Euler tail loss       & \(1.7245055\) \\
+35 & Continuous two-threshold budget   & \(1.7248948\) \\
+36 & Four-scale deduction              & \(1.7251005\) \\
+37 & Full smooth-part groups           & \(1.72534339\) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The order in this construction is \(s^{2/3}/(\log s)^{1/3}\).
+Its root-equation budget contains a term proportional to
+\(B^3\log B/s^2\). Section~\ref{sec:scope} summarizes what has been proved
+about changing that budget.
+
+
+
+\section{The growth order and individual values}
+\label{sec:scope}
+
+The constant in Theorem~\ref{thm:main} is a count of irrational odd
+zeta values. It leaves the irrationality of \(\zeta(7)\) open.
+The companion
+\href{https://github.com/janahesse580-star/odd-zeta-irrationality-count/blob/main/advances/growth-order.pdf}{paper on relative Smith factors}
+proves that a real five-scale root system can have linearly many
+relative factors at linear depth. It also gives a capacity formula
+for rational deficiencies and examples where that capacity vanishes.
+Changing the count's growth order requires a leading contribution
+uniformly across a dense scale family and sufficiently many primes.
+
+\section*{Reproducibility}
+
+The companion
+\href{https://github.com/janahesse580-star/odd-zeta-irrationality-count/tree/main/advances}{proof and certificate directory}
+includes a standard-library Python checker for the final endpoint.
+It starts from the same rational intervals for the analytic constants
+and examines the full domain of the rank inequality, with no input data
+downloads. The general statements and the limiting arguments are in
+the proofs. The scripts verify the finite rational inequalities.
+
+\end{document}

@@ -1,6 +1,17 @@
 # A lower bound for irrational odd zeta values
 
-**Follow-up · 5 December 2026 · JanaHesse580**
+**Full-grid counting and relative Smith factors · 5 December 2026 · JanaHesse580**
+
+The latest paper proves a strict lower bound of $1.72534339$ for the lower limit of $N_s(\log s)^{1/3}/s^{2/3}$ over odd $s$, where $N_s$ counts the irrational numbers in $\zeta(3),\zeta(5),\ldots,\zeta(s)$. The companion paper proves deep relative Smith factors for a family of rational-square root systems.
+
+- [Full-grid counting paper](advances/paper.pdf)
+- [Relative Smith factor paper](advances/growth-order.pdf)
+- [Historical milestones, proofs and Python checkers](advances/README.md)
+- [Individual $\zeta(7)$ research and the four-value theorem](advances/zeta7/README.md)
+
+## First follow-up
+
+**5 December 2026 · JanaHesse580**
 
 The follow-up improves the lower limit of $N_s(\log s)^{1/3}/s^{2/3}$ over odd $s$ to $137514134039/214375000000=0.6414653482868805\ldots$. It collects three refinements using the full reduced-denominator orbit set, integral probe determinants, and Chebyshev approximation in a squared variable.
 
