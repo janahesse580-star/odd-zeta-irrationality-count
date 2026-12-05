@@ -92,6 +92,18 @@ At the intermediate signed cutoff $26T-1$, the genuine relative quotient has max
 
 In the integer-valued Newton basis the short own-root lattice is a graph. Let $B_d$ be the higher-degree part of multiplication by the own-root factor and let $e_d$ be the static defect of its Jordan column. At precision $p^P$, the difference between the actual and degree-only intrinsic quotient lengths is bounded by the sum of the lengths of $\operatorname{im}(B_d\bmod p^{P+e_d})$. The corresponding layer bound sums the minimum numbers of generators of those images. An exact factorial valuation from the Newton multiplication rule makes each image a finite boundary calculation. In the stated dense family with trivial static defect, this gives asymptotically negligible normalized errors for $P=o(TB)$. At $P=TB$ a triangular restriction shows the separate boundary charges reach the natural scale. [Boundary comparison theorem](notes/odd-zeta-count-round46-elimination.md) · [Exact boundary and mixed-defect checks](checks/odd-zeta-count-round46-elimination-check.py)
 
+### Exact complete-block decomposition and fixed-grid profiles
+
+At a signed cutoff $GU-1$ with $U$ a power of an odd prime, the first $G$ Newton coefficients on every disk of width $U$ are independent. For $U>1$ all higher coefficients vanish precisely through precision $p^{1+v_p(G)}$. At the next precision the first higher coefficient has an explicit formula in the top digit of the final global Newton block. This gives the least amount of coarsening needed for independent local blocks before taking the even part. [Decomposition and sharpness](notes/odd-zeta-count-round47-packet-sharpness.md) · [Direct finite differences](checks/odd-zeta-count-round47-packet-sharpness.py)
+
+For $B=24$, $p=7$, $T=7^k$ and signed cutoff $LT-1$, the first three genuine relative layer densities $\lim_{k\to\infty}N_i/T$ are $(91/20,4217/990,1171/3960)$ at $L=25$ and $(1037/880,1,0)$ at $L=26$. At $T=7^5$ the respective exact layer counts are $(76468,71589,4969)$ and $(19806,16807,0)$. At $L=26$ the identity $N_2=T$ holds for every $k\ge1$. The proof gives a finite periodic formula for each layer. [Exact relative Smith profiles](notes/odd-zeta-count-round47-full-law.md) · [Common-quotient reconstruction](checks/odd-zeta-count-round47-full-law.py)
+
+For the same family the least square degree at which the genuine short image is surjective is $\lfloor(677T-24)/48\rfloor$. One degree lower, the genuine relative quotient is elementary abelian of dimension two for $k=1,2,3$ and dimension one for $k\ge4$. A base-$7$ phase recurrence with digits $1,3$ and an exact two-cycle proves the formula for every window. [Sharp saturation threshold](notes/odd-zeta-count-round47-fractional-threshold.md) · [Exact phase-state cycle](checks/odd-zeta-count-round47-fractional-cycle.py)
+
+### Rational obstruction from compact pivot tracks
+
+Suppose $p^2>B$, $T\ge p$, the number of arbitrary distinct eliminated odd indices is proportional to $B$, and the degree is $O(TB)$. A nonzero polynomial in the own-boundary residual span needs $\Omega(TBp)$ nonzero compact pivot evaluations. Exact representation using compact root kernels requires $\Omega(\min(T,B))$ nonpivot axes. The statements concern rational matching. The proof gives explicit bounds from actual divisor supports and a shifted Casoratian. [Compact pivot obstruction and scope](notes/odd-zeta-count-round47-pivot-obstruction.md)
+
 ## Mean-tail addendum
 
 The argument gives the stronger bound
@@ -216,11 +228,16 @@ Add $37$ to both the cap filter and the Euler conditioning set. The product tail
 
 Include $41$ in the cap filter and the Euler conditioning set. With $c=4363/10000$ and $\gamma=216858/625000$, the counting coefficient is strictly greater than $1.72553385$. The extended support refinement starts at $v_1=1/40$, has lowest left endpoint $1/80$, and retains the overlap saving already proved at each grid endpoint. The directed hinge costs use upper chords on a separate price grid. The exact check accepts 1,237 rectangles, including 57 closed by the additional support cutoffs, and excludes five. [Proof and parameters](notes/odd-zeta-count-thirteen-prime.md) · [Exact rank and coefficient checks](checks/odd-zeta-count-thirteen-prime-check.py)
 
+## Fourteen cap primes
+
+Include $43$ in both the cap filter and the Euler conditioning set. Use $c=4363/10000$ and $\gamma=1736203/5000000$. The counting coefficient is strictly greater than $1.72553498$. The exact rank proof accepts 1,319 rectangles, of which 60 use the additional support cutoffs, and excludes five. Rational cube comparisons give the interval $(1.72553498,1.72553519)$. [Proof and parameters](notes/odd-zeta-count-fourteen-prime.md) · [Exact verification](checks/odd-zeta-count-fourteen-prime-check.py)
+
 ## Reproduce the finite arithmetic
 
 Use Python 3.10 or later. Run these from the repository root. The fourth-layer, Padé, joint-pairing, interval and grouped-packet checkers, including `--free-tail`, use NumPy for blocked exact arithmetic. The other commands listed here use the standard library.
 
 ~~~sh
+python advances/checks/odd-zeta-count-fourteen-prime-check.py
 python advances/checks/odd-zeta-count-thirteen-prime-check.py
 python advances/checks/odd-zeta-count-larger-trim-check.py
 python advances/checks/odd-zeta-count-expanded-caps-check.py
@@ -268,9 +285,14 @@ python advances/checks/odd-zeta-count-round46-l26-boundary.py --group 343 --exac
 python advances/checks/odd-zeta-count-round46-l26-boundary.py --zeros
 python advances/checks/odd-zeta-count-round45-l26-depth.py --lower
 python advances/checks/odd-zeta-count-round46-elimination-check.py
+python advances/checks/odd-zeta-count-round47-packet-sharpness.py
+python advances/checks/odd-zeta-count-round47-full-law.py
+python advances/checks/odd-zeta-count-round47-full-law.py --cutoff 26
+python advances/checks/odd-zeta-count-round47-full-law.py --group 7 --zero-only --check-direct
+python advances/checks/odd-zeta-count-round47-fractional-cycle.py
 ~~~
 
-The first eight commands check the rank budgets for the counting addenda and the original counting paper. The remaining commands check the root-lattice certificates and their finite instances. At $T=15625$, the local certificate supplies the zero rank of the growing component and `--controls` computes the two bounded components. Rebuild either PDF with Tectonic.
+The first nine commands check the rank budgets for the counting addenda and the original counting paper. The remaining commands check the root-lattice certificates and their finite instances. At $T=15625$, the local certificate supplies the zero rank of the growing component and `--controls` computes the two bounded components. Rebuild either PDF with Tectonic.
 
 ~~~sh
 tectonic -X compile --outdir advances advances/paper.tex

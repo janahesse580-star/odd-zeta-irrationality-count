@@ -390,13 +390,29 @@ def rank_certificate(cap,primes,gamma,z_lo,z_all_hi,mesh,joint=True,one_penalty=
         print("Boxes closed by the additional support cutoffs",extra_boxes,flush=True)
 
 
-def certify(cap,gamma,lower,upper,mesh=80,primes=CAP_PRIMES,joint=True,one_penalty=True,split=True,
-            interpolate=True,refinement_floor=F(9,50),half_slope_support=False,
-            *,extra_refinement_floor=None,extra_refinement_depth=18,depth_limit=42):
+def counting_constants(cap,primes):
     count,z_factor,w_factor=WEIGHTED["moment_factors"](cap,primes)
     arctan=BASE["LIMIT"]["arctan_bounds"]
     a5,a239=arctan(F(1,5)),arctan(F(1,239))
     pi_lo,pi_hi=16*a5[0]-4*a239[1],16*a5[1]-4*a239[0]
+    return count,z_factor,w_factor,pi_lo,pi_hi
+
+
+def coefficient_bounds(gamma,constants):
+    count,z_factor,w_factor,pi_lo,pi_hi=constants
+    z_all_lo,z_all_hi=3/pi_hi**2,3/pi_lo**2
+    _,(psi_lo,psi_hi)=BASE["BASE"]["euler_intervals"](10_000_000)
+    w_lo,w_hi=F(5,24)*w_factor*psi_lo,F(5,24)*w_factor*psi_hi
+    v_lo,v_hi=(z_factor*z_all_lo)**2/gamma-w_hi,(z_factor*z_all_hi)**2/gamma-w_lo
+    assert 0<v_lo<=v_hi
+    return (count-gamma)**3*3*pi_lo**2/(16*v_hi),(count-gamma)**3*3*pi_hi**2/(16*v_lo)
+
+
+def certify(cap,gamma,lower,upper,mesh=80,primes=CAP_PRIMES,joint=True,one_penalty=True,split=True,
+            interpolate=True,refinement_floor=F(9,50),half_slope_support=False,
+            *,extra_refinement_floor=None,extra_refinement_depth=18,depth_limit=42):
+    constants=counting_constants(cap,primes)
+    _,z_factor,_,pi_lo,pi_hi=constants
     z_all_lo,z_all_hi=3/pi_hi**2,3/pi_lo**2
     scale=10**12
     rank_certificate(cap,primes,gamma,F(floor(scale*z_factor*z_all_lo),scale),
@@ -404,12 +420,7 @@ def certify(cap,gamma,lower,upper,mesh=80,primes=CAP_PRIMES,joint=True,one_penal
                      refinement_floor,half_slope_support,
                      extra_refinement_floor=extra_refinement_floor,
                      extra_refinement_depth=extra_refinement_depth,depth_limit=depth_limit)
-    _,(psi_lo,psi_hi)=BASE["BASE"]["euler_intervals"](10_000_000)
-    w_lo,w_hi=F(5,24)*w_factor*psi_lo,F(5,24)*w_factor*psi_hi
-    v_lo,v_hi=(z_factor*z_all_lo)**2/gamma-w_hi,(z_factor*z_all_hi)**2/gamma-w_lo
-    assert 0<v_lo<=v_hi
-    c_lo=(count-gamma)**3*3*pi_lo**2/(16*v_hi)
-    c_hi=(count-gamma)**3*3*pi_hi**2/(16*v_lo)
+    c_lo,c_hi=coefficient_bounds(gamma,constants)
     assert lower**3<c_lo<c_hi<upper**3
     print("Coefficient interval",float(c_lo)**(1/3),float(c_hi)**(1/3),flush=True)
 
