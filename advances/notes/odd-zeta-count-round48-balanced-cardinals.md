@@ -52,4 +52,6 @@ $$
 
 故单轴标量缺口只能来自 $|L-2\varphi(d)|=O(p(2^{\omega(d)}+1))$ 的过渡区。对 $B^{1/2+\epsilon}\le p\le B^{1-\epsilon}$，此类 $d$ 均匀地只有 $o(B)$ 个。证明：用一个固定有限素数集的截断欧拉比率替换 $\varphi(d)/d$，替换误差的平均值至多 $\sum_{p\text{ 未截断}}p^{-2}$。任取 $\delta>0$，选截断使此平均小于 $\delta^2$，于是差大于 $\delta$ 的分母至多 $\delta B$ 个。其余分母按有限整除型分组，各型内的截断权是正的固定倍数乘 $d$。将目标窗宽除以该倍数，再乘对应 CRT 密度即可计数。所有密度除以其倍数的总和至多 $\mathrm e$，因为这正是有限逆欧拉积的期望。固定截断后取 $B\to\infty$，再令 $\delta\downarrow0$，即得一致的 $o(B)$。因每个轴最多有 $O(TB)$ 个 Smith 因子，这部分仅能产生 $o(TB^2)$ 个正有限指数。
 
+对取 $D/T\ge (Z_*/\gamma-o(1))B$ 的标准截断计数构造，还有一个精确结论。每个保留分母满足 $\varphi(d)\le cB$，证书的正斜率给 $Z_*/\gamma>c$。用物理次数 $2D$ 内最大的整块截止，因而得到 $L-2\max_d\varphi(d)\gg B$。当 $B^{1/2+\epsilon}\le p\le B^{1-\epsilon}$ 时，所有单轴评价同时在上述整满射区。于是 $S_A=Y$，正合列化为 $Y/L_Y\simeq\mathcal E/M$，这个素数带上对任何深度均无需加标量精度偏移。
+
 运行 `python -B advances/checks/odd-zeta-count-round48-balanced-cardinals.py`，可在六个单轨道与多轨道实例中核对真根选择、必要的整值指数与实际 Vandermonde 长度。

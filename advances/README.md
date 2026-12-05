@@ -240,13 +240,18 @@ Include $41$ in the cap filter and the Euler conditioning set. With $c=4363/1000
 
 Include $43$ in both the cap filter and the Euler conditioning set. Use $c=4363/10000$ and $\gamma=1736203/5000000$. The counting coefficient is strictly greater than $1.72553498$. The exact rank proof accepts 1,319 rectangles, of which 60 use the additional support cutoffs, and excludes five. Rational cube comparisons give the interval $(1.72553498,1.72553519)$. [Proof and parameters](notes/odd-zeta-count-fourteen-prime.md) · [Exact verification](checks/odd-zeta-count-fourteen-prime-check.py)
 
-The arithmetic coefficient envelope converges uniformly as the Euler conditioning set increases, including in the small-cap limit. Its change from adjoining a prime $p$ is $O(p^{-2})$. The envelope optimizes the moment expression under the positive-slope constraint. The global rank inequalities determine which parameter values yield counting bounds. [Uniform cap-tail estimate](notes/odd-zeta-count-round48-cap-tail.md)
+## Fifteen cap primes
+
+Include $47$ in the cap filter and the Euler conditioning set. With $c=4363/10000$ and $\gamma=34746519/100000000$, the strict counting coefficient exceeds $1.72553601$. The rank proof accepts 1,455 rectangles, excludes five and uses 65 additional cutoff choices. Exact cubes give the interval $(1.72553601,1.72553622)$. [Proof and parameters](notes/odd-zeta-count-fifteen-prime.md) · [Exact verification](checks/odd-zeta-count-fifteen-prime-check.py)
+
+Under the positive-slope constraint alone, the Euler arithmetic coefficient envelope has a closed formula for every conditioning set. As the set exhausts the primes, its limit lies in $(1.73723,1.73725)$. The change from adjoining a prime $p$ is $O(p^{-2})$. The global rank inequalities determine which parameter values yield counting bounds. [Exact arithmetic envelope](notes/odd-zeta-count-round48-cap-tail.md)
 
 ## Reproduce the finite arithmetic
 
 Use Python 3.10 or later. Run these from the repository root. The fourth-layer, Padé, joint-pairing, interval and grouped-packet checkers, including `--free-tail`, use NumPy for blocked exact arithmetic. The other commands listed here use the standard library.
 
 ~~~sh
+python advances/checks/odd-zeta-count-fifteen-prime-check.py
 python advances/checks/odd-zeta-count-fourteen-prime-check.py
 python advances/checks/odd-zeta-count-thirteen-prime-check.py
 python advances/checks/odd-zeta-count-larger-trim-check.py
@@ -306,7 +311,7 @@ python advances/checks/odd-zeta-count-round48-even-depth.py --verify-direct
 python advances/checks/odd-zeta-count-round48-cap-tail.py
 ~~~
 
-The first nine commands check the rank budgets for the counting addenda and the original counting paper. The remaining commands check the root-lattice certificates and their finite instances. At $T=15625$, the local certificate supplies the zero rank of the growing component and `--controls` computes the two bounded components. Rebuild either PDF with Tectonic.
+The first ten commands check the rank budgets for the counting addenda and the original counting paper. The remaining commands check the root-lattice certificates and their finite instances. At $T=15625$, the local certificate supplies the zero rank of the growing component and `--controls` computes the two bounded components. Rebuild either PDF with Tectonic.
 
 ~~~sh
 tectonic -X compile --outdir advances advances/paper.tex
