@@ -2,10 +2,11 @@
 
 **Full-grid counting and relative Smith factors · 5 December 2026 · JanaHesse580**
 
-The [counting addendum](advances/README.md#mean-tail-addendum) gives a strict lower bound of $1.72534740$ for the lower limit of $N_s(\log s)^{1/3}/s^{2/3}$ over odd $s$, where $N_s$ counts the irrational numbers in $\zeta(3),\zeta(5),\ldots,\zeta(s)$. The companion paper proves deep relative Smith factors for a family of rational-square root systems.
+The [counting addendum](advances/README.md#balanced-price-addendum) gives a strict lower bound of $1.72536404$ for the lower limit of $N_s(\log s)^{1/3}/s^{2/3}$ over odd $s$, where $N_s$ counts the irrational numbers in $\zeta(3),\zeta(5),\ldots,\zeta(s)$. The companion paper proves deep relative Smith factors for a family of rational-square root systems.
 
 - [Full-grid counting paper](advances/paper.pdf)
 - [Relative Smith factor paper](advances/growth-order.pdf)
+- [Root-grid addendum on the second Smith layer and matrix selection](advances/README.md#root-grid-addendum)
 - [Historical milestones, proofs and Python checkers](advances/README.md)
 
 ## First follow-up
