@@ -166,7 +166,8 @@ class HighTail:
 
 
 def rank_certificate(cap,primes,gamma,z_lo,z_all_hi,mesh,joint=True,one_penalty=True,split=True,
-                     interpolate=True,refinement_floor=F(9,50),half_slope_support=False):
+                     interpolate=True,refinement_floor=F(9,50),half_slope_support=False,
+                     *,extra_refinement_floor=None,extra_refinement_depth=18,depth_limit=42):
     tail=HighTail(cap,primes)
     geometry=LOW["geometry"](cap,primes,gamma)
     ratio=z_all_hi/z_lo
@@ -204,7 +205,7 @@ def rank_certificate(cap,primes,gamma,z_lo,z_all_hi,mesh,joint=True,one_penalty=
     direct_radius=geometry["cardinality_cutoff"]
 
     @lru_cache(None)
-    def cutoff(x,y):
+    def cutoff(x,y,refine_from=refinement_floor):
         budget=gamma*(1-x)-reserve
         assert budget>0
         r=gamma*y
@@ -213,7 +214,7 @@ def rank_certificate(cap,primes,gamma,z_lo,z_all_hi,mesh,joint=True,one_penalty=
         paired=best if v<=F(1,3) else None
         for index,((v,excess),row) in enumerate(zip(support,moments)):
             for q in reversed(range(len(row))):
-                use_refinement=interpolate and refinement_floor<=v<=F(9,20) and index>0
+                use_refinement=interpolate and refine_from<=v<=F(9,20) and index>0
                 lower=moments[index-1][q] if use_refinement else row[q]
                 is_paired=joint and (q>=2 or v<=F(1,3))
                 if lower>=best[0] and (not is_paired or (paired is not None and lower>=paired[0])):
@@ -322,6 +323,7 @@ def rank_certificate(cap,primes,gamma,z_lo,z_all_hi,mesh,joint=True,one_penalty=
     assert 0<bottom<shared and gamma*(1-right)>reserve
     pending=[(F(0),right,bottom,shared,0)]
     accepted=skipped=paired_boxes=conditional_boxes=one_boxes=split_boxes=depth_max=0
+    extra_boxes=0
     minimum=F(1)
     while pending:
         x0,x1,y0,y1,depth=pending.pop()
@@ -352,12 +354,29 @@ def rank_certificate(cap,primes,gamma,z_lo,z_all_hi,mesh,joint=True,one_penalty=
             if split:
                 gain=max(gain,split_offset(x0,selected_mu,True)+y0-charged/z_lo-ratio*amount)
             paired_boxes+=int(gain>0)
+        if gain<=0 and extra_refinement_floor is not None and depth>=extra_refinement_depth:
+            extra_best,extra_paired=cutoff(x1,y1,extra_refinement_floor)
+            extra_choices=(extra_best,) if extra_paired is None else (extra_best,extra_paired)
+            for amount,alternative in extra_choices:
+                charged,price=tail.charge(gamma*y0,mu,alternative,mesh)
+                high_pairs=pairs_are_high(alternative)
+                shared_gain=y0-charged/z_lo-ratio*amount
+                gain=max(gain,offset(x0)+shared_gain)
+                if one_penalty:
+                    gain=max(gain,offset(x0+y0)-ratio*amount)
+                if split:
+                    gain=max(gain,split_offset(x0,price,high_pairs)+shared_gain)
+                if joint and high_pairs:
+                    gain=max(gain,paired_offset(x0,price)+shared_gain)
+                if gain>0:
+                    extra_boxes+=1
+                    break
         if gain>0:
             accepted+=1
             depth_max=max(depth_max,depth)
             minimum=min(minimum,gain)
             continue
-        assert depth<42,(float(x0),float(x1),float(y0),float(y1),float(gain))
+        assert depth<depth_limit,(float(x0),float(x1),float(y0),float(y1),float(gain))
         if (x1-x0)*shared>=y1-y0:
             center=(x0+x1)/2
             pending.extend(((x0,center,y0,y1,depth+1),(center,x1,y0,y1,depth+1)))
@@ -367,10 +386,13 @@ def rank_certificate(cap,primes,gamma,z_lo,z_all_hi,mesh,joint=True,one_penalty=
     print("Boxes",accepted,skipped,"paired",paired_boxes,"conditional",conditional_boxes,
           "one penalty",one_boxes,"split penalties",split_boxes,"depth",depth_max,
           "margin",float(minimum),flush=True)
+    if extra_refinement_floor is not None:
+        print("Boxes closed by the additional support cutoffs",extra_boxes,flush=True)
 
 
 def certify(cap,gamma,lower,upper,mesh=80,primes=CAP_PRIMES,joint=True,one_penalty=True,split=True,
-            interpolate=True,refinement_floor=F(9,50),half_slope_support=False):
+            interpolate=True,refinement_floor=F(9,50),half_slope_support=False,
+            *,extra_refinement_floor=None,extra_refinement_depth=18,depth_limit=42):
     count,z_factor,w_factor=WEIGHTED["moment_factors"](cap,primes)
     arctan=BASE["LIMIT"]["arctan_bounds"]
     a5,a239=arctan(F(1,5)),arctan(F(1,239))
@@ -379,7 +401,9 @@ def certify(cap,gamma,lower,upper,mesh=80,primes=CAP_PRIMES,joint=True,one_penal
     scale=10**12
     rank_certificate(cap,primes,gamma,F(floor(scale*z_factor*z_all_lo),scale),
                      F(ceil(scale*z_all_hi),scale),mesh,joint,one_penalty,split,interpolate,
-                     refinement_floor,half_slope_support)
+                     refinement_floor,half_slope_support,
+                     extra_refinement_floor=extra_refinement_floor,
+                     extra_refinement_depth=extra_refinement_depth,depth_limit=depth_limit)
     _,(psi_lo,psi_hi)=BASE["BASE"]["euler_intervals"](10_000_000)
     w_lo,w_hi=F(5,24)*w_factor*psi_lo,F(5,24)*w_factor*psi_hi
     v_lo,v_hi=(z_factor*z_all_lo)**2/gamma-w_hi,(z_factor*z_all_hi)**2/gamma-w_lo

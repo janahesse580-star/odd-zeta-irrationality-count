@@ -212,11 +212,16 @@ The cap filter uses the eleven primes $2,3,5,7,11,13,17,19,23,29,31$. Each of th
 
 Add $37$ to both the cap filter and the Euler conditioning set. The product tails exclude exactly the primes already counted in the divisibility masks, with the same outward rounding and the same support cutoff. For $c=4361/10000$ and $\gamma=138583/400000$, the resulting coefficient is strictly in $(1.72553223,1.72553243)$. The exact rank check accepts 1,775 rational rectangles, excludes five and has least positive normalized margin exceeding $2.26\cdot10^{-10}$. [Larger conditioning certificate](checks/odd-zeta-count-larger-trim-check.py)
 
+## Thirteen cap primes
+
+Include $41$ in the cap filter and the Euler conditioning set. With $c=4363/10000$ and $\gamma=216858/625000$, the counting coefficient is strictly greater than $1.72553385$. The extended support refinement starts at $v_1=1/40$, has lowest left endpoint $1/80$, and retains the overlap saving already proved at each grid endpoint. The directed hinge costs use upper chords on a separate price grid. The exact check accepts 1,237 rectangles, including 57 closed by the additional support cutoffs, and excludes five. [Proof and parameters](notes/odd-zeta-count-thirteen-prime.md) · [Exact rank and coefficient checks](checks/odd-zeta-count-thirteen-prime-check.py)
+
 ## Reproduce the finite arithmetic
 
 Use Python 3.10 or later. Run these from the repository root. The fourth-layer, Padé, joint-pairing, interval and grouped-packet checkers, including `--free-tail`, use NumPy for blocked exact arithmetic. The other commands listed here use the standard library.
 
 ~~~sh
+python advances/checks/odd-zeta-count-thirteen-prime-check.py
 python advances/checks/odd-zeta-count-larger-trim-check.py
 python advances/checks/odd-zeta-count-expanded-caps-check.py
 python advances/checks/odd-zeta-count-deeper-core-check.py
@@ -265,7 +270,7 @@ python advances/checks/odd-zeta-count-round45-l26-depth.py --lower
 python advances/checks/odd-zeta-count-round46-elimination-check.py
 ~~~
 
-The first seven commands check the rank budgets for the counting addenda and the original counting paper. The remaining commands check the root-lattice certificates and their finite instances. At $T=15625$, the local certificate supplies the zero rank of the growing component and `--controls` computes the two bounded components. Rebuild either PDF with Tectonic.
+The first eight commands check the rank budgets for the counting addenda and the original counting paper. The remaining commands check the root-lattice certificates and their finite instances. At $T=15625$, the local certificate supplies the zero rank of the growing component and `--controls` computes the two bounded components. Rebuild either PDF with Tectonic.
 
 ~~~sh
 tectonic -X compile --outdir advances advances/paper.tex
