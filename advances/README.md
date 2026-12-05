@@ -44,6 +44,18 @@ For each prime $p\ge31$, take $Q=p^a$ with $a\ge2$, $T=p^r$, $B=(Q-1)/2$ and squ
 
 For every sufficiently large $p$, auxiliary compact scales extend this exact interpolation to $\nu=\lfloor p/1000\rfloor$ simultaneous eliminated indices $3,5,\ldots,2\nu+1$ at the same degree. The correction handles every reduced denominator of the compact pivots, including proper divisors. The entire selector can be chosen to have no common right eigenline. For $Q=p^2$ the number of eliminated indices is of order $\sqrt B$. The proof is still adapted to one prime and leaves a gap to the linear-in-$B$ elimination regime of the counting proof. [Multiple-elimination proof](notes/odd-zeta-count-round41-multiple-elimination.md) · [Exact pivot and correction checks](checks/odd-zeta-count-round41-multiple-elimination-check.py)
 
+### One scale family across a prime band
+
+For the actual weighted-cap family and any fixed $\delta>0$, take $L=\lfloor c_\delta\sqrt B\rfloor$, where $2c_\delta^2<\delta$. With the first $\lfloor L/10\rfloor$ odd indices starting at $3$ eliminated, the true own-root kernel has exactly the same compact integral image as the full source for every $p>L$, at any common window $T$ and square degree $D\ge\delta BT$. The argument transfers each $p$-divisible coordinate to its $p$-free part, then corrects the elimination residual on small divisor orbits. It applies even when the full compact image is unsaturated. The relative compact quotient is therefore zero across this prime band in the stated index regime. [Common-scale proof](notes/odd-zeta-count-round42-literature.md) · [Modular reconstruction checks](checks/odd-zeta-count-round42-literature-check.py)
+
+### Low-degree remainders for the linear index regime
+
+For the weighted-cap geometry with approximately $0.411136B$ arbitrary eliminated odd indices, freeze the $p$-divisible raw coordinates and take $T=p^k$. Simultaneous integer-valued division handles the high-degree elimination terms with bounded $p$-adic cost as $T$ grows. It reduces the remaining problem to individual remainders of degree below $0.214BT$, with at most $(0.0443+o(1))TB^2$ total coordinates. The recursion on unpivoted high orbits splits into blocks of size at most six. The coupled low-degree map still requires a rank or length estimate. [Remainder reduction](notes/odd-zeta-count-round42-elimination.md) · [Exact finite checks](checks/odd-zeta-count-round42-elimination-check.py)
+
+### The fourth-layer pairing and a dual Padé model
+
+The five-scale pairing modulo $625$ can be evaluated in packets of 25 residue disks. Its liftable right space has one scalar channel of growing dimension and two components of dimension at most ten. A coupled Padé system also gives an exact dual representation at every precision in the degree-truncated model. The real-root congruence transfers the result to the actual system through precision $5^{k+3}$. The global left-lift constraints still determine the fourth-layer rank. [Digital and Padé reductions](notes/odd-zeta-count-round42-hankel.md) · [Exact checks](checks/odd-zeta-count-round42-hankel-check.py)
+
 ## Mean-tail addendum
 
 The argument gives the stronger bound
@@ -130,7 +142,7 @@ At $c=43/100$ and $\gamma=166997/500000$, with the same cap primes and refinemen
 
 ## Reproduce the finite arithmetic
 
-Use Python 3.10 or later. Run these from the repository root. The checkers and their sibling helper scripts use the standard library.
+Use Python 3.10 or later. Run these from the repository root. The fourth-layer and Padé checker uses NumPy for blocked exact arithmetic. The other commands listed here use the standard library.
 
 ~~~sh
 python advances/checks/odd-zeta-count-euler-tail-check.py
@@ -146,6 +158,9 @@ python advances/checks/odd-zeta-count-round40-literature-check.py
 python advances/checks/odd-zeta-count-round41-hankel-check.py
 python advances/checks/odd-zeta-count-round41-literature-check.py
 python advances/checks/odd-zeta-count-round41-multiple-elimination-check.py
+python advances/checks/odd-zeta-count-round42-literature-check.py
+python advances/checks/odd-zeta-count-round42-elimination-check.py
+python advances/checks/odd-zeta-count-round42-hankel-check.py
 ~~~
 
 The first four commands check the rank budgets for the three counting addenda and the original counting paper. The remaining commands check finite instances of the root-lattice results. The proofs give the general statements. Rebuild either PDF with Tectonic.

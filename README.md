@@ -6,7 +6,7 @@ The [counting addendum](advances/README.md#euler-tail-addendum) gives a strict l
 
 - [Full-grid counting paper](advances/paper.pdf)
 - [Relative Smith factor paper](advances/growth-order.pdf)
-- [Root-grid addenda on the second and third Smith layers and dense matrix selection](advances/README.md#root-grid-addendum)
+- [Root-grid addenda on Smith layers, common prime bands, and dense elimination](advances/README.md#root-grid-addendum)
 - [Historical milestones, proofs and Python checkers](advances/README.md)
 
 ## First follow-up
