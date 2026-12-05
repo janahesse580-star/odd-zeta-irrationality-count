@@ -7,7 +7,6 @@ The latest paper proves a strict lower bound of $1.72534339$ for the lower limit
 - [Full-grid counting paper](advances/paper.pdf)
 - [Relative Smith factor paper](advances/growth-order.pdf)
 - [Historical milestones, proofs and Python checkers](advances/README.md)
-- [Individual $\zeta(7)$ research and the four-value theorem](advances/zeta7/README.md)
 
 ## First follow-up
 
