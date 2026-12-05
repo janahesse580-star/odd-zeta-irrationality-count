@@ -86,6 +86,12 @@ The same example has genuine maximum Smith exponent exactly $3$ for every $T=7^k
 
 At the larger complete signed cutoffs $27T-1$ and $28T-1$, taking the even part gives genuine elementary abelian $7$-groups. At $T=7^5$, their exact dimensions are 5,589 and 3,247, respectively. In both cases the dimension for every $T=7^k$, $k\ge1$, is a linear function of $T$ plus a bounded error determined by $T\bmod7920$. [Exact higher-degree counts](notes/odd-zeta-count-round45-common-rows.md#5-次数增加后的精确初等商)
 
+At the intermediate signed cutoff $26T-1$, the genuine relative quotient has maximum Smith exponent exactly $2$ for every $T=7^k$, $k\ge1$. The inner lattice over a half-interval has two third-layer factors. Computing the deleted observation rows in its Smith coordinates gives zero third-layer factors in all 88 open charts. The zero charts give the same upper bound, and the marked even zero chart gives at least three second-layer factors. [Uniform depth-two proof](notes/odd-zeta-count-round46-l26-depth.md) · [Exact coordinate reductions](checks/odd-zeta-count-round46-l26-boundary.py)
+
+### Own-root comparison at growing depth
+
+In the integer-valued Newton basis the short own-root lattice is a graph. Let $B_d$ be the higher-degree part of multiplication by the own-root factor and let $e_d$ be the static defect of its Jordan column. At precision $p^P$, the difference between the actual and degree-only intrinsic quotient lengths is bounded by the sum of the lengths of $\operatorname{im}(B_d\bmod p^{P+e_d})$. The corresponding layer bound sums the minimum numbers of generators of those images. An exact factorial valuation from the Newton multiplication rule makes each image a finite boundary calculation. In the stated dense family with trivial static defect, this gives asymptotically negligible normalized errors for $P=o(TB)$. At $P=TB$ a triangular restriction shows the separate boundary charges reach the natural scale. [Boundary comparison theorem](notes/odd-zeta-count-round46-elimination.md) · [Exact boundary and mixed-defect checks](checks/odd-zeta-count-round46-elimination-check.py)
+
 ## Mean-tail addendum
 
 The argument gives the stronger bound
@@ -253,6 +259,10 @@ python advances/checks/odd-zeta-count-round45-common-rows.py --group 7 --precisi
 python advances/checks/odd-zeta-count-round45-common-rows.py --group 7 --precision 2 --upper-layer --cutoff 27
 python advances/checks/odd-zeta-count-round45-common-rows.py --cutoff 27 --exact-first-layer
 python advances/checks/odd-zeta-count-round45-common-rows.py --cutoff 28 --exact-first-layer
+python advances/checks/odd-zeta-count-round46-l26-boundary.py --group 343 --exact
+python advances/checks/odd-zeta-count-round46-l26-boundary.py --zeros
+python advances/checks/odd-zeta-count-round45-l26-depth.py --lower
+python advances/checks/odd-zeta-count-round46-elimination-check.py
 ~~~
 
 The first seven commands check the rank budgets for the counting addenda and the original counting paper. The remaining commands check the root-lattice certificates and their finite instances. At $T=15625$, the local certificate supplies the zero rank of the growing component and `--controls` computes the two bounded components. Rebuild either PDF with Tectonic.
