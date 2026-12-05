@@ -140,11 +140,33 @@ The checker rounds every suffix sum outward and reverses its rounding direction 
 
 At $c=43/100$ and $\gamma=166997/500000$, with the same cap primes and refinement floor, the [exact verifier](checks/odd-zeta-count-euler-tail-check.py) accepts 6,709 rational rectangles and excludes 1,359. The least normalized accepted margin exceeds $9.14\cdot10^{-7}$. Rational comparisons of the cubes give the strict coefficient interval $(1.72540225,1.72540243)$.
 
+## Deeper smooth-core and support addendum
+
+The strict lower bound becomes
+
+$$
+\liminf_{\substack{s\to\infty\\s\text{ odd}}}
+\frac{N_s(\log s)^{1/3}}{s^{2/3}}>1.72546632.
+$$
+
+For the complete private groups, write each scale as $ma$, where $m$ has prime factors only $2,3$ and $(a,6)=1$. Extend the complete groups from $a\ge B/20$ to $a\ge B/100$. The denominators charged within each group still satisfy $d>B/5$, so every possible support multiplier is at most four, preserving the same prime-to-six part. The scope of the old exterior discounts is reduced to $a<B/100$ by partitioning its integrals at the new cut points $d/B=m/100$. The exact density of a fixed smooth part is $(1-1/2)(1-1/3)/m$, times the remaining mask density. Thus each private discount is charged in one group or in the remaining exterior region.
+
+For the remaining support check, let $S$ be the normalized upper bound for total shared weight, and let $b+x/2$ be the private line at the balanced price. Points still requiring verification satisfy $b+x/2+y<S$. Write $U=2(S-b)$. In a rectangle with upper coordinates $x_1,y_1$, the support budget for $q\ge2$ uses the bound
+
+$$
+x+qy\le\min\{x_1+qy_1,U+(q-2)y_1\}.
+$$
+
+For $q=1$ the bound is $\min\{x_1+y_1,(x_1+U)/2\}$. Both follow by intersecting the rectangle with $x+2y\le U$ before estimating the linear support charge. The adjusted upper bound replaces $x_1+qy_1$ only in the slack for the continuous support cutoff. This retains the fixed positive reserve and the same charge inequalities.
+
+Use $c=10917/25000$, $\gamma=68289/200000$, cap primes $2,3,5,7,11,13$, the directed Euler-tail hinge bounds, and refinement floor $1/10$. The [exact verifier](checks/odd-zeta-count-deeper-core-check.py) accepts 647 rational rectangles and excludes four. The least normalized accepted margin exceeds $5.80\cdot10^{-11}$, and rational cube comparisons give the strict interval $(1.72546632,1.72546651)$ for the resulting coefficient.
+
 ## Reproduce the finite arithmetic
 
 Use Python 3.10 or later. Run these from the repository root. The fourth-layer and Padé checker uses NumPy for blocked exact arithmetic. The other commands listed here use the standard library.
 
 ~~~sh
+python advances/checks/odd-zeta-count-deeper-core-check.py
 python advances/checks/odd-zeta-count-euler-tail-check.py
 python advances/checks/odd-zeta-count-balanced-private-check.py
 python advances/checks/odd-zeta-count-mean-private-check.py
@@ -163,7 +185,7 @@ python advances/checks/odd-zeta-count-round42-elimination-check.py
 python advances/checks/odd-zeta-count-round42-hankel-check.py
 ~~~
 
-The first four commands check the rank budgets for the three counting addenda and the original counting paper. The remaining commands check finite instances of the root-lattice results. The proofs give the general statements. Rebuild either PDF with Tectonic.
+The first five commands check the rank budgets for the four counting addenda and the original counting paper. The remaining commands check finite instances of the root-lattice results. The proofs give the general statements. Rebuild either PDF with Tectonic.
 
 ~~~sh
 tectonic -X compile --outdir advances advances/paper.tex

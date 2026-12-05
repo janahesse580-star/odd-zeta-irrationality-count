@@ -166,7 +166,7 @@ class HighTail:
 
 
 def rank_certificate(cap,primes,gamma,z_lo,z_all_hi,mesh,joint=True,one_penalty=True,split=True,
-                     interpolate=True,refinement_floor=F(9,50)):
+                     interpolate=True,refinement_floor=F(9,50),half_slope_support=False):
     tail=HighTail(cap,primes)
     geometry=LOW["geometry"](cap,primes,gamma)
     ratio=z_all_hi/z_lo
@@ -174,6 +174,10 @@ def rank_certificate(cap,primes,gamma,z_lo,z_all_hi,mesh,joint=True,one_penalty=
     lines=OVERLAP["tail_zero_envelope"](cap,primes,gamma,z_lo)
     private_lines=LOW["private_envelope"](cap,primes,gamma,z_lo)
     assert all(slope>0 for _,slope in private_lines)
+    seam = None
+    if half_slope_support:
+        intercept = max(constant for constant,slope in private_lines if slope == F(1,2))
+        seam = 2*(shared-intercept)
     pieces=list(geometry["high_profile"](gamma,shared))
     assert pieces[0][0]==0 and pieces[-1][1]==shared
     support=LOW["support_costs"](cap,primes,mesh)
@@ -216,6 +220,13 @@ def rank_certificate(cap,primes,gamma,z_lo,z_all_hi,mesh,joint=True,one_penalty=
                     continue
                 cost=excess[q] if q<len(excess) else F(0)
                 slack=budget-q*r-cost
+                if seam is not None:
+                    # Points not yet covered by the full-shared estimate
+                    # satisfy x + 2*y <= seam, even in a straddling box.
+                    if q >= 2:
+                        slack = max(slack, gamma*(1-seam-(q-2)*y)-reserve-cost)
+                    elif q == 1:
+                        slack = max(slack, gamma*(1-(x+seam)/2)-reserve-cost)
                 if slack<0:
                     continue
                 if use_refinement:
@@ -359,7 +370,7 @@ def rank_certificate(cap,primes,gamma,z_lo,z_all_hi,mesh,joint=True,one_penalty=
 
 
 def certify(cap,gamma,lower,upper,mesh=80,primes=CAP_PRIMES,joint=True,one_penalty=True,split=True,
-            interpolate=True,refinement_floor=F(9,50)):
+            interpolate=True,refinement_floor=F(9,50),half_slope_support=False):
     count,z_factor,w_factor=WEIGHTED["moment_factors"](cap,primes)
     arctan=BASE["LIMIT"]["arctan_bounds"]
     a5,a239=arctan(F(1,5)),arctan(F(1,239))
@@ -368,7 +379,7 @@ def certify(cap,gamma,lower,upper,mesh=80,primes=CAP_PRIMES,joint=True,one_penal
     scale=10**12
     rank_certificate(cap,primes,gamma,F(floor(scale*z_factor*z_all_lo),scale),
                      F(ceil(scale*z_all_hi),scale),mesh,joint,one_penalty,split,interpolate,
-                     refinement_floor)
+                     refinement_floor,half_slope_support)
     _,(psi_lo,psi_hi)=BASE["BASE"]["euler_intervals"](10_000_000)
     w_lo,w_hi=F(5,24)*w_factor*psi_lo,F(5,24)*w_factor*psi_hi
     v_lo,v_hi=(z_factor*z_all_lo)**2/gamma-w_hi,(z_factor*z_all_hi)**2/gamma-w_lo
