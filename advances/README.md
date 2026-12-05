@@ -13,6 +13,7 @@ $$
 | --- | --- |
 | **Full-grid bounds for irrational odd zeta values** | [PDF](paper.pdf), [LaTeX](paper.tex), [final rational certificate](checks/odd-zeta-count-smooth-private-check.py) |
 | **Deep relative Smith factors in rational-square root systems** | [PDF](growth-order.pdf), [LaTeX](growth-order.tex), [GitHub reading version](growth-order.md) |
+| **Moving lower endpoint and early Hankel refinements** | [Window theorem, Taylor basis and lower-order terms](notes/odd-zeta-count-early-results.md) |
 
 The counting paper covers the denominator bands and half-grid improvements in rounds 10–20, then the fixed-span and full-grid methods in rounds 24–37. It connects the [initial paper](../paper.pdf) to the [rounds 21–23 follow-up](../followup/paper.pdf). The progression in the common normalization includes the [closed fixed-span integral](notes/odd-zeta-count-fixed-span-limit.md), [full grids](notes/odd-zeta-count-all-full-grids.md), [weighted caps](notes/odd-zeta-count-weighted-caps.md) and [complete groups of related scales](notes/odd-zeta-count-smooth-private.md).
 
@@ -101,6 +102,8 @@ For $B=24$, $p=7$, $T=7^k$ and signed cutoff $LT-1$, the first three genuine rel
 For the same family the least square degree at which the genuine short image is surjective is $\lfloor(677T-24)/48\rfloor$. One degree lower, the genuine relative quotient is elementary abelian of dimension two for $k=1,2,3$ and dimension one for $k\ge4$. A base-$7$ phase recurrence with digits $1,3$ and an exact two-cycle proves the formula for every window. [Sharp saturation threshold](notes/odd-zeta-count-round47-fractional-threshold.md) · [Exact phase-state cycle](checks/odd-zeta-count-round47-fractional-cycle.py)
 
 ### Rational obstruction from compact pivot tracks
+
+For the fixed six-prime cap family, the pure degree-shortening capacity vanishes for every sufficiently large own prime, uniformly in the distinct eliminated odd indices. The same argument gives a strict coefficient-span gap. This concerns rational rank. The companion notes compute exact static Smith exponents for consecutive odd indices under class-balance hypotheses, bound the orbit support needed for deep true relative characters, and give full-layer interpolation bounds when the block degree and cycle conditions hold. [Zero capacity](notes/odd-zeta-count-round38-elimination.md) · [Static exponents](notes/odd-zeta-count-round39-elimination.md) · [Deep dual support](notes/odd-zeta-count-round40-elimination.md) · [Block interpolation](notes/odd-zeta-count-round41-elimination.md)
 
 Suppose $p^2>B$, $T\ge p$, the number of arbitrary distinct eliminated odd indices is proportional to $B$, and the degree is $O(TB)$. A nonzero polynomial in the own-boundary residual span needs $\Omega(TBp)$ nonzero compact pivot evaluations. Exact representation using compact root kernels requires $\Omega(\min(T,B))$ nonpivot axes. The statements concern rational matching. The proof gives explicit bounds from actual divisor supports and a shifted Casoratian. [Compact pivot obstruction and scope](notes/odd-zeta-count-round47-pivot-obstruction.md)
 
@@ -249,6 +252,10 @@ Include $43$ in both the cap filter and the Euler conditioning set. Use $c=4363/
 Include $47$ in the cap filter and the Euler conditioning set. With $c=4363/10000$ and $\gamma=34746519/100000000$, the strict counting coefficient exceeds $1.72553601$. The rank proof accepts 1,455 rectangles, excludes five and uses 65 additional cutoff choices. Exact cubes give the interval $(1.72553601,1.72553622)$. [Proof and parameters](notes/odd-zeta-count-fifteen-prime.md) · [Exact verification](checks/odd-zeta-count-fifteen-prime-check.py)
 
 Under the positive-slope constraint alone, the Euler arithmetic coefficient envelope has a closed formula for every conditioning set. As the set exhausts the primes, its limit lies in $(1.73723,1.73725)$. The change from adjoining a prime $p$ is $O(p^{-2})$. The global rank inequalities determine which parameter values yield counting bounds. [Exact arithmetic envelope](notes/odd-zeta-count-round48-cap-tail.md)
+
+## Exact aggregation of overlap costs
+
+For fixed support cutoffs, the overlap saving is affine in the reciprocal cap weight between endpoint crossings. Summing the mask density and its first moment on each interval evaluates the original rational sum exactly. The optional test compares all twelve entries at one cutoff using sixteen cap primes, and observes the same positive savings as the original summation. [Proof](notes/odd-zeta-count-round49-support-sweep.md) · [Exact comparison](checks/odd-zeta-count-round49-support-sweep.py)
 
 ## Reproduce the finite arithmetic
 
