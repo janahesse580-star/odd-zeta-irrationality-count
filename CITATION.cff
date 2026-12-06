@@ -5,8 +5,16 @@ authors:
   - name: "janahesse580-star"
 version: "2.0.0"
 date-released: "2026-12-07"
+doi: "10.5281/zenodo.24908067"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24908067"
+    description: "Zenodo Concept DOI (all versions)"
+  - type: doi
+    value: "10.5281/zenodo.24908068"
+    description: "Zenodo Version DOI (v2.0.0)"
 repository-code: "https://github.com/janahesse580-star/odd-zeta-irrationality-count"
-url: "https://github.com/janahesse580-star/odd-zeta-irrationality-count"
+url: "https://doi.org/10.5281/zenodo.24908067"
 keywords:
   - Riemann zeta function
   - odd zeta values

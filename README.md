@@ -1,5 +1,7 @@
 # A Lower Bound of Order $s^{2/3}/(\log s)^{1/3}$ for Irrational Odd Zeta Values
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24908067.svg)](https://doi.org/10.5281/zenodo.24908067)
+
 **Full-grid counting and relative Smith factors · Version 2.0 · Revised 7 December 2026 · JanaHesse580**
 
 Let $N_s$ denote the number of irrational values among $\zeta(3),\zeta(5),\ldots,\zeta(s)$ for odd $s$. This repository establishes a lower bound of order $s^{2/3}/(\log s)^{1/3}$—advancing the growth order beyond $\sqrt{s\log\log s/\log s}$—and proves the explicit asymptotic constant
@@ -54,3 +56,19 @@ For the full list of root-grid and relative Smith factor verifiers, see [advance
 
 - **First follow-up (5 December 2026):** [followup/paper.pdf](followup/paper.pdf) · [LaTeX](followup/paper.tex) · [Companion checks](followup/README.md) — improves the constant to $137514134039/214375000000 \approx 0.64146535$ via full reduced-denominator orbits, integral probe determinants, and squared-variable Chebyshev approximation.
 - **First preprint (v1.0.0, 5 December 2026):** [paper.pdf](paper.pdf) · [LaTeX](paper.tex) — introduces denominator-dependent auxiliary polynomials, shared Casoratian zeros, and maximal-minor divisibility, raising the order to $s^{2/3}/(\log s)^{1/3}$ ($\ge 0.03964143$; intermediate stages $s^{2/3}/\log s \ge 0.070965$ and $s^{2/3}/(\log s)^{1/3} \ge 0.002948$) together with explicit finite cutoffs.
+
+## Citation
+
+If you use these manuscripts, exact certificates, or formalizations, please cite the Zenodo archive (Concept DOI [`10.5281/zenodo.24908067`](https://doi.org/10.5281/zenodo.24908067), v2.0.0 DOI [`10.5281/zenodo.24908068`](https://doi.org/10.5281/zenodo.24908068)):
+
+```bibtex
+@misc{janahesse580star2026oddzetacount,
+  author       = {{janahesse580-star}},
+  title        = {A lower bound of order $s^{2/3}/(\log s)^{1/3}$ for irrational odd zeta values},
+  year         = {2026},
+  howpublished = {Zenodo},
+  version      = {v2.0.0},
+  doi          = {10.5281/zenodo.24908067},
+  url          = {https://doi.org/10.5281/zenodo.24908067}
+}
+```
