@@ -6,10 +6,11 @@
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newcommand{\note}[1]{\href{https://github.com/janahesse580-star/odd-zeta-irrationality-count/blob/main/advances/notes/odd-zeta-count-#1.md}{\texttt{#1}}}
+\newcommand{\checkfile}[2]{\href{https://github.com/janahesse580-star/odd-zeta-irrationality-count/blob/main/advances/checks/odd-zeta-count-#1.py}{#2}}
 \title[Full-grid bounds for irrational odd zeta values]{Full-grid bounds for irrational odd zeta values}
 \author{JanaHesse580}
 \address{GitHub: \url{https://github.com/janahesse580-star}}
-\date{5 December 2026}
+\date{Revised 6 December 2026}
 \subjclass[2020]{11J72, 11M06, 11J13}
 \keywords{Riemann zeta function, irrationality, full grids, rational Chebyshev functions}
 \begin{document}
@@ -17,12 +18,13 @@
 Let \(N_s\) count the irrational numbers among
 \(\zeta(3),\zeta(5),\ldots,\zeta(s)\) for odd \(s\).
 We prove that the lower limit of \(N_s(\log s)^{1/3}/s^{2/3}\)
-is strictly larger than \(1.72534339\). Fixed-span rational probes reduce
+is strictly larger than \(1.72553601\). Fixed-span rational probes reduce
 the analytic exponent condition to an explicit integral. Full noninteger
-grids enlarge the scale set, and simultaneous accounting for the
-shared denominator directions controls the loss of active orbits.
-We give the intermediate estimates and link each refinement to its
-proof and rational-arithmetic certificate.
+grids enlarge the scale set. Joint accounting for shared denominator
+directions and directed bounds for the remaining Euler product control
+the loss of active orbits. The final rank certificate conditions on the
+fifteen primes at most \(47\). We also give the arithmetic envelope of
+the coefficient formula and an exact method to aggregate overlap savings.
 \end{abstract}
 \maketitle
 
@@ -35,8 +37,9 @@ common-root lattice and rational linear forms. The
 gives \(0.6414653482868805\ldots\) by estimating determinants of probes.
 Section~\ref{sec:coefficient-bridge} accounts for the earlier steps
 leading to that follow-up. Sections~\ref{sec:probes} and
-\ref{sec:full-grids} give the subsequent analytic and arithmetic
-refinements, including the strongest bound. The companion proofs
+\ref{sec:full-grids} develop the fixed-span and full-grid arguments.
+Section~\ref{sec:larger-caps} proves the fifteen-prime bound.
+The companion proofs
 specify the original constructions, intermediate parameters and all
 finite inference steps used by the exact rational certificates.
 
@@ -497,7 +500,7 @@ Euler product estimates are in \note{fixed-span-limit}.
 \section{Full grids and the loss of active orbits}
 \label{sec:full-grids}
 
-\begin{theorem}\label{thm:main}
+\begin{theorem}\label{thm:six-prime}
 For the Riemann zeta function, \(\mathcal L>1.72534339\).
 \end{theorem}
 
@@ -626,7 +629,7 @@ in the companion notes.
 
 \subsection{Simultaneous accounting for complete scale groups}
 
-For the last step write \(d=ma\), with \(m\) supported on \(2,3\) and
+For the six-prime baseline write \(d=ma\), with \(m\) supported on \(2,3\) and
 \((a,6)=1\). For each \(a\ge B/20\), group all the selected scales
 \(d>B/5\) with that value of \(a\). A column supporting such an orbit
 has multiplier at most \(4\), and hence belongs to the same group.
@@ -666,7 +669,7 @@ other prime mask. This subtraction prevents overlapping savings.
 The certificate takes the better of the original and improved
 estimates at each tested price.
 
-For the final instance set
+For this six-prime instance set
 \[
  c=43/100,\qquad\gamma=3337/10000,\qquad
  \mathcal P=\{2,3,5,7,11,13\}.
@@ -679,7 +682,7 @@ margin exceeds \(8.42\cdot10^{-8}\). The checker propagates rational
 bounds on the Euler products and \(\pi\) and compares the cube
 of (2) to the cube of each rational decimal endpoint. The coefficient
 in (2) lies strictly between \(1.72534339\) and \(1.72534358\).
-This proves Theorem~\ref{thm:main}. See \note{smooth-private}
+This proves Theorem~\ref{thm:six-prime}. See \note{smooth-private}
 and the companion verifier for the state maximizations, threshold
 integration and rectangle tests.
 
@@ -707,33 +710,205 @@ Round & Main change & Certified lower decimal \\
 \end{center}
 
 The order in this construction is \(s^{2/3}/(\log s)^{1/3}\).
-Its root-equation budget contains a term proportional to
-\(B^3\log B/s^2\). Section~\ref{sec:scope} summarizes what has been proved
-about changing that budget.
+Its root-equation budget contains a term proportional to \(B^3\log B/s^2\).
 
+\section{Directed Euler bounds and larger cap-prime sets}
+\label{sec:larger-caps}
 
+\begin{theorem}\label{thm:main}
+For the Riemann zeta function,
+\[
+ \mathcal L=\liminf_{\substack{s\to\infty\\s\ {\rm odd}}}
+ \frac{N_s(\log s)^{1/3}}{s^{2/3}}>1.72553601.
+\]
+\end{theorem}
 
-\section{The growth order and individual values}
+The improvement keeps the coefficient formula (2). It enlarges the
+cap-prime set and verifies (1) for the resulting denser family.
+We give the analytic estimates that justify the directed charges and the
+finite reductions needed for the final rank certificate.
+
+\subsection{Directed hinge integrals}
+
+After conditioning on a cap mask, write the residual totient factor as
+\(YR\), where \(Y\) is a product over a fixed finite set of remaining
+primes and \(R\) is the independent tail. Each prime \(p\) in \(Y\)
+contributes \(1-1/p\) with probability \(1/p\) and \(1\) otherwise.
+The certificate updates this finite product distribution with rounding
+down and up on a rational grid, giving coupled products
+\(Y^-\le Y\le Y^+\). Let \(r_-\le \mathbb E R\le r_+\) be directed
+bounds, with \(0<R\le1\). For \(b,a\ge0\), Jensen's inequality and
+\((uR-a)_+\le R(u-a)_+\) give
+\[
+ \mathbb E[(br_-Y^- -a)_+]
+ \le \mathbb E[(bYR-a)_+]
+ \le r_+\mathbb E[(bY^+-a)_+] .
+\]
+These bounds apply to the signed sums of hinge integrals in the
+complete scale groups. For a positive summand in a certified saving,
+use the lower integral. For a negative summand, use the upper integral.
+On each structural interval the weight before the tail is \(b=ft\),
+where \(t\) is the normalized scale and \(f\) is its mask factor.
+Writing \(M_j=\mathbb E[V^j\mathbf1_{\{ftV>a\}}]\) for a grid product
+\(V\), the primitive at \(t\) is
+\[
+   \frac{ft^2}{2}\left(M_1-2\frac{a}{ft}M_0+
+                       \left(\frac{a}{ft}\right)^2M_{-1}\right).
+\]
+The terms for a state are zero up to its activation threshold. This
+formula therefore computes the integral from suffix sums with directed
+rounding. An upper bound for total excess minus a lower bound for
+shared excess bounds private excess from above. A positive-weight hinge
+integral is convex in the price, so upper chords on the price grid
+remain upper bounds between tabulated prices.
+See the \checkfile{euler-tail-check}{Euler-tail certificate} and
+\note{thirteen-prime}.
+
+\subsection{Support refinement and rank coverage}
+
+The larger cap family uses the same rule for divisor closure. The
+conditioning set contains exactly its cap primes. The low group is
+selected by its actual multiplier support, with an overlap deduction at
+the cutoff \(v_1=i/80\). Let \(C^*(v_1,q)\) bound the resulting support
+excess at budget \(q\), and let \(C_{\rm raw}(v,q)\) be the corresponding
+sum counting each multiplier incidence separately. For
+\(v_1-1/80\le v\le v_1\), an upper bound is
+\[
+ C^*(v_1,q)+C_{\rm raw}(v,q)-C_{\rm raw}(v_1,q).
+\]
+Indeed, only the newly included interval is charged without its
+overlap deduction. The search takes \(v_1\ge1/10\) and also permits
+\(v_1\ge1/40\) on rectangles at subdivision depth at least \(18\).
+The smallest left endpoint is \(1/80\), so multipliers \(j\ge81\),
+whose endpoints are at most \(1/j\), cannot change these support sums.
+
+The balanced private price \(\lambda=z_-/(2\gamma)\), for the directed
+lower weight \(z_-\le Z_*\), gives a half-slope line in \(x\) for the
+private allowance. On the part of the plane where this line and \(y\)
+have yet to cover the full shared weight, it imposes an upper bound on
+\(x+2y\). Incorporating that bound into the support comparison
+improves the uniform bound at the corners of a rectangle. The
+high and zero-column charges still use ordered prices
+\(0\le\mu\le\lambda\le c\) from (3).
+The exact checker uses rational rectangles to cover the domain of
+\((x,y)\) left by the private and small-\(y\) estimates. Each retained
+rectangle has positive margin for (1) after the low-support budget and
+the directed charges have been applied throughout the rectangle.
+The proofs of these tests are in \note{private-high-split},
+\note{thirteen-prime} and \note{fifteen-prime}.
+
+For Theorem~\ref{thm:main}, use \(c=4363/10000\),
+\(\gamma=34746519/100000000\), and all fifteen primes at most \(47\).
+The \checkfile{fifteen-prime-check}{full rational certificate}
+accepts \(1455\) rectangles and excludes \(5\). The additional cutoffs
+close \(65\) of the accepted rectangles. The maximum accepted depth is
+\(37\) and the least normalized margin exceeds \(1.24\cdot10^{-12}\).
+The directed Euler-product and \(\pi\) bounds give, by rational cube
+comparison, the interval \((1.72553601,1.72553622)\) for the expression
+on the right of (2). This proves Theorem~\ref{thm:main}.
+
+\begin{center}
+\small
+\begin{tabular}{rllrr}
+\toprule
+Round & Certified refinement & Cap primes & \(\gamma\) & Lower decimal \\
+\midrule
+39 & Tail mean for negative hinges & through \(13\) & .33372    & 1.72534740 \\
+40 & Balanced private price        & through \(13\) & .333803   & 1.72536404 \\
+41 & Directed Euler integration    & through \(13\) & .333994   & 1.72540225 \\
+42 & Larger smooth components      & through \(13\) & .341445   & 1.72546632 \\
+43 & Expanded cap mask             & through \(31\) & .346092   & 1.72552988 \\
+44 & Expanded Euler conditioning   & through \(37\) & .3464575  & 1.72553223 \\
+46 & Smaller support cutoffs       & through \(41\) & .3469728  & 1.72553385 \\
+47 & Fourteen-prime mask           & through \(43\) & .3472406  & 1.72553498 \\
+48 & Fifteen-prime mask            & through \(47\) & .34746519 & 1.72553601 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The table uses \(c=.43\) in rounds 39--41, \(c=.43668\) in round 42,
+\(c=.4361\) in rounds 43--44, and \(c=.4363\) in rounds 46--48.
+The \href{https://github.com/janahesse580-star/odd-zeta-irrationality-count/tree/main/advances}{proof index}
+gives the corresponding certificates.
+
+\section{Arithmetic envelope and exact overlap evaluation}
+
+\subsection{Closed envelope of the coefficient formula}
+
+For a finite cap set \(A\), let \(F_A\) be the product of the
+independent prime factors in \(A\) with the probabilities used above,
+and let \(F\) be the corresponding product over all primes. Put
+\(R=F/F_A\), \(a=\mathbb E R\), \(b=\mathbb E R^2\) and
+\(G_A=\mathbb E(F_A^{-1})\). The supremum of the cube of the expression
+in (2), subject to the positive slope condition \(0<\gamma c<Z_*\), is
+\[
+ \frac{3\pi^2}{16}G_A^2\frac{(1-a/2)^3}{a/2-b/3}.
+\]
+To see the normalization, take \(U=\min(c^{-1},F_A^{-1})\). Then
+\(K_*/c=\mathbb EU\), \(Z_*/c^2=\mathbb E(FU^2)/2\), and
+\(W_*/c^3=\mathbb E(F^2U^3)/3\). Tilting probability by the inverse of
+\(F\) preserves the independence of \(F_A\) and \(R\). The comparison
+of the normalized second and third moments in \note{round48-cap-tail}
+shows that the supremum occurs on the thin-cap parameter range
+\(c\le\prod_{p\in A}(1-1/p)\). There the last maximization reduces to
+\((1-u)^3u/(a^2/4-bu/3)\) on \(0\le u\le a/2\). Its derivative has the
+sign of \(bu^2-a^2u+a^2/4\), which is nonnegative by \(b\ge a^2\).
+
+As \(A\) exhausts the primes, the envelope tends to
+\[
+ \left(\frac{9\pi^2 G^2}{64}\right)^{1/3}\in(1.73723,1.73725),
+ \qquad G=\prod_p\left(1+\frac{1}{p(p-1)}\right).
+\]
+The proof also bounds the change upon adding a prime \(p\) by
+\(O(p^{-2})\), uniformly in the cap parameter. This optimization is
+for the arithmetic formula with its slope constraint. Formula (2) gives
+a counting bound when its rank hypothesis (1) is certified.
+
+\subsection{Exact aggregation of overlap savings}
+
+For a fixed smooth core and an outside-core mask of weight \(f\), write
+\(r=c/f\). Write \(\varphi_0(m)\) for \(m\) times its core totient factor.
+The support endpoint for a smooth multiplier \(m\) is
+\[
+ \min\!\left(\frac1m,\frac{r}{\varphi_0(m)}\right).
+\]
+Between crossings of those
+endpoints with the fixed interval endpoints, the integral of each
+joint overlap saving is affine in \(r\). Indeed the support graph stays
+constant between consecutive endpoints, so its contribution is a
+fixed saving times the endpoint difference. Adjacent affine expressions
+agree at a crossing. The contribution of a group of masks in one
+interval is therefore the total density times the saving evaluated at
+their density-weighted mean of \(r\). Prefix sums of the mass and first
+moment evaluate the same rational result as separate integration for
+every mask. The \checkfile{round49-support-sweep}{comparison checker}
+implements the \href{https://github.com/janahesse580-star/odd-zeta-irrationality-count/blob/main/advances/notes/odd-zeta-count-round49-support-sweep.md}{overlap aggregation proof}.
+
+\section{The growth scale and root-grid theorems}
 \label{sec:scope}
 
-The constant in Theorem~\ref{thm:main} is a count of irrational odd
-zeta values. It leaves the irrationality of \(\zeta(7)\) open.
-The companion
+Theorem~\ref{thm:main} holds on the scale
+\(s^{2/3}/(\log s)^{1/3}\). The companion
 \href{https://github.com/janahesse580-star/odd-zeta-irrationality-count/blob/main/advances/growth-order.pdf}{paper on relative Smith factors}
-proves that a real five-scale root system can have linearly many
-relative factors at linear depth. It also gives a capacity formula
-for rational deficiencies and examples where that capacity vanishes.
-Changing the count's growth order requires a leading contribution
-uniformly across a dense scale family and sufficiently many primes.
+gives a capacity formula for rational rank deficiencies, exact layer
+counts and degree thresholds in fixed-prime root systems, and a joint
+unit minor for an isolated degree band in a growing-prime family.
+These theorems describe different local contributions to the
+root-equation lattice used in the counting argument.
 
 \section*{Reproducibility}
 
 The companion
 \href{https://github.com/janahesse580-star/odd-zeta-irrationality-count/tree/main/advances}{proof and certificate directory}
-includes a standard-library Python checker for the final endpoint.
-It starts from the same rational intervals for the analytic constants
-and examines the full domain of the rank inequality, with no input data
-downloads. The general statements and the limiting arguments are in
-the proofs. The scripts verify the finite rational inequalities.
+includes the standard-library Python checkers. From the repository root,
+run the full fifteen-prime certificate for the rank and coefficient
+comparison. The flag \texttt{--coefficient-only} runs the coefficient
+comparison using the same parameters.
+\begin{verbatim}
+python -B advances/checks/odd-zeta-count-fifteen-prime-check.py
+\end{verbatim}
+The \checkfile{round48-cap-tail}{envelope checker} verifies the directed
+product interval. The \checkfile{round49-support-sweep}{overlap checker}
+compares complete rational vectors at both small and larger cap sets.
 
 \end{document}

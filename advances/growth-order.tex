@@ -5,15 +5,18 @@
 \usepackage[margin=1.1in]{geometry}
 \usepackage[colorlinks,allcolors=blue!55!black]{hyperref}
 \usepackage{xcolor}
+\hypersetup{pdftitle={Deep relative Smith factors in rational-square root systems},pdfauthor={JanaHesse580}}
+\newcommand{\proofnote}[2]{\href{https://github.com/janahesse580-star/odd-zeta-irrationality-count/blob/51d2038a3341c31cacd15a7e214a5d6f0160b854/advances/notes/odd-zeta-count-#1.md}{#2}}
+\newcommand{\proofcheck}[2]{\href{https://github.com/janahesse580-star/odd-zeta-irrationality-count/blob/51d2038a3341c31cacd15a7e214a5d6f0160b854/advances/checks/odd-zeta-count-#1.py}{#2}}
 \title[Relative Smith factors]{Deep relative Smith factors in rational-square root systems}
 \author{JanaHesse580}
 \address{GitHub: \url{https://github.com/janahesse580-star}}
-\date{5 December 2026}
+\date{Revised 6 December 2026}
 \subjclass[2020]{11J13, 11C08, 05B35}
 \begin{document}
 
 \begin{abstract}
-The root matrices used in the odd-zeta counting argument evaluate vector polynomials on reduced rational squares. A prime dividing some of the reduced denominators separates the evaluation into two blocks. We study the finite index introduced in the second block by imposing the exact kernel of the first. We give an exact capacity formula for its rational component, construct deep relative Smith factors on a five-scale grid, and prove a logarithmic-depth bound under a separate interpolation hypothesis. The dense-family estimate needed to change the growth order of the odd-zeta count remains open.
+The root matrices used in the odd-zeta counting argument evaluate vector polynomials on reduced rational squares. A prime dividing some of the reduced denominators separates the evaluation into two blocks. We study the finite index introduced in the second block by imposing the exact kernel of the first. We give an exact rational capacity formula, exhibit growing-depth relative Smith factors, and prove a logarithmic-depth bound under a separate interpolation hypothesis. At fixed primes we compute exact Smith profiles and sharp saturation and annihilation degrees. For a growing prime the scalar interpolation defect admits a bound independent of the window width, and a single complete Newton degree band admits a joint unit minor of the natural rank.
 \end{abstract}
 \maketitle
 
@@ -250,6 +253,118 @@ The estimate \(v_p\binom{h}{j}\ge k-\min(k,v_p(j))\) follows from \(\binom{h}{j}
 
 There is also an exact comparison for shifts that move own roots along their actual orbits. If a degree-preserving automorphism \(T_0\) of the integer-valued input sends \(K\) into the kernel \(K'\supseteq K\) obtained by removing \(b\) endpoint observations, then \(K'/K\) and \(K'/T_0K\) are free of the same rank, at most \(b\). Both images in the compact part hence have truncated relative lengths within \(bP\) of that of \(C(K')\). Their truncated relative lengths differ by at most \(bP\). For instance, the primitive orbits \(d\) and \(2d\), with \(d\) odd, are interchanged by the shifts \(\pm1/2\). Symmetric translations preserve the even integer-valued lattice and are triangular with unit leading coefficient. Hence the two corresponding coordinate directions may be coupled by invertible symmetric-shift matrices, at the cost of trimming only endpoint rows. This comparison limits this class of coordinate transformations even when the original compression has deep factors.
 
+\section{Exact layers at fixed primes}\label{sec:fixed}
+
+Take the integral direction lattice \(W\cap O^{\mathcal S}\). Write \(N_j=\#\{i:e_i\ge j\}\) for the layers of the relative module (1). The \emph{short absolute quotient} is the full free compact value lattice modulo \(C(K)\). The relative module is its submodule formed by the complete compact image modulo \(C(K)\).
+
+\subsection{A five-scale system at \texorpdfstring{\(p=5\)}{p=5}}
+
+\textbf{Theorem 5.} Take \(\mathcal S=\{2,3,5,6,10\}\), \(I=\{3,5\}\), \(T=5^k\), \(k\ge3\), and \(D=\lceil13(T+2)/3\rceil\). Both the joint root system and the pure-shortening model have full rational row rank. The full compact integral image is surjective. Put \(U=T/5\). Then
+\begin{equation*}
+\begin{array}{c|cc}
+&k\text{ even}&k\text{ odd}\\ \hline
+N_1 &(T-1)/6 &(T-5)/6\\
+N_1-N_2\quad(k\ge4)&9&10\\
+N_3\quad(k\ge4)&(U-59)/6&(U-61)/6\\
+N_4\quad(k\ge5)&(U-113)/6&(U-121)/6 .
+\end{array}
+\end{equation*}
+Thus the first four layers have total length \(2T/5-38\) for even \(k\) and \(2T/5-42\) for odd \(k\), in the range of the fourth-layer formula.
+
+\textit{Proof mechanism.} The two own-root factors can be replaced by \(1\) through precision \(5^{k+3}\) in the intrinsic relative calculation. Write the physical integer variable \(6x=r+Tz\). Modulo \(5\), Lucas factorization splits the first complete Newton blocks into independent coefficients on the disks indexed by \(r\). After the eight lower free blocks have been removed, the local top system depends only on \(rT\bmod6\). Its exceptional charts have a single left relation. The first lifting map is their pairing with the first Newton correction. Writing \(r=u+Uw\) reduces the next pairing to twelve finite chart types. At order four, the growing component has zero rank, and the two bounded components contribute total rank \(9\) or \(10\). The last calculation includes the next correction to the true Newton lift, so it applies to the actual roots at precision \(625\). The details and certificate are in the \proofnote{round40-hankel}{first two layers}, \proofnote{round41-hankel}{third layer}, and \proofnote{round44-hankel}{fourth layer}, with the \proofcheck{round44-hankel-check}{finite pairing checks}.
+
+\subsection{The exact cutoff degrees at \texorpdfstring{\(p=7\)}{p=7}}
+
+\textbf{Theorem 6.} Use \(B=24\), the scales \(2\le m\le B\) satisfying
+\[
+ m\prod_{\substack{\ell\in\{2,3,5,7,11,13\}\\\ell\mid m}}(1-1/\ell)\le 43B/100,
+\]
+and \(I=\{5,7,\ldots,23\}\). For \(T=7^k\), \(k\ge1\), the actual relative layers at the complete physical cutoff \(2D+1=LT\) satisfy
+\begin{center}
+\small
+\begin{tabular}{@{}cccc@{}}
+\toprule
+\(L\)&\(\lim N_1/T\)&\(\lim N_2/T\)&\(\lim N_3/T\)\\
+\midrule
+25&\(91/20\)&\(4217/990\)&\(1171/3960\)\\
+26&\(1037/880\)&\(1\)&\(0\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The maximum exponents are exactly \(3\) and \(2\), respectively, for every \(k\ge1\). At \(L=26\), \(N_2=T\) identically. At \(T=7^5\) the two layer vectors are \((76468,71589,4969)\) and \((19806,16807,0)\). The minimal square degrees for the indicated conditions on the short absolute quotient are
+\begin{align*}
+D_{\rm surj}(T)&=\left\lfloor\frac{677T-24}{48}\right\rfloor, &&k\ge1,\\
+D_{\le7}(T)&=\frac{\lfloor2221T/84\rfloor-1}{2}-3\,\mathbf1_{\{k=2\}}, &&k\ge1,\\
+D_{\le49}(T)&=\left\lfloor\frac{14011T}{1078}\right\rfloor-\mathbf1_{\{k=2\}}, &&k\ge0.
+\end{align*}
+One degree below \(D_{\rm surj}\), the relative quotient is elementary abelian of dimension two for \(1\le k\le3\) and dimension one for \(k\ge4\). The limiting complete-column ratios \((2D+1)/T\) in the three formulas are \(677/24\), \(2221/84\), and \(14011/539\), respectively.
+
+\textit{Proof mechanism.} The static compact columns generate the full direction lattice in this example. This permits replacing the true own factors by degree cuts in the intrinsic low layers and retaining the missing full-image directions in the calculation. For a local chart, let \(C_0\) be a common short cokernel, let \(E_\theta\) be the deleted observation rows expressed in \(C_0\), and let \(F\) be the additional complete-image columns. The chart's contribution to the relative length at step \(j\) is
+\[
+\operatorname{length}(C_0/\operatorname{im}E_\theta)-
+\operatorname{length}\bigl(C_0/(\operatorname{im}E_\theta+\operatorname{im}p^j F)\bigr).
+\]
+Successive differences count the layers. The 88 open charts have rational phase intervals. Counting disks in those intervals gives the finite profiles, and summing their widths gives the displayed densities. The reflected zero chart supplies the even part. The exact complete-block decomposition and higher-layer truncation are established in the \proofnote{round47-packet-sharpness}{Newton decomposition} and \proofnote{round47-full-law}{relative profile proof}, with the \proofcheck{round47-full-law}{profile checker}.
+
+For the degree thresholds, keep the last columns adjoining each cutoff, since these are the columns that can couple adjacent constituent disks after a new base-\(7\) digit is appended. In the signed Mahler basis the coefficient of the local column \(i\) in the global column \(m\) on the residue \(r\) is
+\[
+[t^m](1+t)^r\bigl((1+t)^p-1\bigr)^i .
+\]
+When \(m<pi\), its valuation is at least \(\lceil(pi-m)/(p-1)\rceil\). Indeed replacing a leading term from the last factor reduces the degree by at most \(p-1\) and costs a factor \(p\). This bounds the number of boundary columns required at any fixed precision.
+
+To test the disappearance of the top layer at precision \(p^P\), let \(V:R^a\to C_0\), \(R=O/p^PO\), be the remaining boundary columns. Keep \(\ker V\), \(V^{-1}(p^{P-1}C_0)\), and the condition that every element of \(p^{P-1}C_0\) lies in the image of \(V\). When columns \(V(E)\) are imposed and new boundary columns are represented by a matrix \(Q\), the two new modules are the inverse images under \(Q\) of the old modules plus \(\operatorname{im}E\). The top layer survives outside the new boundary precisely when the old inverse image is not contained in \(\ker V+\operatorname{im}E+\operatorname{im}Q\). This gives a finite state up to equality of modules in labeled coordinates. For the even chart, reflection pairs the nonzero children and is represented by binomial reflection on their boundary columns. Once adjoining cutoffs and all requisite states repeat, the recurrence verifies the threshold at every later depth. The certificates use the \proofnote{round47-fractional-threshold}{two-cycle for saturation}, the \proofnote{round48-fractional-depth}{modulo-49 recurrence}, and the \proofnote{round49-hankel}{modulo-343 recurrence}. The last proof records a ten-step cycle of both the signed and the even states. The \proofcheck{round49-hankel-even}{even-state checker} verifies the exceptional correction at \(k=2\) and the subsequent cycle. Nakayama's lemma transfers the vanishing of the last detected layer to annihilation of the stated absolute quotient.
+
+\section{Dense grids and growing primes}\label{sec:growing}
+
+\subsection{Capacity and support obstructions}
+
+For the fixed six-prime cap in Theorem 6, now let \(B\) grow and set \(u=\lfloor0.3337B\rfloor\). At the degree of Theorem 2, the capacity is zero at every sufficiently large own prime, uniformly for all choices of \(\lvert\mathcal S\rvert-u\) distinct positive odd indices. A sufficient threshold is \(p\ge179946479372468597\), with \(B\) sufficiently large. The \proofnote{round38-elimination}{dense-cap proof} uses the fact that any such selection of elimination rows has all its maximal column minors nonzero by the positive-root Vandermonde criterion. Thus a set of orbit directions is independent when the union of its original scale supports fits inside \(u\) coordinates. At proportional dimensions the strictly certified inactive-weight estimates absorb the own-direction penalty. These two regimes, with an intermediate support bound, make every rational capacity cut nonpositive. The same argument gives a strict coefficient-span gap for large primes. The \proofcheck{round38-elimination-check}{rank and normalization checker} includes the full rational covering used for the weight estimate.
+
+The static direction quotient has a different role. For continuous odd indices starting at \(i_0\), let \(Q=(p-1)/2\) and write their number as \(EQ+t\), with \(1\le t\le Q\). With the class-balance hypotheses in the \proofnote{round39-elimination}{static lattice theorem} and \(p^2>2B\), the Smith exponents of the full static Jordan lattice modulo its compact sublattice are
+\[
+ \bigl(E-i_0-2j-\mathbf1_{\{j\ge t\}}\bigr)_+,\quad 0\le j<\#\{m\in\mathcal S:p\mid m\}.
+\]
+Selecting square nodes class by class yields unit triangular Newton rows after dividing their exact common powers of \(p\). Testing the own columns then reduces to a unit Vandermonde on their unit parts. This controls the static quotient rather than the joint polynomial values at all roots.
+
+Large relative exponents satisfy a support test on the true root system. For a primitive character on the full image that kills the kernel image modulo \(p^P\), multiply a direction by its actual own-root factors and interpolate a compact test polynomial isolating a chosen coefficient of the character. The valuation loss of that cardinal bounds the depth visible on its support. In the six-prime configuration, this forces a character of depth linear in \(T\) to use \(\gg\sqrt B\) large compact denominator orbits in the stated large-prime range. The \proofnote{round40-elimination}{dual support proof} also works when the complete compact image is unsaturated. A block assignment satisfying its degree constraints and the positive-cycle conditions makes the inter-block coupling unit triangular modulo \(p\) after diagonal rescaling. The \proofnote{round41-elimination}{block and cycle criteria} bound every truncated layer under these hypotheses.
+
+\subsection{Common-prime interpolation and the own-root comparison}
+
+If the scale family contains \(2,\ldots,L\) for \(L\ge100\), and removing all factors \(p>L\) from any retained scale leaves \(1\) or another retained scale, the first \(\lfloor L/10\rfloor\) odd indices starting at \(3\) can be eliminated with \(C(K)=C(E)\) at \(D\ge2TL^2-1\). This is uniform in \(p\) for a common scale family and any integer window \(T\). Transfer each own raw coordinate to the part of its scale prime to \(p\). Every compact direction is preserved by this transfer. It may disturb the elimination equations, which are restored on small pivot scales. The changed compact values on their divisor orbits can then be restored by integral interpolation at denominators at most \(L\). The \proofnote{round42-literature}{common-prime theorem} gives the construction. With \(L\asymp\sqrt B\) and \(D\gg BT\), it applies to the corresponding \(\asymp\sqrt B\) eliminated indices of the weighted cap family.
+
+In the linear-index regime, the consecutive odd-index pivot chart of the \proofnote{round43-elimination}{joint low-orbit theorem} gives exact integral interpolation on \(\Omega(TpB)\) true low roots in \(\Omega(p)\) selected denominator orbits, preserving the high and own-root vanishing. To obtain the selection, use the actual divisor support to connect conflicting pivot fibers and take a large independent set. The remaining low observations have a diagonal direction matrix modulo \(p\) and each signed disk admits scalar interpolation. The same note proves a rational low-map rank lower bound for mixed indices at its stated critical degree. These are distinct integral and rational conclusions.
+
+For the own factors themselves, \(Q_d\Lambda_{D-T\varphi(d)}\) in the integer-valued Newton basis is the graph of its upper-degree multiplication block \(B_d\) composed with a unit change of the lower coordinates. For each own direction let \(e_d\) be its static defect relative to the compact direction lattice. The absolute difference of the true and degree-only truncated lengths at precision \(p^P\) is bounded by
+\[
+ \sum_{p\mid d}\operatorname{length}\bigl(\operatorname{im}(B_d\bmod p^{P+e_d})\bigr).
+\]
+For the layer counts, the same inequality uses the minimal generator numbers of these images. Comparing both models with the common intersection graph proves these inequalities even if their intrinsic intersection lattices differ. The factorial growth in each nonlinear Newton step restricts these corrections to the degree boundary. In the dense band with zero static defect they give a negligible normalized error for \(P=o(TB)\). The \proofnote{round46-elimination}{boundary comparison and finite-depth transfer} gives the precise estimates and the \proofcheck{round46-elimination-check}{mixed-defect checks} use the actual own factors.
+
+\subsection{Removing the scalar defect}
+
+For a single compact denominator \(d\le B\), \(p^2>B\), and \(T=p^k\), consider the scalar integer-valued evaluation at a complete signed cutoff \(LT-1\). Its saturation defect is killed by \(p^{O_\epsilon(B^\epsilon)}\), uniformly in \(T\). At levels at most \(k\), the populations of the root residue classes are exactly equal. At deeper levels inclusion-exclusion on the divisors of \(d\) gives an error at most \(2^{\omega(d)}\). Round the selected number of roots in each class down or up recursively, matching the parent's total. In the resulting Lagrange cardinals, all low-level valuation counts cancel. The residual loss comes from at most two further levels on a single axis. Summing the collision-count defects of the normalized Vandermonde, when \(p^2>2B\), gives scalar length \(O(pTB(1+\log B)^3)=o(TB^2)\) throughout \(B^{1/2+\epsilon}\le p\le B^{1-\epsilon}\).
+
+In the notation of the \proofnote{round48-balanced-cardinals}{balanced cardinal proof}, let \(A:W_0\to Y\) be the direct compact observation before imposing the elimination map \(C_0:W_0\to\mathcal E\), with \(\mathcal E=C_0(W_0)\). Put \(S_A=A(W_0)\), \(L_Y=A(\ker C_0)\) and \(M_0=C_0(\ker A)\). The two maps have the same domain, giving
+\[
+0\longrightarrow\mathcal E/M_0\longrightarrow S_A^{\rm sat}/L_Y
+  \longrightarrow S_A^{\rm sat}/S_A\longrightarrow0 .
+\]
+The last term is exactly the sum of the scalar defects. In the certified cap regime, the positive slope gives a degree margin proportional to \(BT\) beyond the largest scalar orbit. In the indicated growing-prime range, the next digit of each compact axis then has enough distinct roots for independent residue-disk interpolation. Hence \(S_A=Y\) and the quotient is exactly \(\mathcal E/M_0\), at every precision. This identifies the joint elimination relations as the source of the remaining deep tail.
+
+\subsection{A joint unit minor on one Newton band}
+
+\textbf{Theorem 7.} Assume \(B^{1/2+\epsilon}\le p\le B^{1-\epsilon}\), \(T=p^\nu\), \(\nu\ge1\), and the consecutive odd-index pivot chart of the \proofnote{round49-elimination}{isolated-band theorem}. In that chart the index block starts at \(i_0\ge h+1\), with \(Qh+\lfloor Q/3\rfloor\) indices, \(Q=(p-1)/2\) and \(h\asymp B/p\). Put \(q=pT\), \(H=\lceil B/p\rceil\). For any constant \(C_1>0\), sufficiently small fixed \(\delta>0\), and
+\[
+0\le J_0\le C_1H,\qquad 1\le w\le\delta H,
+\]
+the joint true compact pivot evaluation is injective modulo \(p\) on the saturated composite own-direction lattice with signed Newton degrees \(qj+\ell\), \(J_0\le j<J_0+w\), \(0\le\ell<q\). On the even part of an initial band of width \(w\asymp B/p\) the unit minor has rank \(\Theta(TB^2/p)\) in the dense family. Before static saturation, the nonzero exponents are the static exponents repeated for each scalar basis degree in the band. In particular they are bounded by \(i_0-h+2(o-1)\), where \(o\) is the number of own scales.
+
+\textit{Proof mechanism.} Normalize the own-column differences by factoring out \(p^{i_0-h}\). Their unit parts have distinct squares modulo \(p\), so the first \(o\) moments give unit Vandermonde coordinates. The coefficient-sum condition cuts out a primitive hyperplane. The residual static map is the restriction of \(\operatorname{diag}(1,p^2,\ldots,p^{2(o-1)})\) to that hyperplane, which gives the stated upper bound on its exponents. Every nonzero saturated direction modulo \(p\) has compact pivot support of total totient weight \(\gg B^2\), from the consecutive moment conditions in the normalized pivot chart.
+
+Lucas factorization on a disk modulo \(q\) reduces the high part to \(\binom z{J_0}G(z)\), with \(\deg G<w\), where \(z\) is the next digit. The true roots on a pivot denominator \(d\) supply at least \(2\varphi(d)/p-2^{\omega(d)}\) distinct high digits. Removing the zeros of \(\binom z{J_0}\) discards only a small proportion on all but \(O(H)\) residue multipliers, by counting pairs whose differences land in a short interval. These exceptional multipliers cover \(O(H^2)=o(B)\) actual denominators. The large support therefore gives a good pivot with more than \(w-1\) surviving high digits on which a nonzero coefficient of \(G\) is visible. Vanishing there is impossible. This proves a unit minor and consequently exact injectivity at every precision. The \proofcheck{round49-elimination-check}{finite certificate} verifies the static arithmetic and the signed rank across 961 true residue disks in its test family.
+
+Theorem 7 concerns one band and the stated pivot chart. Its proof also admits sparse nonpivot corrections modulo \(p\) under the support conditions in the detailed note.
+
 \section{Exact checks and scope}
 
 The reference rank oracle, finite matroid cuts, actual relative Smith factors, and compact cardinal bounds can all be verified with rational arithmetic and modular Smith elimination. The following sample values concern actual joint full-rank evaluations:
@@ -269,5 +384,5 @@ The reference rank oracle, finite matroid cuts, actual relative Smith factors, a
 
 The exact checks also include 544 Jordan rank identities, scalar cardinal tests on 183 rational-square nodes, and two triangular systems with 34 and 51 rows. They provide independent finite instances of the stated results.
 
-\textbf{Companion material.} The long proofs and certificates may be grouped as \emph{Projective packets and degree convexity}, \emph{High-index Jordan minors}, \emph{Compact cardinal interpolation}, \emph{Reference capacity and relative Smith depth}, and \emph{Projective shifts on the integer-valued lattice}. The relevant exact-check families are the projective packet and degree-convexity checks, the compact-cardinal check, the capacity matroid and cut check, and the own-rank-defect check. The dense regime still requires a bound on the intrinsic tails or a construction that realizes leading-order capacity on sufficiently many primes.
+\textbf{Companion material.} The \href{https://github.com/janahesse580-star/odd-zeta-irrationality-count/tree/51d2038a3341c31cacd15a7e214a5d6f0160b854/advances}{proof and checker index} includes the reference capacity certificates, the fixed-prime layer computations and recurrences, and the growing-prime saturation and isolated-band arguments. The window formulas use exact finite states together with the stated recurrence. Finite matrix samples separately check the implementations and are not used to extrapolate the asymptotic statements.
 \end{document}

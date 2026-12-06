@@ -1,23 +1,23 @@
 # Full-grid counting and relative Smith factors
 
-Let $N_s$ be the number of irrational values among $\zeta(3),\zeta(5),\ldots,\zeta(s)$ for odd $s$. The counting paper proves
+Let $N_s$ be the number of irrational values among $\zeta(3),\zeta(5),\ldots,\zeta(s)$ for odd $s$. The counting paper revised on 6 December 2026 proves
 
 $$
 \liminf_{\substack{s\to\infty\\s\text{ odd}}}
-\frac{N_s(\log s)^{1/3}}{s^{2/3}}>1.72534339.
+\frac{N_s(\log s)^{1/3}}{s^{2/3}}>1.72553601.
 $$
 
 ## Papers and proof notes
 
 | Result | Paper and reproducibility |
 | --- | --- |
-| **Full-grid bounds for irrational odd zeta values** | [PDF](paper.pdf), [LaTeX](paper.tex), [final rational certificate](checks/odd-zeta-count-smooth-private-check.py) |
+| **Full-grid bounds for irrational odd zeta values** | [Current PDF](paper.pdf), [LaTeX](paper.tex), [fifteen-prime certificate](checks/odd-zeta-count-fifteen-prime-check.py) |
 | **Deep relative Smith factors in rational-square root systems** | [PDF](growth-order.pdf), [LaTeX](growth-order.tex), [GitHub reading version](growth-order.md) |
 | **Moving lower endpoint and early Hankel refinements** | [Window theorem, Taylor basis and lower-order terms](notes/odd-zeta-count-early-results.md) |
 
-The counting paper covers the denominator bands and half-grid improvements in rounds 10–20, then the fixed-span and full-grid methods in rounds 24–37. It connects the [initial paper](../paper.pdf) to the [rounds 21–23 follow-up](../followup/paper.pdf). The progression in the common normalization includes the [closed fixed-span integral](notes/odd-zeta-count-fixed-span-limit.md), [full grids](notes/odd-zeta-count-all-full-grids.md), [weighted caps](notes/odd-zeta-count-weighted-caps.md) and [complete groups of related scales](notes/odd-zeta-count-smooth-private.md).
+The counting paper covers the denominator bands and half-grid improvements in rounds 10–20, the fixed-span and full-grid methods in rounds 24–37, and the directed Euler estimates and larger cap sets through the fifteen-prime proof in round 48. It includes the exact arithmetic envelope and the round 49 overlap evaluation. It connects the [initial paper](../paper.pdf) to the [rounds 21–23 follow-up](../followup/paper.pdf). The progression in the common normalization includes the [closed fixed-span integral](notes/odd-zeta-count-fixed-span-limit.md), [full grids](notes/odd-zeta-count-all-full-grids.md), [weighted caps](notes/odd-zeta-count-weighted-caps.md) and [complete groups of related scales](notes/odd-zeta-count-smooth-private.md).
 
-The relative Smith paper proves a capacity formula for the rational rank mechanism, a five-scale family with linearly deep factors, and a logarithmic upper bound under triangular interpolation hypotheses. Its [finite checks](checks/) use reduced rational roots and actual quotient directions. An estimate on dense grids across enough primes is still needed to change the counting order.
+The revised relative Smith paper proves a capacity formula for the rational rank mechanism, a five-scale family with linearly deep factors, exact fixed-prime layer and cutoff formulas, and a joint unit minor on a single Newton degree band in a growing-prime family. Its [finite checks](checks/) use reduced rational roots and actual quotient directions.
 
 ## Root-grid addendum
 

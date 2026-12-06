@@ -1,6 +1,6 @@
 # Deep relative Smith factors in rational-square root systems
 
-The root matrices used in the odd-zeta counting argument evaluate vector polynomials on reduced rational squares. A prime dividing some of the reduced denominators separates the evaluation into two blocks. We study the finite index introduced in the second block by imposing the exact kernel of the first. We give an exact capacity formula for its rational component, construct deep relative Smith factors on a five-scale grid, and prove a logarithmic-depth bound under a separate interpolation hypothesis. The dense-family estimate needed to change the growth order of the odd-zeta count remains open.
+The root matrices used in the odd-zeta counting argument evaluate vector polynomials on reduced rational squares. A prime dividing some of the reduced denominators separates the evaluation into two blocks. We study the finite index introduced in the second block by imposing the exact kernel of the first. An exact capacity formula governs its rational component. A five-scale grid exhibits deep relative Smith factors, and a triangular interpolation criterion gives a logarithmic-depth bound. The later sections compute exact Smith layers and degree thresholds at fixed primes and isolate a joint unit minor for growing primes. The dense-family estimate needed to change the growth order of the odd-zeta count remains open. [Revised paper](growth-order.pdf)
 
 ## Root directions and relative content
 
@@ -234,6 +234,85 @@ $$
 The estimate $v_p\binom{h}{j}\ge k-\min(k,v_p(j))$ follows from $\binom{h}{j}=(h/j)\binom{h-1}{j-1}$, and equality holds at $j=p^a$ for $a\le k$. For the smallest $j_0=p^a+p^b$ attaining the minimum in (8), the lowest valuation term of the square coefficient comes only from this unordered pair, as its base-$p$ expansion is unique for odd $p$. The two orderings contribute a unit factor when they differ. Evaluating $(C_h-I)\bigl(\binom{x}{j_0}+\binom{-x}{j_0}\bigr)$ at zero attains that valuation in the even lattice.
 
 There is also an exact comparison for shifts that move own roots along their actual orbits. If a degree-preserving automorphism $T_0$ of the integer-valued input sends $K$ into the kernel $K'\supseteq K$ obtained by removing $b$ endpoint observations, then $K'/K$ and $K'/T_0K$ are free of the same rank, at most $b$. Both images in the compact part hence have truncated relative lengths within $bP$ of that of $C(K')$. Their truncated relative lengths differ by at most $bP$. For instance, the primitive orbits $d$ and $2d$, with $d$ odd, are interchanged by the shifts $\pm1/2$. Symmetric translations preserve the even integer-valued lattice and are triangular with unit leading coefficient. Hence the two corresponding coordinate directions may be coupled by invertible symmetric-shift matrices, at the cost of trimming only endpoint rows. This comparison limits this class of coordinate transformations even when the original compression has deep factors.
+
+## Exact layers and degree thresholds at fixed primes
+
+Take the integral direction lattice $W\cap O^{\mathcal S}$, and let $N_j=\#\{i:e_i\ge j\}$ refer to the relative quotient in (1). The *short absolute quotient* is the full compact value lattice modulo $C(K)$. The relative quotient is the submodule of the short absolute quotient given by the complete compact image modulo $C(K)$.
+
+### Five scales at $p=5$
+
+Take $\mathcal S=\{2,3,5,6,10\}$, $I=\{3,5\}$, $T=5^k$ with $k\ge3$, and $D=\lceil13(T+2)/3\rceil$. The true joint evaluation and its pure-shortening model have full rational row rank. The complete compact integral image is surjective. Put $U=T/5$. The first four relative layers are given by the table.
+
+| Layer or difference | Even $k$ | Odd $k$ |
+| --- | ---: | ---: |
+| $N_1$ | $(T-1)/6$ | $(T-5)/6$ |
+| $N_1-N_2$ for $k\ge4$ | $9$ | $10$ |
+| $N_3$ for $k\ge4$ | $(U-59)/6$ | $(U-61)/6$ |
+| $N_4$ for $k\ge5$ | $(U-113)/6$ | $(U-121)/6$ |
+
+For $k\ge5$ the first four layers sum to $2T/5-38$ for even $k$ and $2T/5-42$ for odd $k$. The own-root factors are congruent to $1$ coefficient by coefficient modulo $5^{k+3}$. Lucas interpolation separates the residue disks in the signed variable $6x=r+Tz$. The top degree blocks then give finitely many pairing types. At the fourth pairing the component of growing dimension has zero rank. The two bounded components contribute combined ranks $9$ and $10$ in the respective parities. [First two layers](notes/odd-zeta-count-round40-hankel.md) · [Third layer](notes/odd-zeta-count-round41-hankel.md) · [Fourth layer](notes/odd-zeta-count-round44-hankel.md) · [Pairing checker](checks/odd-zeta-count-round44-hankel-check.py)
+
+### Six-prime cap at $B=24$ and $p=7$
+
+Use $\mathcal S=\{2\le m\le24:m\prod_{q\in \{2,3,5,7,11,13\},\ q\mid m}(1-1/q)\le 43\cdot24/100\}$ and $I=\{5,7,\ldots,23\}$. For $T=7^k$, $k\ge1$, the relative layers at the complete physical cutoff $2D+1=LT$ have the following densities and exact sample values.
+
+| $L$ | $\lim_{k\to\infty}(N_1,N_2,N_3)/T$ | $(N_1,N_2,N_3)$ at $T=7^5$ | Maximum exponent for every $k\ge1$ |
+| ---: | --- | --- | ---: |
+| $25$ | $(91/20,4217/990,1171/3960)$ | $(76468,71589,4969)$ | $3$ |
+| $26$ | $(1037/880,1,0)$ | $(19806,16807,0)$ | $2$ |
+
+At $L=26$, $N_2=T$ for every $k\ge1$. At $L=27,28$ the relative quotients are elementary abelian, with dimensions $5589$ and $3247$ at $T=7^5$. At $L=29$ the short compact evaluation is surjective. An integral common-row reduction handles the 88 open phase intervals. If $C_0$ is a common short cokernel, $E_\theta$ describes the deleted rows, and $F$ spans the additional complete-image columns, the local relative length modulo $7^j$ is the difference between the lengths of $C_0/\operatorname{im}E_\theta$ and $C_0/(\operatorname{im}E_\theta+\operatorname{im}(7^jF))$. The reflected zero chart supplies the even part. Summing the phase populations gives the exact finite profiles. [Relative profiles](notes/odd-zeta-count-round47-full-law.md) · [Higher cutoffs](notes/odd-zeta-count-round45-common-rows.md) · [Profile checker](checks/odd-zeta-count-round47-full-law.py)
+
+The minimum square degrees for the indicated conditions on the short absolute quotient are
+
+$$
+\begin{aligned}
+D_{\rm surj}(T)&=\left\lfloor\frac{677T-24}{48}\right\rfloor &&(k\ge1),\\
+D_{\le7}(T)&=\frac{\lfloor2221T/84\rfloor-1}{2}-3\,\mathbf 1_{\{k=2\}} &&(k\ge1),\\
+D_{\le49}(T)&=\left\lfloor\frac{14011T}{1078}\right\rfloor-\mathbf 1_{\{k=2\}} &&(k\ge0).
+\end{aligned}
+$$
+
+Here $D_{\rm surj}$ is the surjectivity threshold, and $D_{\le7}$ and $D_{\le49}$ are the annihilation thresholds by $7$ and $49$. The limiting complete-column ratios $(2D+1)/T$ are $677/24$, $2221/84$, and $14011/539$. One degree below $D_{\rm surj}$, the relative quotient is elementary abelian of dimension two for $1\le k\le3$ and dimension one for $k\ge4$.
+
+For the proof, keep the Newton columns close enough to the cutoff to contribute to another local block when one base-$7$ digit is appended. On a residue $r$, local row $i$ and global column $m$ are coupled by $[t^m](1+t)^r((1+t)^p-1)^i$. If $m<pi$, its valuation is at least $\lceil(pi-m)/(p-1)\rceil$. Each decrease of at most $p-1$ from the leading degree costs one factor $p$. Thus only a bounded number of boundary columns appear at fixed precision. At precision $p^P$, a finite state records the kernel and the inverse image of $p^{P-1}C$ for the map from the boundary columns to the current cokernel $C$, together with whether those columns cover $p^{P-1}C$. The signed and reflected even states repeat, giving the exact thresholds at all subsequent depths. The modulo-$343$ computation has a ten-step cycle and detects the exceptional correction at $k=2$. Nakayama's lemma turns vanishing of the detected layer into annihilation of the absolute quotient. [Newton blocks](notes/odd-zeta-count-round47-packet-sharpness.md) · [Surjectivity](notes/odd-zeta-count-round47-fractional-threshold.md) · [Annihilation by $7$](notes/odd-zeta-count-round48-fractional-depth.md) · [Annihilation by $49$](notes/odd-zeta-count-round49-hankel.md) · [Even-state checker](checks/odd-zeta-count-round49-hankel-even.py)
+
+## Dense grids and growing primes
+
+### Rational capacity and arithmetic support
+
+For the fixed six-prime cap above with $B$ increasing and $u=\lfloor0.3337B\rfloor$, the pure degree-shortening capacity at $D=TM+O_{\mathcal S,I}(1)$ is zero for all sufficiently large own primes, uniformly in the $|\mathcal S|-u$ distinct positive odd indices. A sufficient threshold for vanishing is $p\ge179946479372468597$ with $B$ sufficiently large. The generalized Vandermonde property gives orbit-direction independence when the union of their raw supports fits in $u$ coordinates. At proportional dimensions, the strict inactive-weight certificate absorbs the extra own-direction term. At a larger prime threshold the cut inequalities also force a strict coefficient-span gap. [Dense-cap proof](notes/odd-zeta-count-round38-elimination.md) · [Rank and normalization checker](checks/odd-zeta-count-round38-elimination-check.py)
+
+The static direction lattice can itself carry nontrivial Smith exponents. For a consecutive odd block starting at $i_0$, write its length as $E Q+t$ with $Q=(p-1)/2$ and $1\le t\le Q$. Under the class-balance hypotheses and $p^2>2B$, the exponents of the full static Jordan lattice modulo its compact sublattice are $(E-i_0-2j-\mathbf 1_{\{j\ge t\}})_+$ for $0\le j<\#\{m\in\mathcal S:p\mid m\}$. A separate character-support argument, using compact cardinals multiplied by the true own-root factors, forces deep relative characters in the specified six-prime band to involve $\gg\sqrt B$ large compact orbits. Degree and positive-cycle conditions on a block assignment yield a conditional estimate for every truncated layer. [Static exponents](notes/odd-zeta-count-round39-elimination.md) · [Dual support](notes/odd-zeta-count-round40-elimination.md) · [Conditional block and cycle interpolation](notes/odd-zeta-count-round41-elimination.md)
+
+For arbitrary distinct eliminated odd indices proportional in number to $B$, $p^2>B$, $T\ge p$, and $D=O(TB)$, a nonzero polynomial from the own-boundary residual span gives $\Omega(TBp)$ nonzero compact pivot evaluations. Exact rational matching by compact root kernels requires $\Omega(\min(T,B))$ nonpivot directions. These bounds follow from the divisor supports and the shifted Casoratian. [Rational matching obstruction](notes/odd-zeta-count-round47-pivot-obstruction.md)
+
+### Actual integral interpolation and the own-root boundary
+
+At fixed scales $2,\ldots,13$ and $p=13$, arbitrary values at $45T$ compact roots can be interpolated integrally while vanishing at $12T$ own roots, at square degree $(33T-1)/2$ and $T=13^k$. The same proof gives a specified square-residue selector at precision $13^{8T}$ with no fixed common eigenline for sufficiently large windows. In dense families adapted to a single prime $p$, the actual root interpolation extends to $\lfloor p/1000\rfloor$ simultaneous eliminated odd indices for sufficiently large $p$. [Fixed-scale interpolation](notes/odd-zeta-count-round40-literature.md) · [Single-prime dense construction](notes/odd-zeta-count-round41-literature.md) · [Multiple indices](notes/odd-zeta-count-round41-multiple-elimination.md)
+
+For a common weighted-cap scale family and $D\ge\delta BT$, there is an $L\asymp\sqrt B$ such that the first $\lfloor L/10\rfloor$ odd indices starting at $3$ can be eliminated with $C(K)=C(E)$ simultaneously for every $p>L$ at a common integer window $T$. The argument transfers $p$-divisible scales to their prime-to-$p$ parts and corrects the elimination on small divisor orbits. At a number of eliminated indices proportional to $B$, the consecutive-index chart permits simultaneous integral interpolation at $\Omega(TpB)$ actual roots on $\Omega(p)$ selected low orbits, preserving the high and own-root vanishing. A different argument for arbitrary mixed indices yields a rational rank lower bound of $(0.00083+o(1))TB^2$ at the critical degree and limit stated in its proof. [Common-prime interpolation](notes/odd-zeta-count-round42-literature.md) · [Coupled low remainder](notes/odd-zeta-count-round42-elimination.md) · [Integral pivots and mixed-index rank](notes/odd-zeta-count-round43-elimination.md)
+
+At precision $p^P$ the difference between the actual and degree-only intrinsic lengths is bounded by $\sum_{p\mid d}\operatorname{length}(\operatorname{im}(B_d\bmod p^{P+e_d}))$, where $B_d$ is the high-degree multiplication block of the true own-root factor and $e_d$ is the static direction defect. There is a corresponding generator bound for the layer counts. Exact Newton factorial valuations confine the corrections to the degree boundary. In the stated dense band with trivial static defect the normalized error is negligible at $P=o(TB)$. [True own-root remainders](notes/odd-zeta-count-round43-own-remainder.md) · [Static comparison](notes/odd-zeta-count-round44-static-remainder.md) · [Finite-depth bound](notes/odd-zeta-count-round46-elimination.md) · [Mixed-defect checker](checks/odd-zeta-count-round46-elimination-check.py)
+
+### Scalar interpolation and the joint Smith problem
+
+For each compact denominator $d\le B$, $p^2>B$, $T=p^k$, the saturation defect of the full signed scalar evaluation at a complete degree block is killed by $p^{O_\epsilon(B^\epsilon)}$, independently of $T$. All residue populations through level $k$ are equal. Rounding the deeper populations consistently in the residue tree bounds the loss in each Lagrange cardinal. When $p^2>2B$, summing normalized Vandermonde valuations gives a total scalar length $O(pTB(1+\log B)^3)=o(TB^2)$ on $B^{1/2+\epsilon}\le p\le B^{1-\epsilon}$.
+
+Write $A:W_0\to Y$ for the direct compact observation and $C_0:W_0\to\mathcal E$ for elimination, with $\mathcal E=C_0(W_0)$. Put $S_A=A(W_0)$, $L_Y=A(\ker C_0)$, and $M_0=C_0(\ker A)$. The scalar and joint contributions fit into the exact sequence
+
+$$
+0\longrightarrow\mathcal E/M_0\longrightarrow S_A^{\rm sat}/L_Y
+\longrightarrow S_A^{\rm sat}/S_A\longrightarrow0.
+$$
+
+In the certified cap regime, the positive slope supplies a degree margin beyond the largest scalar orbit. Local interpolation on the next digit then gives $S_A=Y$ in the growing-prime range. The full compact observation quotient is exactly the joint elimination quotient $\mathcal E/M_0$ there. [Balanced cardinal theorem](notes/odd-zeta-count-round48-balanced-cardinals.md) · [Scalar valuation checker](checks/odd-zeta-count-round48-balanced-cardinals.py)
+
+### A unit minor for one Newton band
+
+Assume $B^{1/2+\epsilon}\le p\le B^{1-\epsilon}$, $T=p^\nu$, $\nu\ge1$, and the chart for consecutive odd indices starting at $i_0\ge h+1$, with $h\asymp B/p$. Let $q=pT$ and $H=\lceil B/p\rceil$. For fixed $C_1>0$ and sufficiently small fixed $\delta>0$, take the full signed Newton degrees $qj+\ell$ with $J_0\le j<J_0+w$, $0\le\ell<q$, $0\le J_0\le C_1H$, and $1\le w\le\delta H$. Restrict the coefficient directions to the saturation of the composite own directions in the stated pivot chart. The true compact pivot evaluation is injective modulo $p$, hence has a unit minor. On the even part of an initial band of width $w\asymp B/p$, its rank is $\Theta(TB^2/p)$ in the dense family. Before static saturation, the exponents are the static exponents repeated for each scalar basis degree and are bounded by $i_0-h+2(o-1)$, where $o$ counts the own scales.
+
+The normalized own-column differences give unit Vandermonde moments on the squares of the unit parts. Their coefficient-sum condition cuts out a primitive hyperplane. The static block is the diagonal map with weights $1,p^2,\ldots,p^{2(o-1)}$ on that hyperplane, times $p^{i_0-h}$. Every nonzero saturated direction modulo $p$ activates compact pivot support of weight $\gg B^2$. On a disk modulo $q$, Lucas factorization leaves $\binom{z}{J_0}G(z)$ in the next digit, with $\deg G<w$. A pair-counting argument shows that the zeros of the initial binomial remove few true roots except at $o(B)$ denominators. An active pivot outside this exceptional set has more than $w-1$ surviving distinct digits, forcing any polynomial vanishing on them to be zero. This gives injectivity at every precision. Sparse nonpivot contributions are covered modulo $p$ under the support condition in the detailed proof. Arbitrary mixing of several bands with dense nonpivot relations remains open. [Isolated-band theorem](notes/odd-zeta-count-round49-elimination.md) · [Static and residue-disk checker](checks/odd-zeta-count-round49-elimination-check.py)
 
 ## Exact checks and scope
 

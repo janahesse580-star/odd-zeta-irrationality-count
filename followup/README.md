@@ -1,5 +1,7 @@
 # Determinants of rational probes and an improved bound for irrational odd zeta values
 
+This follow-up records rounds 21–23. The [revised full-grid paper](../advances/paper.pdf) gives the current counting bound, with coefficient strictly above $1.72553601$ on the same scale.
+
 Let $N_s$ count the irrational values among $\zeta(3),\zeta(5),\ldots,\zeta(s)$, with $s$ odd. The [preprint](paper.pdf) proves
 
 $$

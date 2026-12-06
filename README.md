@@ -1,15 +1,22 @@
 # A lower bound for irrational odd zeta values
 
-**Full-grid counting and relative Smith factors · 5 December 2026 · JanaHesse580**
+**Full-grid counting and relative Smith factors · Revised 6 December 2026 · JanaHesse580**
 
-The [counting addendum](advances/README.md#fifteen-cap-primes) gives a strict lower bound of $1.72553601$ for the lower limit of $N_s(\log s)^{1/3}/s^{2/3}$ over odd $s$, where $N_s$ counts the irrational numbers in $\zeta(3),\zeta(5),\ldots,\zeta(s)$. The companion paper proves deep relative Smith factors for a family of rational-square root systems.
+The revised counting paper proves
 
-- [Full-grid counting paper](advances/paper.pdf)
-- [Relative Smith factor paper](advances/growth-order.pdf)
+$$
+\liminf_{\substack{s\to\infty\\s\text{ odd}}}
+\frac{N_s(\log s)^{1/3}}{s^{2/3}}>1.72553601,
+$$
+
+where $N_s$ counts the irrational numbers in $\zeta(3),\zeta(5),\ldots,\zeta(s)$. The proof uses fifteen cap primes through $47$. The revised companion paper includes exact fixed-prime Smith layers and a joint unit minor for a growing-prime family.
+
+- [Current full-grid counting paper](advances/paper.pdf) · [LaTeX](advances/paper.tex)
+- [Current relative Smith factor paper](advances/growth-order.pdf) · [LaTeX](advances/growth-order.tex)
 - [Root-grid addenda on Smith layers, common prime bands, and dense elimination](advances/README.md#root-grid-addendum)
 - [Historical milestones, proofs and Python checkers](advances/README.md)
 
-## First follow-up
+## First follow-up, historical version
 
 **5 December 2026 · JanaHesse580**
 
@@ -19,7 +26,7 @@ The follow-up improves the lower limit of $N_s(\log s)^{1/3}/s^{2/3}$ over odd $
 - [Follow-up LaTeX source](followup/paper.tex)
 - [Companion proofs and reproducible checks](followup/README.md)
 
-## First preprint
+## First preprint, historical version
 
 **Preprint v1 · 5 December 2026 · JanaHesse580**
 
