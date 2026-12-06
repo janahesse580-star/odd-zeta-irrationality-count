@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use these manuscripts, exact certificates, or formalizations, please cite this repository."
+title: "A lower bound of order s^(2/3)/(log s)^(1/3) for irrational odd zeta values"
+authors:
+  - name: "janahesse580-star"
+version: "2.0.0"
+date-released: "2026-12-07"
+repository-code: "https://github.com/janahesse580-star/odd-zeta-irrationality-count"
+url: "https://github.com/janahesse580-star/odd-zeta-irrationality-count"
+keywords:
+  - Riemann zeta function
+  - odd zeta values
+  - irrationality
+  - full grids
+  - rational Chebyshev functions
+  - relative Smith factors

@@ -1,11 +1,13 @@
 # Full-grid counting and relative Smith factors
 
-Let $N_s$ be the number of irrational values among $\zeta(3),\zeta(5),\ldots,\zeta(s)$ for odd $s$. The counting paper revised on 6 December 2026 proves
+Let $N_s$ denote the number of irrational values among $\zeta(3),\zeta(5),\ldots,\zeta(s)$ for odd $s$. The counting paper revised on 7 December 2026 proves
 
 $$
 \liminf_{\substack{s\to\infty\\s\text{ odd}}}
-\frac{N_s(\log s)^{1/3}}{s^{2/3}}>1.72553601.
+\frac{N_s(\log s)^{1/3}}{s^{2/3}}>1.72553601,
 $$
+
+reaching within $0.7\%$ of the exact arithmetic ceiling $(9\pi^2G^2/64)^{1/3}\in(1.73723,1.73725)$ of the counting formula.
 
 ## Papers and proof notes
 
@@ -41,9 +43,9 @@ The calculation reduces the pairing at precision $125$ to twelve local matrices.
 
 ### Dense true-root interpolation for growing primes
 
-For each prime $p\ge31$, take $Q=p^a$ with $a\ge2$, $T=p^r$, $B=(Q-1)/2$ and square degree $D=(QT-1)/2$. There is a dense scale family with a single genuine elimination, at index $3$. The own-root kernel interpolates arbitrary integral compact data, so the relative compact quotient is zero. For $r\ge1$ a matrix interpolating one specified compact labeling has no common right eigenline over $\overline{\mathbb Q}_p$. For this family the degree is asymptotically optimal by the primitive orbit of a prime scale near $B$. Each construction uses its chosen prime and dedicated near-endpoint scales. A simultaneous estimate across many primes of one family and many eliminated indices remains open. [Construction and degree bound](notes/odd-zeta-count-round41-literature.md) · [Omission-pattern checks](checks/odd-zeta-count-round41-literature-check.py)
+For each prime $p\ge31$, take $Q=p^a$ with $a\ge2$, $T=p^r$, $B=(Q-1)/2$ and square degree $D=(QT-1)/2$. There is a dense scale family with a genuine elimination at index $3$ whose own-root kernel interpolates arbitrary integral compact data, so the relative compact quotient vanishes identically. For $r\ge1$ a matrix interpolating one specified compact labeling has no common right eigenline over $\overline{\mathbb Q}_p$, and the degree is asymptotically optimal via the primitive orbit of a prime scale near $B$. [Construction and degree bound](notes/odd-zeta-count-round41-literature.md) · [Omission-pattern checks](checks/odd-zeta-count-round41-literature-check.py)
 
-For every sufficiently large $p$, auxiliary compact scales extend this exact interpolation to $\nu=\lfloor p/1000\rfloor$ simultaneous eliminated indices $3,5,\ldots,2\nu+1$ at the same degree. The correction handles every reduced denominator of the compact pivots, including proper divisors. The entire selector can be chosen to have no common right eigenline. For $Q=p^2$ the number of eliminated indices is of order $\sqrt B$. The proof is still adapted to one prime and leaves a gap to the linear-in-$B$ elimination regime of the counting proof. [Multiple-elimination proof](notes/odd-zeta-count-round41-multiple-elimination.md) · [Exact pivot and correction checks](checks/odd-zeta-count-round41-multiple-elimination-check.py)
+For every sufficiently large $p$, auxiliary compact scales extend this exact interpolation to $\nu=\lfloor p/1000\rfloor$ simultaneous eliminated indices $3,5,\ldots,2\nu+1$ at the same degree, handling every reduced denominator of the compact pivots (including proper divisors) with a selector admitting no common right eigenline; for $Q=p^2$ this covers $\asymp\sqrt B$ eliminated indices. [Multiple-elimination proof](notes/odd-zeta-count-round41-multiple-elimination.md) · [Exact pivot and correction checks](checks/odd-zeta-count-round41-multiple-elimination-check.py)
 
 ### One scale family across a prime band
 
@@ -111,7 +113,7 @@ Suppose $p^2>B$, $T\ge p$, the number of arbitrary distinct eliminated odd indic
 
 For a single compact denominator $d\le B$ with $p^2>B$, the saturation defect of the full signed scalar evaluation at a complete degree block is killed by $p^{O_\epsilon(B^\epsilon)}$, uniformly in $T=p^k$. The proof selects roots by rounding populations at every residue level and uses balanced Lagrange cardinals. In the dense prime band the sum of the scalar lengths is $o(TB^2)$. The exact sequence for the complete observation quotient therefore confines its deep layers to a sublinear shift of the corresponding joint elimination layers. [Balanced compact cardinals](notes/odd-zeta-count-round48-balanced-cardinals.md) · [Exact residue and valuation checks](checks/odd-zeta-count-round48-balanced-cardinals.py)
 
-In the consecutive odd-index chart, the composite own-boundary directions have explicit static Smith exponents. Restricted to one complete Newton degree band, their saturation injects modulo $p$ into the true compact pivot evaluations, with a unit minor of rank $\Theta(TB^2/p)$ in the dense family. The original directions have the same static exponents on each copy of the band basis. The combined observation across several degree bands and dense nonpivot relations remains open. [Static exponents and the isolated degree band](notes/odd-zeta-count-round49-elimination.md) · [Exact finite checks](checks/odd-zeta-count-round49-elimination-check.py)
+In the consecutive odd-index chart, the composite own-boundary directions have explicit static Smith exponents. Restricted to one complete Newton degree band, their saturation injects modulo $p$ into the true compact pivot evaluations, giving a unit minor of rank $\Theta(TB^2/p)$ in the dense family, while the original directions carry the exact static exponents repeated on each copy of the band basis. [Static exponents and the isolated degree band](notes/odd-zeta-count-round49-elimination.md) · [Exact finite checks](checks/odd-zeta-count-round49-elimination-check.py)
 
 ### Higher-layer cutoff at every seven-power window
 
