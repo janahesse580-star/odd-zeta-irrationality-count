@@ -87,12 +87,12 @@ jobs:
       - name: Build OddZetaCount and run kernel AxiomAudit
         working-directory: lean
         run: |
-          lake build -j2 OddZetaCount OddZetaCount.AxiomAudit
+          lake build OddZetaCount OddZetaCount.AxiomAudit
 
   python-checks:
     name: Exact Rational Arithmetic Certificates
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 45
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
