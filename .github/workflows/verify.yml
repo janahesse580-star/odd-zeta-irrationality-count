@@ -1,0 +1,115 @@
+name: Verify Proof
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  lean-verify:
+    name: Lean 4 Kernel Verification & Axiom Audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan and Lean toolchain
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch Mathlib cache
+        working-directory: lean
+        run: |
+          lake exe cache get
+
+      - name: Static zero-trust-escape scan
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, sys
+
+          root = pathlib.Path("lean/OddZetaCount")
+          files = sorted(root.rglob("*.lean")) + [pathlib.Path("lean/OddZetaCount.lean")]
+
+          def strip_comments(text: str) -> str:
+              # Remove nested block comments /- ... -/ and line comments -- ...
+              out = []
+              i, n, depth = 0, len(text), 0
+              while i < n:
+                  if depth == 0 and text[i:i+2] == "--":
+                      j = text.find("\n", i)
+                      if j == -1:
+                          break
+                      out.append("\n")
+                      i = j + 1
+                  elif text[i:i+2] == "/-":
+                      depth += 1
+                      i += 2
+                  elif depth > 0 and text[i:i+2] == "-/":
+                      depth -= 1
+                      i += 2
+                  elif depth == 0:
+                      out.append(text[i])
+                      i += 1
+                  else:
+                      if text[i] == "\n":
+                          out.append("\n")
+                      i += 1
+              return "".join(out)
+
+          banned = [
+              ("sorry", re.compile(r"\bsorry\b")),
+              ("admit", re.compile(r"\badmit\b")),
+              ("native_decide", re.compile(r"\bnative_decide\b")),
+              ("axiom", re.compile(r"(?m)^\s*(?:private\s+)?axiom\b")),
+              ("implemented_by", re.compile(r"\bimplemented_by\b")),
+              ("extern", re.compile(r"@\[.*?\bextern\b")),
+          ]
+
+          failures = []
+          for f in files:
+              if f.name == "TrustAudit.lean":
+                  continue
+              code = strip_comments(f.read_text(encoding="utf-8"))
+              for label, pat in banned:
+                  for m in pat.finditer(code):
+                      line = code[:m.start()].count("\n") + 1
+                      failures.append(f"{f}:{line}: forbidden token '{label}'")
+
+          if failures:
+              print("\n".join(failures), file=sys.stderr)
+              sys.exit(1)
+          print(f"Static audit passed across {len(files)} Lean files: 0 sorry, 0 axiom, 0 native_decide.")
+          PY
+
+      - name: Build OddZetaCount and run kernel AxiomAudit
+        working-directory: lean
+        run: |
+          lake build -j2 OddZetaCount OddZetaCount.AxiomAudit
+
+  python-checks:
+    name: Exact Rational Arithmetic Certificates
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run core exact arithmetic verifiers
+        run: |
+          python checks/odd-zeta-count-two-thirds-check.py
+          python checks/odd-zeta-count-dense-composite-check.py
+          python checks/odd-zeta-count-dense-height-check.py
+          python checks/odd-zeta-count-finite-check.py
+          python followup/checks/odd-zeta-count-chebyshev-probe-check.py
+          python advances/checks/odd-zeta-count-fifteen-prime-check.py
+          python advances/checks/odd-zeta-count-all-full-grids-check.py
+          python advances/checks/odd-zeta-count-round48-cap-tail.py
+          python advances/checks/odd-zeta-count-round49-support-sweep.py
