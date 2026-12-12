@@ -107,6 +107,20 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Verify finite-window publication files and table ordering
+        working-directory: finite-windows
+        run: |
+          sha256sum --check SHA256SUMS.txt
+          python - <<'PY'
+          import csv
+          from pathlib import Path
+          with Path("historical-window-bounds.tsv").open(encoding="utf-8") as f:
+              rows = list(csv.DictReader(f, delimiter="\t"))
+          assert len(rows) == 691
+          assert all(int(r["new_lower_bound"]) > int(r["previous_lower_bound"]) for r in rows)
+          print("File integrity and 691 strict table comparisons checked.")
+          PY
+
       - name: Check Round 50 support allocation and coefficient
         run: |
           python -B advances/round50/odd-zeta-count-round50-opt.py

@@ -24,6 +24,7 @@ The [independent Lean proof](independent/) uses the pinned OpenAI odd-zeta theor
 
 ## Main Manuscripts
 
+- **Finite intervals, Round 40** · [Chinese paper](finite-windows/paper.pdf) · [Reading version](finite-windows/paper.md) · [691 endpoint comparisons](finite-windows/historical-window-bounds.tsv) · [Scope of verification](finite-windows/)
 - **Round 50, support order statistics and Möbius inversion ($>1.730833924012$)** · [PDF](advances/round50/round50.pdf) · [Markdown](advances/round50/round50.md) · [LaTeX](advances/round50/round50.tex) · [Exact check](advances/round50/odd-zeta-count-round50-opt.py)
 - **Earlier full-grid counting paper ($>1.72553601$):** [PDF](advances/paper.pdf) · [LaTeX](advances/paper.tex) · [15-prime certificate](advances/checks/odd-zeta-count-fifteen-prime-check.py)
 - **Relative Smith factors paper:** [PDF](advances/growth-order.pdf) · [LaTeX](advances/growth-order.tex) · [Markdown](advances/growth-order.md)
@@ -40,6 +41,10 @@ The [independent Lean proof](independent/) uses the pinned OpenAI odd-zeta theor
 | Revised full-grid counting paper (15 cap primes $\le 47$) | $\liminf N_s(\log s)^{1/3}/s^{2/3}$ | $> 1.72553601$ | [advances/paper.pdf](advances/paper.pdf) · [LaTeX](advances/paper.tex) |
 | Round 50 (8 cap primes $\le 19$) | $\liminf N_s(\log s)^{1/3}/s^{2/3}$ | $>1.730833924012$ | [Paper](advances/round50/round50.md) · [Independent coefficient check](advances/round50/odd-zeta-count-round50-independent.js) |
 | Exact arithmetic ceiling of formula (2) | $\sup \bigl(\text{formula (2)}\bigr)$ over all cap sets | $(9\pi^2 G^2/64)^{1/3} \in (1.73723, 1.73725)$ | [round48-cap-tail.py](advances/checks/odd-zeta-count-round48-cap-tail.py) · [ArithmeticEnvelope.lean](lean/OddZetaCount/ArithmeticEnvelope.lean) |
+
+## Finite intervals
+
+The [finite-window paper](finite-windows/) treats odd endpoints $5 \le A \le B$. It obtains at least 50 irrational odd zeta values when $B\ge1171(A-2)$ and at least 22 when $10B\ge4049(A-2)$. For $A=3$ the corresponding upper endpoints are 1221 and 413. These are paper results with finite certificates. The full local replay bundle and a Lean proof of these finite-window theorems are outside the public package.
 
 ## Round 50 checks
 
@@ -58,7 +63,7 @@ The first command also runs the ten-node coverage certificate. It verifies the i
 
 The [main library](lean/OddZetaCount.lean) uses Lean 4.34.0-rc2, a pinned Mathlib and the [vendored PNT dependency](lean/PNTDependency/). The [separate independent proof](independent/) uses Lean 4.34.1 to match its upstream dependency. The two verifications share the same [counting definition](lean/OddZetaCount/Statement.lean).
 
-**Scope of the original method.** The coefficients for the actual Euler products have closed proofs. Deriving the count by the original full-grid argument still requires a finite-scale estimate. In particular, the axiom audit of an implication checks the proof with its hypotheses. The unconditional original asymptotic bound below has a single power of the logarithm in the denominator. See the [proof map](lean/README.md) for the precise inputs to the sharper results.
+**Scope of the original method.** The two coefficients and the limiting totient moments have closed proofs. For the Round 50 counting result, the original argument still requires the aggregate price bounds and concrete probe estimates listed in [the proof map](lean/README.md#two-remaining-inputs-for-round-50). In particular, the axiom audit of an implication checks the proof with its hypotheses. The unconditional original asymptotic bound below has a single power of the logarithm in the denominator. The separate proof above closes both counting statements using the external odd-zeta theorem.
 
 ### Machine-Verified Flagship Theorems
 
@@ -69,6 +74,10 @@ The [main library](lean/OddZetaCount.lean) uses Lean 4.34.0-rc2, a pinned Mathli
 | `fixedSpanF_tendsto_pi_sq_div_eight` | Exact closed double-integral limit $F(r) \to \pi^2/8$ as $r \to 1^-$ | [ClosedIntegral.lean](lean/OddZetaCount/ClosedIntegral.lean) |
 | `Round50.actual_constant_gt` | Eight-prime formula with the actual infinite Euler product $>1.730833924012$ | [ActualEight.lean](lean/OddZetaCount/ActualEight.lean) |
 | `fifteenPrime_actual_counting_constant_gt_172553601` | Fifteen-prime formula with the actual infinite Euler product $>1.72553601$ | [ActualMoment.lean](lean/OddZetaCount/ActualMoment.lean) |
+| `Round50.totient_sum_tendsto8`, `Round50.totient_sq_sum_tendsto8` | Limits of the actual weighted sums for the eight-prime cap, also proved for the fifteen-prime cap | [MomentLimits.lean](lean/OddZetaCount/MomentLimits.lean) |
+| `Round50.eightPrime_scale_parameters` | The rounded rank, slope, average weight and variance for the eight-prime scale set | [CapParameters.lean](lean/OddZetaCount/CapParameters.lean) |
+| `probe_budget_exp` | Determinant bound for an injective integer probe matrix with the specified basis and row estimates | [ProbeBudget.lean](lean/OddZetaCount/ProbeBudget.lean) |
+| `Round50.counting_of_prices_and_probes` | The original-method conclusion under the two explicit hypotheses | [FullGridTransfer.lean](lean/OddZetaCount/FullGridTransfer.lean) |
 | `RankAllocation.cap_rank_loss` | Finite loss bound for cap scales given the support and price conditions | [RankAllocation.lean](lean/OddZetaCount/RankAllocation.lean) |
 | `Round50.counting_of_feasibleBound`, `fifteenPrime_counting_of_feasibleBound` | Transfer from the stated finite-scale estimate to the two sharp count bounds | [CountingTransfer.lean](lean/OddZetaCount/CountingTransfer.lean) |
 | `fifteenPrime_counting_constant_gt_172553601` | Kernel-certified 15-prime constant $(K_{15}-\gamma_{15})(3\pi^2/(16(Z_{15}^2/\gamma_{15}-W)))^{1/3} > 1.72553601$ for $W \ge W_{15}^{\mathrm{lo}}$ with $W< Z_{15}^2/\gamma_{15}$ | [DirectedEuler.lean](lean/OddZetaCount/DirectedEuler.lean) · [MainCountingTheorem.lean](lean/OddZetaCount/MainCountingTheorem.lean) |

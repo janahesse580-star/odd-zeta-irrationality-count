@@ -15,6 +15,12 @@ The target [MainCountingStatement](OddZetaCount/Statement.lean) asks for a real 
 | Weighted masks | [WeightedMask](OddZetaCount/WeightedMask.lean) | First three power-sum asymptotics under a fixed divisibility mask |
 | Support losses | [RankAllocation](OddZetaCount/RankAllocation.lean) | Möbius inversion, routing and the support-rank inequality, with explicit price and row hypotheses |
 | Elimination and pricing | [EliminationRank](OddZetaCount/EliminationRank.lean), [DirectAllocation](OddZetaCount/DirectAllocation.lean) | Minimum support from the actual elimination matrix, the rank bound on the polynomial tuple and the direct price constraints. Aggregate coverage estimates are still needed. |
+| Totient moments | [FiniteMask](OddZetaCount/FiniteMask.lean), [MaskFactorization](OddZetaCount/MaskFactorization.lean), [TotientTail](OddZetaCount/TotientTail.lean), [MomentLimits](OddZetaCount/MomentLimits.lean) | For both caps, the scaled sums of φ and φ² converge to the actual constants. The uniform truncation error at prime cutoff N is at most k/(N−1) for moment k. |
+| Rounded parameters | [ScaleParameters](OddZetaCount/ScaleParameters.lean), [CapParameters](OddZetaCount/CapParameters.lean) | Limiting rank, slope and variance. Both caps satisfy the required slope inequality for large B. |
+| Interpolation | [GreedyAllocation](OddZetaCount/GreedyAllocation.lean), [NodeInterpolation](OddZetaCount/NodeInterpolation.lean) | The ten actual nodes and the in-row price constraints, with the aggregate inequalities left explicit |
+| Exceptional indices | [CutoffSize](OddZetaCount/CutoffSize.lean), [ExceptionPadding](OddZetaCount/ExceptionPadding.lean) | The cutoff fits the odd range. If the count is too small, the exceptional set can be extended inside that range. All other zeta values have a common positive integer denominator. |
+| Probe determinant | [ProbeBudget](OddZetaCount/ProbeBudget.lean) | Integer completion of an injection, Gram volume and a bound on the sum of row exponents |
+| Window limit | [ShiftedIntegral](OddZetaCount/ShiftedIntegral.lean), [WindowLimit](OddZetaCount/WindowLimit.lean) | A strict limiting inequality holds at a sufficiently large finite window |
 | Rounding and passage to the normalized count | [ScaleTransfer](OddZetaCount/ScaleTransfer.lean), [CountingTransfer](OddZetaCount/CountingTransfer.lean) | Implications from the finite-scale inequality for the selected caps |
 
 ### The remaining fixed-span estimate
@@ -25,7 +31,16 @@ $$
 |S_B| \le N_s+\lfloor\gamma B\rfloor+1.
 $$
 
-The extra unit allows rounding the dimension. The transfer proof uses a slightly larger feasible $\beta$ to absorb errors before taking an eventual lower bound. The original route needs to deduce the displayed inequality using the full-grid construction. This includes instantiating the support prices, controlling the weighted totals and producing the integer probe determinant estimates. The Python and JavaScript certificates are separate checks. Lean does not take their output as an axiom.
+The extra unit allows rounding the dimension. The transfer proof uses a slightly larger feasible $\beta$ to absorb errors before taking an eventual lower bound. The [probe transfer](OddZetaCount/ProbeTransfer.lean) proves this implication for each of the two caps from finite matrices obeying the exponent estimates.
+
+### Two remaining inputs for Round 50
+
+The most specific [full-grid theorem](OddZetaCount/FullGridTransfer.lean) is `OddZetaCount.Round50.counting_of_prices_and_probes`. It concludes `MainCountingStatement (1730833924012 / 1000000000000)` from the following two hypotheses, for the same error function.
+
+1. `PriceBounds` must hold for all sufficiently large scale cutoffs. This requires lower bounds for the total greedy and direct prices at support sizes two and three and upper bounds on the clipped losses at larger sizes. The Python and JavaScript computations are separate checks. Lean does not take their output as an axiom.
+2. `RealizesProbes` must supply the integer injection and the lattice and row estimates when a list of elimination indices covers the exceptional values and satisfies the loss bound. This is where the concrete shifted factorial probe construction and its size and nonvanishing estimates are needed.
+
+The proof derives the finite-dimensional loss estimate from the first hypothesis. The second supplies the determinant data. The height, complementary columns and row bounds then contradict injectivity at a strictly feasible window. This accounts for the order of the limits. The theorem remains conditional until both inputs are proved for this construction.
 
 ## Reproduction
 
@@ -36,7 +51,7 @@ lake exe cache get
 lake build OddZetaCount OddZetaCount.AxiomAudit
 ~~~
 
-The [axiom audit](OddZetaCount/AxiomAudit.lean) checks every declaration in the project namespace and prints selected dependencies. The hypotheses of a theorem appear in its type and do not appear as axioms. Inspect the sharper theorem types with `#check OddZetaCount.Round50.counting_of_feasibleBound` and `#check OddZetaCount.fifteenPrime_counting_of_feasibleBound`.
+The [axiom audit](OddZetaCount/AxiomAudit.lean) checks every declaration in the project namespace and prints selected dependencies. The hypotheses of a theorem appear in its type and do not appear as axioms. Inspect the sharper theorem types with `#check OddZetaCount.Round50.counting_of_prices_and_probes` and `#check OddZetaCount.fifteenPrime_counting_of_feasibleBound`.
 
 ## Independent proof
 
