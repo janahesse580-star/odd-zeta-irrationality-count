@@ -18,6 +18,10 @@ Sorting the supports of cancelling rows and applying Möbius inversion reduces t
 
 **Verification scope.** The paper uses analytic arguments and exact arithmetic checks. The [Lean results below](#lean-4-formalization-leanoddzetacount) have different scopes. In particular, the earlier 15-prime theorem requires a fixed-span hypothesis to deduce a lower bound for the actual count.
 
+## Independent verification of the numerical conclusions
+
+The [independent Lean proof](independent/) uses the pinned OpenAI odd-zeta theorem. It derives the exact count $N_{2k+3}=k+1$ and both numerical lower bounds for the same definition of $N_s$. Its [separate CI run](https://github.com/janahesse580-star/odd-zeta-irrationality-count/actions/workflows/independent.yml) checks the full chain, including the axioms used by the imported theorem. Consult that run for build status. This argument does not prove the fixed-span estimate in the original paper.
+
 ## Main Manuscripts
 
 - **Round 50, support order statistics and Möbius inversion ($>1.730833924012$)** · [PDF](advances/round50/round50.pdf) · [Markdown](advances/round50/round50.md) · [LaTeX](advances/round50/round50.tex) · [Exact check](advances/round50/odd-zeta-count-round50-opt.py)

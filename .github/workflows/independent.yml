@@ -1,0 +1,41 @@
+name: Independent odd zeta corollary
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "independent/**"
+      - "lean/OddZetaCount/Statement.lean"
+      - ".github/workflows/independent.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  independent:
+    name: Pinned solution, counting theorem and transitive axiom check
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    env:
+      LEAN_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check the exact statement and script inputs
+        run: python3 -B independent/verify.py --check-inputs
+      - name: Fetch the pinned solution
+        uses: actions/checkout@v4
+        with:
+          repository: openai/math
+          ref: 0a7d702ba75db81ba09de7600adeefcd637588c1
+          sparse-checkout: lean/OAI/NumberTheory/Transcendence
+          path: upstream
+          persist-credentials: false
+      - name: Install Elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build the solution module and verify the closed counting theorems
+        run: python3 -u -B independent/verify.py --openai upstream --focused
