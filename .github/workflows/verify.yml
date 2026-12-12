@@ -102,6 +102,18 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Set up Node.js for the Round 50 coverage and Euler checks
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Check Round 50 support allocation and coefficient
+        run: |
+          python -B advances/round50/odd-zeta-count-round50-opt.py
+          node advances/round50/odd-zeta-count-round50-independent.js
+          python -B advances/round50/odd-zeta-count-round50-rank.py
+          python -B advances/round50/odd-zeta-count-round50-finite.py
+
       - name: Run core exact arithmetic verifiers
         run: |
           python checks/odd-zeta-count-two-thirds-check.py

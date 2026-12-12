@@ -1,19 +1,20 @@
 # Full-grid counting and relative Smith factors
 
-Let $N_s$ denote the number of irrational values among $\zeta(3),\zeta(5),\ldots,\zeta(s)$ for odd $s$. The counting paper revised on 7 December 2026 proves
+Let $N_s$ count the irrational values among $\zeta(3),\zeta(5),\ldots,\zeta(s)$ for odd $s$. The 13 December 2026 supplement gives
 
 $$
 \liminf_{\substack{s\to\infty\\s\text{ odd}}}
-\frac{N_s(\log s)^{1/3}}{s^{2/3}}>1.72553601,
+\frac{N_s(\log s)^{1/3}}{s^{2/3}}>1.730833924012
 $$
 
-reaching within $0.7\%$ of the exact arithmetic ceiling $(9\pi^2G^2/64)^{1/3}\in(1.73723,1.73725)$ of the counting formula.
+using the first eight primes, support order statistics, Möbius inversion and an interpolation over ten prices. Its argument uses the fixed-span estimates of the 7 December paper. The [verification guide](../README.md#round-50-checks) distinguishes finite arithmetic certificates from the formal Lean statements. The independent [OpenAI preprint](https://github.com/openai/math/blob/main/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/README.md) reports a stronger conclusion using a different approach.
 
 ## Papers and proof notes
 
 | Result | Paper and reproducibility |
 | --- | --- |
-| **Full-grid bounds for irrational odd zeta values** | [Current PDF](paper.pdf), [LaTeX](paper.tex), [fifteen-prime certificate](checks/odd-zeta-count-fifteen-prime-check.py) |
+| **Round 50 · Support order statistics and Möbius inversion for full grids of odd zeta values** | [PDF](round50/round50.pdf), [LaTeX](round50/round50.tex), [Reading version](round50/round50.md), [Certificate](round50/odd-zeta-count-round50-opt.py) |
+| **Full-grid bounds for irrational odd zeta values** | [7 December PDF](paper.pdf), [LaTeX](paper.tex), [fifteen-prime certificate](checks/odd-zeta-count-fifteen-prime-check.py) |
 | **Deep relative Smith factors in rational-square root systems** | [PDF](growth-order.pdf), [LaTeX](growth-order.tex), [GitHub reading version](growth-order.md) |
 | **Moving lower endpoint and early Hankel refinements** | [Window theorem, Taylor basis and lower-order terms](notes/odd-zeta-count-early-results.md) |
 
