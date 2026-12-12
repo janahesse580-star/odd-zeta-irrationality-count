@@ -16,11 +16,11 @@ Sorting the supports of cancelling rows and applying Möbius inversion reduces t
 
 **Context.** On [12 December 2026](https://github.com/openai/math/blob/main/history.md#december-12-2026), OpenAI released a separate [preprint on algebraic independence of odd zeta values](https://github.com/openai/math/blob/main/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/README.md). Its statement implies $N_s=(s-1)/2$. Our paper studies what the full-grid method achieves independently.
 
-**Verification scope.** The paper uses analytic arguments and exact arithmetic checks. The [Lean results below](#lean-4-formalization-leanoddzetacount) have different scopes. In particular, the earlier 15-prime theorem requires a fixed-span hypothesis to deduce a lower bound for the actual count.
+**Verification scope.** The paper uses analytic arguments and exact arithmetic checks. Both original-method [Lean specializations](lean/README.md) require a fixed-span estimate to deduce a lower bound for the actual count.
 
 ## Independent verification of the numerical conclusions
 
-The [independent Lean proof](independent/) uses the pinned OpenAI odd-zeta theorem. It derives the exact count $N_{2k+3}=k+1$ and both numerical lower bounds for the same definition of $N_s$. Its [separate CI run](https://github.com/janahesse580-star/odd-zeta-irrationality-count/actions/workflows/independent.yml) checks the full chain, including the axioms used by the imported theorem. Consult that run for build status. This argument does not prove the fixed-span estimate in the original paper.
+The [independent Lean proof](independent/) uses the pinned OpenAI odd-zeta theorem. It derives the exact count $N_{2k+3}=k+1$ and both numerical lower bounds for the same definition of $N_s$. Its [separate CI run](https://github.com/janahesse580-star/odd-zeta-irrationality-count/actions/workflows/independent.yml) checks the full chain, including the axioms used by the imported theorem. [The completed run at 70ff078](https://github.com/janahesse580-star/odd-zeta-irrationality-count/actions/runs/49036128882/job/150831292227) checked both unconditional statements. Lean reported only `propext`, `Classical.choice` and `Quot.sound`. This argument does not prove the fixed-span estimate in the original paper.
 
 ## Main Manuscripts
 
@@ -56,9 +56,9 @@ The first command also runs the ten-node coverage certificate. It verifies the i
 
 ## Lean 4 Formalization (`lean/OddZetaCount/`)
 
-The formalization is checked by the Lean 4 kernel (`leanprover/lean4:v4.34.0-rc2` with Mathlib and a vendored Prime Number Theorem dependency in [`lean/PNTDependency/`](lean/PNTDependency/)) across **28 Lean files (17,594 lines; 1,647 declarations, 1,440 theorems)** with **0 `sorry`**, **0 custom axioms**, **0 `native_decide`**, and **0 compiler warnings**.
+The [main library](lean/OddZetaCount.lean) uses Lean 4.34.0-rc2, a pinned Mathlib and the [vendored PNT dependency](lean/PNTDependency/). The [separate independent proof](independent/) uses Lean 4.34.1 to match its upstream dependency. The two verifications share the same [counting definition](lean/OddZetaCount/Statement.lean).
 
-The axiom audit checks the proofs of the stated implications. It cannot discharge their hypotheses. The unconditional asymptotic theorem here has a single power of the logarithm in the denominator. The 15-prime bridge takes an eventual estimate for the normalized count as an input.
+**Scope of the original method.** The coefficients for the actual Euler products have closed proofs. Deriving the count by the original full-grid argument still requires a finite-scale estimate. In particular, the axiom audit of an implication checks the proof with its hypotheses. The unconditional original asymptotic bound below has a single power of the logarithm in the denominator. See the [proof map](lean/README.md) for the precise inputs to the sharper results.
 
 ### Machine-Verified Flagship Theorems
 
@@ -67,6 +67,10 @@ The axiom audit checks the proofs of the stated implications. It cannot discharg
 | `oddZetaIrrationalCount_all_five_cutoffs` | Unconditional $N_{1\,001}\ge 4$, $N_{10\,001}\ge 12$, $N_{100\,001}\ge 43$, $N_{1\,000\,001}\ge 166$, $N_{10\,000\,001}\ge 654$ directly on Mathlib's `riemannZeta` | [FiniteCutoffs.lean](lean/OddZetaCount/FiniteCutoffs.lean) · [MainCountingTheorem.lean](lean/OddZetaCount/MainCountingTheorem.lean) |
 | `oddZetaIrrationalCount_prime_two_thirds_over_log` | Unconditional $\exists c>0,\ \forall^\infty k,\ c\cdot (2k+3)^{2/3}/\log(2k+3) \le N_{2k+3}$ directly on Mathlib's `riemannZeta` | [MainCountingTheorem.lean](lean/OddZetaCount/MainCountingTheorem.lean) |
 | `fixedSpanF_tendsto_pi_sq_div_eight` | Exact closed double-integral limit $F(r) \to \pi^2/8$ as $r \to 1^-$ | [ClosedIntegral.lean](lean/OddZetaCount/ClosedIntegral.lean) |
+| `Round50.actual_constant_gt` | Eight-prime formula with the actual infinite Euler product $>1.730833924012$ | [ActualEight.lean](lean/OddZetaCount/ActualEight.lean) |
+| `fifteenPrime_actual_counting_constant_gt_172553601` | Fifteen-prime formula with the actual infinite Euler product $>1.72553601$ | [ActualMoment.lean](lean/OddZetaCount/ActualMoment.lean) |
+| `RankAllocation.cap_rank_loss` | Finite loss bound for cap scales given the support and price conditions | [RankAllocation.lean](lean/OddZetaCount/RankAllocation.lean) |
+| `Round50.counting_of_feasibleBound`, `fifteenPrime_counting_of_feasibleBound` | Transfer from the stated finite-scale estimate to the two sharp count bounds | [CountingTransfer.lean](lean/OddZetaCount/CountingTransfer.lean) |
 | `fifteenPrime_counting_constant_gt_172553601` | Kernel-certified 15-prime constant $(K_{15}-\gamma_{15})(3\pi^2/(16(Z_{15}^2/\gamma_{15}-W)))^{1/3} > 1.72553601$ for $W \ge W_{15}^{\mathrm{lo}}$ with $W< Z_{15}^2/\gamma_{15}$ | [DirectedEuler.lean](lean/OddZetaCount/DirectedEuler.lean) · [MainCountingTheorem.lean](lean/OddZetaCount/MainCountingTheorem.lean) |
 | `fifteenPrime_MainCountingStatement_of_fixedSpan` | Conditional on the analytic step `hstep` and bounds on $W$, the 15-prime result implies `MainCountingStatement (172553601 / 100000000)` | [MainCountingTheorem.lean](lean/OddZetaCount/MainCountingTheorem.lean) |
 | `limiting_arithmetic_ceiling_interval` | Exact rational interval $(9\pi^2 G^2/64)^{1/3} \in (1.73723, 1.73725)$ and `fifteenPrime_within_point_seven_percent_of_ceiling` | [ArithmeticEnvelope.lean](lean/OddZetaCount/ArithmeticEnvelope.lean) |
@@ -76,7 +80,7 @@ The axiom audit checks the proofs of the stated implications. It cannot discharg
 
 ### Kernel Verification and Axiom Audit
 
-To verify every Lean theorem and run the automated axiom audit locally:
+To build the original-method library and run the automated axiom audit locally, use
 
 ```sh
 cd lean
@@ -84,22 +88,7 @@ lake exe cache get
 lake build OddZetaCount OddZetaCount.AxiomAudit
 ```
 
-`OddZetaCount.AxiomAudit` runs `audit_project_axioms OddZetaCount` across all declarations and prints the exact axiom footprints:
-
-```text
-Axiom audit passed: 1647 declarations, 1440 theorem declarations in OddZetaCount; only propext, Classical.choice, Quot.sound allowed.
-'OddZetaCount.oddZetaIrrationalCount_all_five_cutoffs' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OddZetaCount.oddZetaIrrationalCount_prime_two_thirds_over_log' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OddZetaCount.fixedSpanF_tendsto_pi_sq_div_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OddZetaCount.fifteenPrime_counting_constant_gt_172553601' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OddZetaCount.fifteenPrime_MainCountingStatement_of_fixedSpan' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OddZetaCount.limiting_arithmetic_ceiling_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OddZetaCount.bombieri_vaaler_int' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OddZetaCount.fullGrid_bernstein_64_intervals_pos' depends on axioms: [propext]
-'OddZetaCount.Smith.fiveScale_smith_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OddZetaCount.Smith.thm6_limiting_ratios' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OddZetaCount.Smith.isolated_band_unit_minor_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
+`OddZetaCount.AxiomAudit` scans the project namespace, rejects dependencies outside `propext`, `Classical.choice` and `Quot.sound`, and prints axiom lists for selected theorems. The [verification runs](https://github.com/janahesse580-star/odd-zeta-irrationality-count/actions/workflows/verify.yml) contain the audit output for each commit.
 
 ## Reproducing the Exact Arithmetic Checks
 

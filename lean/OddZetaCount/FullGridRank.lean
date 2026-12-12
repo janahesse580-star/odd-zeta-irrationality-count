@@ -12,10 +12,9 @@ Formalizes Sections 4 and 4.1 of `advances/paper.tex`:
 1. **Divisor-closed weighted cap scales** (`maskFactor`, `capScales`, `capScales_divisor_closed`,
    `totient_le_mul_maskFactor`, `capScales_totient_le`): the weighted cap
    `S_B = {2 ≤ m ≤ B : m * f_{M(m)} ≤ c * B}` is divisor-closed and enforces `φ(m) ≤ c * B`.
-2. **Exact asymptotic cap moments** (`maskCount_div_tendsto`, `capScales_card_div_tendsto`,
-   `capScales15_card_div_tendsto`, `fullGrid_totient_sum_tendsto`):
-   - `|capScales capPrimes15 capVal15 B| / B → K15`,
-   - `(∑ d ∈ Icc 2 B, φ(d)) / B^2 → 3 / π^2`.
+2. **Asymptotic cap density** (`capScales_card_div_tendsto`):
+   the cap count divided by B tends to the zeroth moment for any finite list
+   of distinct conditioning primes and any positive rational cap.
 3. **Full-grid unit-triangular transform, support-rank loss, and ordered-price bound (eq. (3))**:
    - `combinedPoly_ne_zero_of_ne_zero`: `P_d^♯ = ∑_{d ∣ m} P_m` is unit-triangular (`P ≠ 0 → P^♯ ≠ 0`).
    - `support_rank_loss_le`: `b_0 + h ≤ u - k`.
@@ -471,22 +470,19 @@ lemma rawMomentSum_zero_eq_powerset {ps : List ℕ} (hnd : ps.Nodup) (h2 : ∀ p
       rcases Finset.mem_image.mp hMim with ⟨A, _, rfl⟩
       exact hp_not_mem (Finset.mem_powerset.mp hM (Finset.mem_insert_self p A))
 
-/-- **Exact asymptotic scale density of the 15-prime weighted cap** (`advances/paper.tex` §4.1):
-`((capScales capPrimes15 capVal15 B).card : ℝ) / B → K15` as `B → ∞`! -/
-theorem capScales15_card_div_tendsto :
-    Tendsto (fun B : ℕ => ((capScales capPrimes15 capVal15 B).card : ℝ) / (B : ℝ))
-      atTop (nhds K15) := by
-  have hP_prime : ∀ p ∈ capPrimes15.toFinset, p.Prime := by
-    intro p hp
-    have hall : ∀ q ∈ capPrimes15, q.Prime := by decide
-    exact hall p (List.mem_toFinset.mp hp)
-  have hnd : capPrimes15.Nodup := by decide
-  have hP2 : ∀ p ∈ capPrimes15, 2 ≤ p := by decide
-  have hc_pos : (0 : ℚ) < capVal15 := by unfold capVal15; norm_num
-  -- Partition `capScales capPrimes15 capVal15 B` by mask `M = {p ∈ P₁₅ : p ∣ m}`:
+/-- The scale density is the zeroth capped moment for every finite list
+of distinct primes and every positive rational cap. -/
+theorem capScales_card_div_tendsto (ps : List ℕ) (c : ℚ)
+    (hall : ∀ p ∈ ps, p.Prime) (hnd : ps.Nodup) (hc_pos : 0 < c) :
+    Tendsto (fun B : ℕ => ((capScales ps c B).card : ℝ) / (B : ℝ))
+      atTop (nhds (rawMomentSum 0 ps 1 c : ℝ)) := by
+  have hP_prime : ∀ p ∈ ps.toFinset, p.Prime :=
+    fun p hp => hall p (List.mem_toFinset.mp hp)
+  have hP2 : ∀ p ∈ ps, 2 ≤ p := fun p hp => (hall p hp).two_le
+  -- Partition `capScales ps c B` by mask `M = {p ∈ ps : p ∣ m}`:
   let fOf : Finset ℕ → ℚ := fun M => ∏ p ∈ M, (1 - 1 / (p : ℚ))
-  let tOf : Finset ℕ → ℚ := fun M => min 1 (capVal15 / fOf M)
-  have hf_pos : ∀ M ∈ capPrimes15.toFinset.powerset, (0 : ℚ) < fOf M := by
+  let tOf : Finset ℕ → ℚ := fun M => min 1 (c / fOf M)
+  have hf_pos : ∀ M ∈ ps.toFinset.powerset, (0 : ℚ) < fOf M := by
     intro M hM
     refine Finset.prod_pos (fun p hp => ?_)
     have hp2 : (2 : ℚ) ≤ (p : ℚ) := by exact_mod_cast (hP_prime p (Finset.mem_powerset.mp hM hp)).two_le
@@ -494,16 +490,16 @@ theorem capScales15_card_div_tendsto :
     linarith
   -- For each mask `M`, the `m ∈ capScales` with mask `M` are `{m ∈ Icc 2 ⌊t_M * B⌋ : mask(m) = M}`!
   have hcard_part : ∀ B : ℕ,
-      ((capScales capPrimes15 capVal15 B).card : ℝ) =
-      ∑ M ∈ capPrimes15.toFinset.powerset,
+      ((capScales ps c B).card : ℝ) =
+      ∑ M ∈ ps.toFinset.powerset,
         (((Finset.Icc 2 (Nat.floor ((tOf M : ℝ) * (B : ℝ)))).filter
-          (fun m => ∀ p ∈ capPrimes15.toFinset, p ∣ m ↔ p ∈ M)).card : ℝ) := by
+          (fun m => ∀ p ∈ ps.toFinset, p ∣ m ↔ p ∈ M)).card : ℝ) := by
     intro B
     rw [← Nat.cast_sum]
     refine congrArg (Nat.cast (R := ℝ)) ?_
-    have hdisj : Set.PairwiseDisjoint (capPrimes15.toFinset.powerset : Set (Finset ℕ))
+    have hdisj : Set.PairwiseDisjoint (ps.toFinset.powerset : Set (Finset ℕ))
         (fun M => (Finset.Icc 2 (Nat.floor ((tOf M : ℝ) * (B : ℝ)))).filter
-          (fun m => ∀ p ∈ capPrimes15.toFinset, p ∣ m ↔ p ∈ M)) := by
+          (fun m => ∀ p ∈ ps.toFinset, p ∣ m ↔ p ∈ M)) := by
       intro M₁ _ M₂ _ hne
       change Disjoint _ _
       rw [Finset.disjoint_left]
@@ -514,10 +510,10 @@ theorem capScales15_card_div_tendsto :
       ext p
       constructor
       · intro hp1
-        have hpP : p ∈ capPrimes15.toFinset := Finset.mem_powerset.mp ‹_› hp1
+        have hpP : p ∈ ps.toFinset := Finset.mem_powerset.mp ‹_› hp1
         exact (h2' p hpP).mp ((h1' p hpP).mpr hp1)
       · intro hp2
-        have hpP : p ∈ capPrimes15.toFinset := Finset.mem_powerset.mp ‹_› hp2
+        have hpP : p ∈ ps.toFinset := Finset.mem_powerset.mp ‹_› hp2
         exact (h1' p hpP).mp ((h2' p hpP).mpr hp2)
     rw [← Finset.card_biUnion hdisj]
     refine congrArg Finset.card ?_
@@ -525,8 +521,8 @@ theorem capScales15_card_div_tendsto :
     simp only [capScales, Finset.mem_filter, Finset.mem_Icc, Finset.mem_biUnion, Finset.mem_powerset]
     constructor
     · rintro ⟨⟨hm2, hmB⟩, hcap⟩
-      let M := capPrimes15.toFinset.filter (fun p => p ∣ m)
-      have hMsub : M ⊆ capPrimes15.toFinset := Finset.filter_subset _ _
+      let M := ps.toFinset.filter (fun p => p ∣ m)
+      have hMsub : M ⊆ ps.toFinset := Finset.filter_subset _ _
       have hfM_pos := hf_pos M (Finset.mem_powerset.mpr hMsub)
       refine ⟨M, hMsub, ⟨hm2, ?_⟩, fun p hp => by simp [M, hp]⟩
       rw [Nat.le_floor_iff (by
@@ -543,7 +539,7 @@ theorem capScales15_card_div_tendsto :
       have hR := (Rat.cast_le (K := ℝ)).mpr hm_le_tB
       simpa using hR
     · rintro ⟨M, hMsub, ⟨hm2, hmfl⟩, hmask⟩
-      have hMeq : capPrimes15.toFinset.filter (fun p => p ∣ m) = M := by
+      have hMeq : ps.toFinset.filter (fun p => p ∣ m) = M := by
         ext p; simp only [Finset.mem_filter]
         exact ⟨fun ⟨hp, hd⟩ => (hmask p hp).mp hd, fun hp => ⟨hMsub hp, (hmask p (hMsub hp)).mpr hp⟩⟩
       have hfM_pos := hf_pos M (Finset.mem_powerset.mpr hMsub)
@@ -560,17 +556,17 @@ theorem capScales15_card_div_tendsto :
       refine ⟨⟨hm2, by exact_mod_cast hmB_Q⟩, ?_⟩
       unfold maskFactor
       rw [hMeq]
-      have hle2 : tOf M ≤ capVal15 / fOf M := min_le_right _ _
-      have hmul : (m : ℚ) ≤ (capVal15 / fOf M) * (B : ℚ) :=
+      have hle2 : tOf M ≤ c / fOf M := min_le_right _ _
+      have hmul : (m : ℚ) ≤ (c / fOf M) * (B : ℚ) :=
         hm_leQ.trans (mul_le_mul_of_nonneg_right hle2 (Nat.cast_nonneg B))
       rw [div_mul_eq_mul_div, le_div_iff₀ hfM_pos] at hmul
       exact hmul
   -- Each mask's `Icc 2 X` differs from `Icc 1 X` by at most `1`, so divided by `B` has the exact same limit!
-  have hterm_lim : ∀ M ∈ capPrimes15.toFinset.powerset,
+  have hterm_lim : ∀ M ∈ ps.toFinset.powerset,
       Tendsto (fun B : ℕ =>
         (((Finset.Icc 2 (Nat.floor ((tOf M : ℝ) * (B : ℝ)))).filter
-          (fun m => ∀ p ∈ capPrimes15.toFinset, p ∣ m ↔ p ∈ M)).card : ℝ) / (B : ℝ))
-        atTop (nhds ((tOf M : ℝ) * (∏ p ∈ M, (1 / (p : ℝ))) * ∏ p ∈ capPrimes15.toFinset \ M, (1 - 1 / (p : ℝ)))) := by
+          (fun m => ∀ p ∈ ps.toFinset, p ∣ m ↔ p ∈ M)).card : ℝ) / (B : ℝ))
+        atTop (nhds ((tOf M : ℝ) * (∏ p ∈ M, (1 / (p : ℝ))) * ∏ p ∈ ps.toFinset \ M, (1 - 1 / (p : ℝ)))) := by
     intro M hM
     have hMsub := Finset.mem_powerset.mp hM
     have hfM_pos := hf_pos M hM
@@ -579,9 +575,9 @@ theorem capScales15_card_div_tendsto :
     have h1 := mask_multiples_card_div_tendsto hMsub hP_prime htR
     have hdiff_lim : Tendsto (fun B : ℕ =>
         ((((Finset.Icc 2 (Nat.floor ((tOf M : ℝ) * (B : ℝ)))).filter
-          (fun m => ∀ p ∈ capPrimes15.toFinset, p ∣ m ↔ p ∈ M)).card : ℝ) -
+          (fun m => ∀ p ∈ ps.toFinset, p ∣ m ↔ p ∈ M)).card : ℝ) -
          (((Finset.Icc 1 (Nat.floor ((tOf M : ℝ) * (B : ℝ)))).filter
-          (fun m => ∀ p ∈ capPrimes15.toFinset, p ∣ m ↔ p ∈ M)).card : ℝ)) / (B : ℝ))
+          (fun m => ∀ p ∈ ps.toFinset, p ∣ m ↔ p ∈ M)).card : ℝ)) / (B : ℝ))
         atTop (nhds 0) := by
       refine squeeze_zero_norm' (a := fun B : ℕ => (1 : ℝ) / (B : ℝ)) ?_ (tendsto_const_div_atTop_nhds_zero_nat 1)
       filter_upwards [eventually_gt_atTop (0 : ℕ)] with B hB
@@ -589,52 +585,58 @@ theorem capScales15_card_div_tendsto :
       rw [Real.norm_eq_abs, abs_div, abs_of_pos hBR]
       apply div_le_div_of_nonneg_right _ hBR.le
       set X := Nat.floor ((tOf M : ℝ) * (B : ℝ))
-      have hsub21 : (Finset.Icc 2 X).filter (fun m => ∀ p ∈ capPrimes15.toFinset, p ∣ m ↔ p ∈ M) ⊆
-          (Finset.Icc 1 X).filter (fun m => ∀ p ∈ capPrimes15.toFinset, p ∣ m ↔ p ∈ M) :=
+      have hsub21 : (Finset.Icc 2 X).filter (fun m => ∀ p ∈ ps.toFinset, p ∣ m ↔ p ∈ M) ⊆
+          (Finset.Icc 1 X).filter (fun m => ∀ p ∈ ps.toFinset, p ∣ m ↔ p ∈ M) :=
         Finset.filter_subset_filter _ (Finset.Icc_subset_Icc_left (by omega))
-      have hsdiff_sub : ((Finset.Icc 1 X).filter (fun m => ∀ p ∈ capPrimes15.toFinset, p ∣ m ↔ p ∈ M)) \
-          ((Finset.Icc 2 X).filter (fun m => ∀ p ∈ capPrimes15.toFinset, p ∣ m ↔ p ∈ M)) ⊆ {1} := by
+      have hsdiff_sub : ((Finset.Icc 1 X).filter (fun m => ∀ p ∈ ps.toFinset, p ∣ m ↔ p ∈ M)) \
+          ((Finset.Icc 2 X).filter (fun m => ∀ p ∈ ps.toFinset, p ∣ m ↔ p ∈ M)) ⊆ {1} := by
         intro m hm
         simp only [Finset.mem_sdiff, Finset.mem_filter, Finset.mem_Icc, Finset.mem_singleton] at hm ⊢
         rcases hm with ⟨⟨⟨h1, h2⟩, hf⟩, hnot⟩
         by_contra hne
         exact hnot ⟨⟨by omega, h2⟩, hf⟩
-      have hc1 : ((Finset.Icc 2 X).filter (fun m => ∀ p ∈ capPrimes15.toFinset, p ∣ m ↔ p ∈ M)).card ≤
-          ((Finset.Icc 1 X).filter (fun m => ∀ p ∈ capPrimes15.toFinset, p ∣ m ↔ p ∈ M)).card :=
+      have hc1 : ((Finset.Icc 2 X).filter (fun m => ∀ p ∈ ps.toFinset, p ∣ m ↔ p ∈ M)).card ≤
+          ((Finset.Icc 1 X).filter (fun m => ∀ p ∈ ps.toFinset, p ∣ m ↔ p ∈ M)).card :=
         Finset.card_le_card hsub21
-      have hc2 : ((Finset.Icc 1 X).filter (fun m => ∀ p ∈ capPrimes15.toFinset, p ∣ m ↔ p ∈ M)).card -
-          ((Finset.Icc 2 X).filter (fun m => ∀ p ∈ capPrimes15.toFinset, p ∣ m ↔ p ∈ M)).card ≤ 1 := by
+      have hc2 : ((Finset.Icc 1 X).filter (fun m => ∀ p ∈ ps.toFinset, p ∣ m ↔ p ∈ M)).card -
+          ((Finset.Icc 2 X).filter (fun m => ∀ p ∈ ps.toFinset, p ∣ m ↔ p ∈ M)).card ≤ 1 := by
         have := Finset.card_le_card hsdiff_sub
         rw [Finset.card_sdiff, Finset.inter_eq_left.mpr hsub21, Finset.card_singleton] at this
         exact this
-      have hleR1 : (((Finset.Icc 2 X).filter (fun m => ∀ p ∈ capPrimes15.toFinset, p ∣ m ↔ p ∈ M)).card : ℝ) ≤
-          (((Finset.Icc 1 X).filter (fun m => ∀ p ∈ capPrimes15.toFinset, p ∣ m ↔ p ∈ M)).card : ℝ) := by
+      have hleR1 : (((Finset.Icc 2 X).filter (fun m => ∀ p ∈ ps.toFinset, p ∣ m ↔ p ∈ M)).card : ℝ) ≤
+          (((Finset.Icc 1 X).filter (fun m => ∀ p ∈ ps.toFinset, p ∣ m ↔ p ∈ M)).card : ℝ) := by
         exact_mod_cast hc1
-      have hleR2 : (((Finset.Icc 1 X).filter (fun m => ∀ p ∈ capPrimes15.toFinset, p ∣ m ↔ p ∈ M)).card : ℝ) -
-          (((Finset.Icc 2 X).filter (fun m => ∀ p ∈ capPrimes15.toFinset, p ∣ m ↔ p ∈ M)).card : ℝ) ≤ 1 := by
-        have hnat : ((Finset.Icc 1 X).filter (fun m => ∀ p ∈ capPrimes15.toFinset, p ∣ m ↔ p ∈ M)).card ≤
-            ((Finset.Icc 2 X).filter (fun m => ∀ p ∈ capPrimes15.toFinset, p ∣ m ↔ p ∈ M)).card + 1 := by omega
-        have hcast : (((Finset.Icc 1 X).filter (fun m => ∀ p ∈ capPrimes15.toFinset, p ∣ m ↔ p ∈ M)).card : ℝ) ≤
-            (((Finset.Icc 2 X).filter (fun m => ∀ p ∈ capPrimes15.toFinset, p ∣ m ↔ p ∈ M)).card : ℝ) + 1 := by
+      have hleR2 : (((Finset.Icc 1 X).filter (fun m => ∀ p ∈ ps.toFinset, p ∣ m ↔ p ∈ M)).card : ℝ) -
+          (((Finset.Icc 2 X).filter (fun m => ∀ p ∈ ps.toFinset, p ∣ m ↔ p ∈ M)).card : ℝ) ≤ 1 := by
+        have hnat : ((Finset.Icc 1 X).filter (fun m => ∀ p ∈ ps.toFinset, p ∣ m ↔ p ∈ M)).card ≤
+            ((Finset.Icc 2 X).filter (fun m => ∀ p ∈ ps.toFinset, p ∣ m ↔ p ∈ M)).card + 1 := by omega
+        have hcast : (((Finset.Icc 1 X).filter (fun m => ∀ p ∈ ps.toFinset, p ∣ m ↔ p ∈ M)).card : ℝ) ≤
+            (((Finset.Icc 2 X).filter (fun m => ∀ p ∈ ps.toFinset, p ∣ m ↔ p ∈ M)).card : ℝ) + 1 := by
           exact_mod_cast hnat
         linarith
       rw [abs_le]; constructor <;> linarith
     have hadd := h1.add hdiff_lim
     rw [add_zero] at hadd
     refine hadd.congr (fun B => by ring)
-  have hsum_lim := tendsto_finsetSum capPrimes15.toFinset.powerset hterm_lim
-  have hK15_eq : ∑ M ∈ capPrimes15.toFinset.powerset,
-      (tOf M : ℝ) * (∏ p ∈ M, (1 / (p : ℝ))) * ∏ p ∈ capPrimes15.toFinset \ M, (1 - 1 / (p : ℝ)) = K15 := by
-    unfold K15
+  have hsum_lim := tendsto_finsetSum ps.toFinset.powerset hterm_lim
+  have hK_eq : ∑ M ∈ ps.toFinset.powerset,
+      (tOf M : ℝ) * (∏ p ∈ M, (1 / (p : ℝ))) * ∏ p ∈ ps.toFinset \ M, (1 - 1 / (p : ℝ)) = (rawMomentSum 0 ps 1 c : ℝ) := by
     rw [rawMomentSum_zero_eq_powerset hnd hP2 hc_pos one_pos]
     push_cast
     refine Finset.sum_congr rfl (fun M _ => ?_)
-    have ht_eq : (tOf M : ℝ) = min 1 ((capVal15 : ℝ) / ∏ p ∈ M, (1 - 1 / (p : ℝ))) := by
+    have ht_eq : (tOf M : ℝ) = min 1 ((c : ℝ) / ∏ p ∈ M, (1 - 1 / (p : ℝ))) := by
       dsimp [tOf, fOf]; push_cast; rfl
     rw [ht_eq, one_mul]; ring
-  rw [hK15_eq] at hsum_lim
+  rw [hK_eq] at hsum_lim
   refine hsum_lim.congr (fun B => ?_)
   rw [hcard_part B, Finset.sum_div]
+
+/-- **Exact asymptotic scale density of the 15-prime weighted cap** (`advances/paper.tex` §4.1):
+`((capScales capPrimes15 capVal15 B).card : ℝ) / B → K15` as `B → ∞`! -/
+theorem capScales15_card_div_tendsto :
+    Tendsto (fun B : ℕ => ((capScales capPrimes15 capVal15 B).card : ℝ) / (B : ℝ))
+      atTop (nhds K15) := by
+  exact capScales_card_div_tendsto _ _ (by decide) (by decide) (by norm_num [capVal15])
 
 /-! ## Part 3: Unit-Triangular Transform, Support-Rank Loss, and Ordered-Price Bound (eq. (3)) -/
 

@@ -23,14 +23,14 @@ Assembles the formal results of `OddZetaCount` directly against Mathlib's
    `∃ c > 0, ∀ᶠ k in atTop, c * ((2k+3)^(2/3) / log(2k+3)) ≤ oddZetaIrrationalCount (2k+3)`.
 3. `fifteenPrime_counting_constant_gt_172553601`:
    Unconditional certified lower bound `> 1.72553601` for the 15-prime counting constant
-   `(K₁₅ - γ₁₅) * (3 π² / (16 (Z₁₅² / γ₁₅ - W)))^(1/3)` for all `W ≥ W₁₅Lower`.
+   `(K₁₅ - γ₁₅) * (3 π² / (16 (Z₁₅² / γ₁₅ - W)))^(1/3)` for all `W₁₅Lower ≤ W < Z₁₅²/γ₁₅`.
 4. `fifteenPrime_within_point_seven_percent_of_ceiling`:
    The constant `1.72553601` exceeds `99.3%` of the exact limiting arithmetic ceiling
    `(9 π² G² / 64)^(1/3) ∈ (1.73723, 1.73725)`.
 5. `fixedSpan_budget_implies_MainCountingStatement` and
    `fifteenPrime_MainCountingStatement_of_fixedSpan`:
-   Exact bridge from the closed fixed-span analytic budget `F(1) = π² / 8` and the
-   15-prime counting constant to `MainCountingStatement (172553601 / 100000000)`.
+   Conditional bridge from the fixed-span budget `F(1) = π² / 8` and the
+   15-prime constant to the counting statement, assuming the eventual estimate `hstep`.
 -/
 
 noncomputable section
