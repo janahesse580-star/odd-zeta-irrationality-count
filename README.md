@@ -22,6 +22,10 @@ Sorting the supports of cancelling rows and applying Möbius inversion reduces t
 
 The [independent Lean proof](independent/) uses the pinned OpenAI odd-zeta theorem. It derives the exact count $N_{2k+3}=k+1$ and both numerical lower bounds for the same definition of $N_s$. Its [separate CI run](https://github.com/janahesse580-star/odd-zeta-irrationality-count/actions/workflows/independent.yml) checks the full chain, including the axioms used by the imported theorem. [The completed run at 70ff078](https://github.com/janahesse580-star/odd-zeta-irrationality-count/actions/runs/49036128882/job/150831292227) checked both unconditional statements. Lean reported only `propext`, `Classical.choice` and `Quot.sound`. This argument does not prove the fixed-span estimate in the original paper.
 
+## Uniform support refinement
+
+The [support bound](advances/round50/large-support.md) removes every support size $q\ge19$ from the list of required numerical comparisons. [Lean proves](lean/OddZetaCount/PriceLimits.lean) that the loss is at most $z_B/q$ for all sufficiently large $B$ with a single cutoff independent of $q$. The coefficient is unchanged. The original proof still requires seventeen individual limits and the probe construction.
+
 ## Main Manuscripts
 
 - **Finite intervals, Round 40** · [Chinese paper](finite-windows/paper.pdf) · [Reading version](finite-windows/paper.md) · [691 endpoint comparisons](finite-windows/historical-window-bounds.tsv) · [Scope of verification](finite-windows/)
@@ -77,6 +81,7 @@ The [main library](lean/OddZetaCount.lean) uses Lean 4.34.0-rc2, a pinned Mathli
 | `Round50.totient_sum_tendsto8`, `Round50.totient_sq_sum_tendsto8` | Limits of the actual weighted sums for the eight-prime cap, also proved for the fifteen-prime cap | [MomentLimits.lean](lean/OddZetaCount/MomentLimits.lean) |
 | `Round50.eightPrime_scale_parameters` | The rounded rank, slope, average weight and variance for the eight-prime scale set | [CapParameters.lean](lean/OddZetaCount/CapParameters.lean) |
 | `probe_budget_exp` | Determinant bound for an injective integer probe matrix with the specified basis and row estimates | [ProbeBudget.lean](lean/OddZetaCount/ProbeBudget.lean) |
+| `Round50.eventual_large_support` | Unconditional uniform bound for $q\ge19$ with zero additive error | [PriceLimits.lean](lean/OddZetaCount/PriceLimits.lean) |
 | `Round50.counting_of_prices_and_probes` | The original-method conclusion under the two explicit hypotheses | [FullGridTransfer.lean](lean/OddZetaCount/FullGridTransfer.lean) |
 | `RankAllocation.cap_rank_loss` | Finite loss bound for cap scales given the support and price conditions | [RankAllocation.lean](lean/OddZetaCount/RankAllocation.lean) |
 | `Round50.counting_of_feasibleBound`, `fifteenPrime_counting_of_feasibleBound` | Transfer from the stated finite-scale estimate to the two sharp count bounds | [CountingTransfer.lean](lean/OddZetaCount/CountingTransfer.lean) |

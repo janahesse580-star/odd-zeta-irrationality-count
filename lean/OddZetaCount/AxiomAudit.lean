@@ -86,3 +86,11 @@ audit_project_axioms OddZetaCount
 #print axioms OddZetaCount.Round50.counting_of_prices_and_probes
 #print axioms OddZetaCount.exists_exception_padding_denominator
 #print axioms OddZetaCount.RankAllocation.finiteMask_round50
+#print axioms OddZetaCount.RankAllocation.large_support_point
+#print axioms OddZetaCount.RankAllocation.strong_support_point
+#print axioms OddZetaCount.Round50.smallWeight_bound
+#print axioms OddZetaCount.Round50.capScales8_sdiff_card_bound
+#print axioms OddZetaCount.Round50.scaled_loss_le
+#print axioms OddZetaCount.Round50.eventual_large_support
+#print axioms OddZetaCount.Round50.PriceLimits.eventual_prices
+#print axioms OddZetaCount.Round50.counting_of_priceLimits_and_probes

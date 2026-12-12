@@ -35,12 +35,18 @@ The extra unit allows rounding the dimension. The transfer proof uses a slightly
 
 ### Two remaining inputs for Round 50
 
-The most specific [full-grid theorem](OddZetaCount/FullGridTransfer.lean) is `OddZetaCount.Round50.counting_of_prices_and_probes`. It concludes `MainCountingStatement (1730833924012 / 1000000000000)` from the following two hypotheses, for the same error function.
+One [full-grid theorem](OddZetaCount/FullGridTransfer.lean) is `OddZetaCount.Round50.counting_of_prices_and_probes`. It concludes `MainCountingStatement (1730833924012 / 1000000000000)` from the following two hypotheses, for the same error function.
 
 1. `PriceBounds` must hold for all sufficiently large scale cutoffs. This requires lower bounds for the total greedy and direct prices at support sizes two and three and upper bounds on the clipped losses at larger sizes. The Python and JavaScript computations are separate checks. Lean does not take their output as an axiom.
 2. `RealizesProbes` must supply the integer injection and the lattice and row estimates when a list of elimination indices covers the exceptional values and satisfies the loss bound. This is where the concrete shifted factorial probe construction and its size and nonvanishing estimates are needed.
 
-The proof derives the finite-dimensional loss estimate from the first hypothesis. The second supplies the determinant data. The height, complementary columns and row bounds then contradict injectivity at a strictly feasible window. This accounts for the order of the limits. The theorem remains conditional until both inputs are proved for this construction.
+The proof derives the finite-dimensional loss estimate from the first hypothesis. The second supplies the determinant data. The height, complementary columns and row bounds then contradict injectivity at a strictly feasible window. This accounts for the order of the limits. The two inputs remain explicit. The following refinement reduces the first one further.
+
+### Uniform bound and the finite list
+
+[PriceLimits](OddZetaCount/PriceLimits.lean) proves the large-support estimate independently of any price-limit assumptions. It uses a [gap in the possible support sizes](OddZetaCount/StrongPoint.lean), a [triangular sum](OddZetaCount/SmallWeight.lean), a [count of scales in a terminal band](OddZetaCount/ScaleDifference.lean) and the [normalized weight limit](OddZetaCount/StrongSum.lean). See the [mathematical note](../advances/round50/large-support.md) for the proof.
+
+The final transfer theorem is `Round50.counting_of_priceLimits_and_probes`. Its two inputs are the seventeen strict comparisons in `Round50.PriceLimits` (two allocation totals, and the fifteen clipped-loss limits for $4\le q\le18$) and `Round50.RealizesProbes (fun _ => 0)`. These input types are part of the theorem, so they are visible even when the axiom audit succeeds.
 
 ## Reproduction
 

@@ -9,6 +9,8 @@ $$
 
 using the first eight primes, support order statistics, Möbius inversion and an interpolation over ten prices. Its argument uses the fixed-span estimates of the 7 December paper. The [verification guide](../README.md#round-50-checks) distinguishes finite arithmetic certificates from the formal Lean statements. The independent [OpenAI preprint](https://github.com/openai/math/blob/main/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/README.md) reports a stronger conclusion using a different approach.
 
+The [uniform large-support note](round50/large-support.md) proves a zero-error inequality simultaneously for all $q\ge19$ and all sufficiently large cutoffs. The [Lean proof](../lean/OddZetaCount/PriceLimits.lean) reduces the price conditions to seventeen separate limit comparisons.
+
 ## Papers and proof notes
 
 | Result | Paper and reproducibility |
