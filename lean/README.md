@@ -2,6 +2,15 @@
 
 The target [MainCountingStatement](OddZetaCount/Statement.lean) asks for a real number strictly above the displayed constant that eventually bounds the normalized count from below at every odd cutoff. It refers to the real part of Mathlib's `riemannZeta`. A strict inequality for a formula in real variables alone does not establish this target.
 
+The entry point is [`OddZetaCount.Round50.original_counting`](OddZetaCount/OriginalCounting.lean). Its complete type is
+
+~~~lean
+theorem original_counting :
+    MainCountingStatement (1730833924012 / 1000000000000 : ℝ)
+~~~
+
+The proof uses the eight-prime full-grid argument. The older threshold follows from `original_counting_le`. The fifteen-prime-specific arithmetic estimates below remain available separately.
+
 ## Original argument
 
 | Step | Lean evidence | Scope |
@@ -14,33 +23,30 @@ The target [MainCountingStatement](OddZetaCount/Statement.lean) asks for a real 
 | Eight-prime formula | [ZetaTail](OddZetaCount/ZetaTail.lean), [Correction](OddZetaCount/Correction.lean), [Round50](OddZetaCount/Round50.lean), [ActualEight](OddZetaCount/ActualEight.lean) | Lower sum for $\zeta(3)$, 203 rational correction factors, cap moments, strict cap condition and a formula value above $1.730833924012$ |
 | Weighted masks | [WeightedMask](OddZetaCount/WeightedMask.lean) | First three power-sum asymptotics under a fixed divisibility mask |
 | Support losses | [RankAllocation](OddZetaCount/RankAllocation.lean) | Möbius inversion, routing and the support-rank inequality, with explicit price and row hypotheses |
-| Elimination and pricing | [EliminationRank](OddZetaCount/EliminationRank.lean), [DirectAllocation](OddZetaCount/DirectAllocation.lean) | Minimum support from the actual elimination matrix, the rank bound on the polynomial tuple and the direct price constraints. Aggregate coverage estimates are still needed. |
+| Elimination and pricing | [EliminationRank](OddZetaCount/EliminationRank.lean), [DirectAllocation](OddZetaCount/DirectAllocation.lean), [AllPrices](OddZetaCount/AllPrices.lean) | The elimination rank and all aggregate coverage estimates |
 | Totient moments | [FiniteMask](OddZetaCount/FiniteMask.lean), [MaskFactorization](OddZetaCount/MaskFactorization.lean), [TotientTail](OddZetaCount/TotientTail.lean), [MomentLimits](OddZetaCount/MomentLimits.lean) | For both caps, the scaled sums of φ and φ² converge to the actual constants. The uniform truncation error at prime cutoff N is at most k/(N−1) for moment k. |
 | Rounded parameters | [ScaleParameters](OddZetaCount/ScaleParameters.lean), [CapParameters](OddZetaCount/CapParameters.lean) | Limiting rank, slope and variance. Both caps satisfy the required slope inequality for large B. |
-| Interpolation | [GreedyAllocation](OddZetaCount/GreedyAllocation.lean), [NodeInterpolation](OddZetaCount/NodeInterpolation.lean) | The ten actual nodes and the in-row price constraints, with the aggregate inequalities left explicit |
+| Interpolation | [GreedyAllocation](OddZetaCount/GreedyAllocation.lean), [NodeInterpolation](OddZetaCount/NodeInterpolation.lean) | The ten actual nodes and the price constraints for each row |
 | Exceptional indices | [CutoffSize](OddZetaCount/CutoffSize.lean), [ExceptionPadding](OddZetaCount/ExceptionPadding.lean) | The cutoff fits the odd range. If the count is too small, the exceptional set can be extended inside that range. All other zeta values have a common positive integer denominator. |
 | Probe determinant | [ProbeBudget](OddZetaCount/ProbeBudget.lean) | Integer completion of an injection, Gram volume and a bound on the sum of row exponents |
 | Window limit | [ShiftedIntegral](OddZetaCount/ShiftedIntegral.lean), [WindowLimit](OddZetaCount/WindowLimit.lean) | A strict limiting inequality holds at a sufficiently large finite window |
 | Rounding and passage to the normalized count | [ScaleTransfer](OddZetaCount/ScaleTransfer.lean), [CountingTransfer](OddZetaCount/CountingTransfer.lean) | Implications from the finite-scale inequality for the selected caps |
 
-### The remaining fixed-span estimate
+### The fixed-span proof
 
-Write $s=2k+3$, $X=s^{2/3}/(\log s)^{1/3}$ and $B=\lfloor\beta X\rfloor$. Let $S_B$ be the capped scales and let $V=Z^2/\gamma-W$ for the actual products. The input `FixedSpan.FeasibleBound` requires that every fixed $0<r<1$ and $\beta>0$ with $(2V/3)\beta^3<F(r)$ gives, eventually in $k$,
+Write $s=2k+3$, $X=s^{2/3}/(\log s)^{1/3}$ and $B=\lfloor\beta X\rfloor$. For the eight-prime cap let $S_B$ be the selected scales and $V=Z^2/\gamma-W$ the variance of the actual products. [`finite_bound_of_pi_budget`](OddZetaCount/OriginalCounting.lean) proves that every fixed $\beta>0$ satisfying $(2V/3)\beta^3<\pi^2/8$ gives, eventually in $k$,
 
 $$
 |S_B| \le N_s+\lfloor\gamma B\rfloor+1.
 $$
 
-The extra unit allows rounding the dimension. The transfer proof uses a slightly larger feasible $\beta$ to absorb errors before taking an eventual lower bound. The [probe transfer](OddZetaCount/ProbeTransfer.lean) proves this implication for each of the two caps from finite matrices obeying the exponent estimates.
+[FinalTransfer](OddZetaCount/FinalTransfer.lean) chooses $\beta$ strictly inside the feasible interval. The density limit then absorbs the rounding unit and yields an eventual lower bound strictly above the stated threshold.
 
-### Two remaining inputs for Round 50
-
-One [full-grid theorem](OddZetaCount/FullGridTransfer.lean) is `OddZetaCount.Round50.counting_of_prices_and_probes`. It concludes `MainCountingStatement (1730833924012 / 1000000000000)` from the following two hypotheses, for the same error function.
-
-1. `PriceBounds` must hold for all sufficiently large scale cutoffs. This requires lower bounds for the total greedy and direct prices at support sizes two and three and upper bounds on the clipped losses at larger sizes. The Python and JavaScript computations are separate checks. Lean does not take their output as an axiom.
-2. `RealizesProbes` must supply the integer injection and the lattice and row estimates when a list of elimination indices covers the exceptional values and satisfies the loss bound. This is where the concrete shifted factorial probe construction and its size and nonvanishing estimates are needed.
-
-The proof derives the finite-dimensional loss estimate from the first hypothesis. The second supplies the determinant data. The height, complementary columns and row bounds then contradict injectivity at a strictly feasible window. This accounts for the order of the limits. The two inputs remain explicit. The following refinement reduces the first one further.
+1. [RationalChoice](OddZetaCount/RationalChoice.lean) chooses positive integers $a<\tau$ with $r=a/\tau$. The spans $H=an$ and $L=\tau n$ preserve this ratio exactly. [LimitGain](OddZetaCount/LimitGain.lean) shows that the available gain, $\mathrm{gridGain}(r,\tau,0)-5/\tau$, can exceed the cost by a strict margin.
+2. With the spans fixed, choose $k$ sufficiently large. The [scale estimates](OddZetaCount/ScaleChoice.lean) and [loss bound](OddZetaCount/AllPrices.lean) now hold together. If the count is too small, [FullGridTransfer](OddZetaCount/FullGridTransfer.lean) pads the irrational indices within the actual odd range. Choose the elimination columns and the integer clearing factor for that cover.
+3. Next take a sufficiently large even $n$. [DegreeChoice](OddZetaCount/DegreeChoice.lean) and [LossGrid](OddZetaCount/LossGrid.lean) use an allowance of $3B(n+2L)$ to obtain a single degree compatible with the root lattice and nonvanishing. [RootLattice](OddZetaCount/RootLattice.lean), [HeightLeading](OddZetaCount/HeightLeading.lean) and [HeightKernel](OddZetaCount/HeightKernel.lean) bound the covolume using the actual integer root equations and minor divisibility.
+4. [KernelExistence](OddZetaCount/KernelExistence.lean) produces an injective integer matrix. [WindowUniform](OddZetaCount/WindowUniform.lean) controls the triangular row operations. [WindowSum](OddZetaCount/WindowSum.lean) bounds the logarithmic row sum by a finite telescoping argument. [RowSize](OddZetaCount/RowSize.lean) and [ExtraCost](OddZetaCount/ExtraCost.lean) include the arithmetic factors, rank defect and factorial cost.
+5. [ProbeAssembly](OddZetaCount/ProbeAssembly.lean) applies the three bounds at the same $n$ with common normalization $(sn\tau)^2$. The strict margin contradicts [the determinant inequality](OddZetaCount/ProbeTransfer.lean). The original proof has no dependency on the independent project or on the output of the numerical scripts.
 
 ### Uniform bound and the finite list
 
@@ -48,7 +54,7 @@ The proof derives the finite-dimensional loss estimate from the first hypothesis
 
 The earlier theorem `Round50.counting_of_priceLimits_and_probes` required seventeen individual limits. The [layer argument](../advances/round50/layers.md) proves the necessary inequalities for all fifteen intermediate supports without assuming their exact limits. The unconditional theorem [Round50.eventual_all_clipped](OddZetaCount/ClippedProof.lean) covers every $q\ge4$ with the same cutoff and zero additive error.
 
-All three allocation estimates now hold with zero additive error for sufficiently large cutoffs. The [unconditional loss theorem](OddZetaCount/AllPrices.lean) uses none of the external odd-zeta results. The remaining hypothesis of `Round50.counting_from_probes` is `Round50.RealizesProbes (fun _ => 0)`.
+All three allocation estimates now hold with zero additive error for sufficiently large cutoffs. The [unconditional loss theorem](OddZetaCount/AllPrices.lean) uses none of the external odd-zeta results. [The determinant argument](OddZetaCount/OriginalCounting.lean) uses this loss estimate through the actual probes.
 
 ### Short allocations
 
@@ -60,7 +66,7 @@ The extra gate in the even case is the membership of $9m/2$. When $3m$ is select
 
 ### Sliding windows
 
-[ProbeZero](OddZetaCount/ProbeZero.lean) counts zeros of the shifted Cauchy transform. [WindowBasis](OddZetaCount/WindowBasis.lean) gives the finite rational span, including repeated poles. [SlidingKernel](OddZetaCount/SlidingKernel.lean) identifies the signed kernel with the factorial windows. [SlidingSummable](OddZetaCount/SlidingSummable.lean) proves convergence and nonvanishing for the specified numerator data. Its theorem `factorial_row_injective` proves injectivity for integer matrices whose action has the required row formula. [WindowIntegerization](OddZetaCount/WindowIntegerization.lean) clears the actual shifted rows and [WindowMatrix](OddZetaCount/WindowMatrix.lean) constructs an injective integer matrix from finite polynomial data. [GridProbe](OddZetaCount/GridProbe.lean) reduces the root and phase requirements. [RankWindow](OddZetaCount/RankWindow.lean) proves the finite window inequality from rank loss with an explicit rounding allowance. The complete lattice construction and quantitative estimates still have to be joined to the counting theorem.
+[ProbeZero](OddZetaCount/ProbeZero.lean) counts zeros of the shifted Cauchy transform. [WindowBasis](OddZetaCount/WindowBasis.lean) gives the finite rational span, including repeated poles. [SlidingKernel](OddZetaCount/SlidingKernel.lean) identifies the signed kernel with the factorial windows. [SlidingSummable](OddZetaCount/SlidingSummable.lean) proves convergence and nonvanishing for the specified numerator data. Its theorem `factorial_row_injective` proves injectivity for integer matrices whose action has the required row formula. [WindowIntegerization](OddZetaCount/WindowIntegerization.lean) clears the actual shifted rows and [WindowMatrix](OddZetaCount/WindowMatrix.lean) constructs an injective integer matrix from finite polynomial data. [GridProbe](OddZetaCount/GridProbe.lean) reduces the root and phase requirements. [RankWindow](OddZetaCount/RankWindow.lean) proves the finite window inequality from rank loss with an explicit rounding allowance. [KernelProbe](OddZetaCount/KernelProbe.lean) applies this inequality to the integral root kernel.
 
 ## Reproduction
 
@@ -71,7 +77,15 @@ lake exe cache get
 lake build OddZetaCount OddZetaCount.AxiomAudit
 ~~~
 
-The [axiom audit](OddZetaCount/AxiomAudit.lean) checks every declaration in the project namespace and prints selected dependencies. The hypotheses of a theorem appear in its type and do not appear as axioms. Inspect the sharper theorem types with `#check OddZetaCount.Round50.counting_of_prices_and_probes` and `#check OddZetaCount.fifteenPrime_counting_of_feasibleBound`.
+The [axiom audit](OddZetaCount/AxiomAudit.lean) checks every declaration in the project namespace and prints selected dependencies. Check both the full type and its transitive axioms in a file importing `OddZetaCount`.
+
+~~~lean
+#check OddZetaCount.Round50.original_counting
+#print axioms OddZetaCount.Round50.original_counting
+#print axioms OddZetaCount.Round50.original_counting_172553601
+~~~
+
+The allowed axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Independent proof
 

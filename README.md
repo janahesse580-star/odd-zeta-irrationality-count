@@ -16,7 +16,7 @@ Sorting the supports of cancelling rows and applying Möbius inversion reduces t
 
 **Context.** On [12 December 2026](https://github.com/openai/math/blob/main/history.md#december-12-2026), OpenAI released a separate [preprint on algebraic independence of odd zeta values](https://github.com/openai/math/blob/main/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/README.md). Its statement implies $N_s=(s-1)/2$. Our paper studies what the full-grid method achieves independently.
 
-**Verification scope.** The paper uses analytic arguments and exact arithmetic checks. Both original-method [Lean specializations](lean/README.md) require a fixed-span estimate to deduce a lower bound for the actual count.
+**Lean verification.** [The original full-grid proof](lean/OddZetaCount/OriginalCounting.lean) establishes the displayed strict bound for the actual count. The theorem `OddZetaCount.Round50.original_counting` has no hypotheses. Its [proof map](lean/README.md) traces the calculation from the arithmetic of the selected scales to the determinant contradiction.
 
 ## Independent verification of the numerical conclusions
 
@@ -24,7 +24,7 @@ The [independent Lean proof](independent/) uses the pinned OpenAI odd-zeta theor
 
 ## Uniform support refinement
 
-The [original-method Lean project](lean/README.md) proves all three allocation estimates, including the actual greedy prices at $q=2$. In particular [all_prices and loss_unconditional](lean/OddZetaCount/AllPrices.lean) have no remaining price or asymptotic hypotheses. The order and coefficient are unchanged. The analytic construction and estimates of the probes are still needed for the original counting proof.
+The [original-method Lean project](lean/README.md) proves all three allocation estimates, including the actual greedy prices at $q=2$. [AllPrices](lean/OddZetaCount/AllPrices.lean) proves the rank loss with zero additive error. [ProbeAssembly](lean/OddZetaCount/ProbeAssembly.lean) constructs the integer probe and verifies the lattice, dimension and row estimates at the same window.
 
 ## Main Manuscripts
 
@@ -32,7 +32,7 @@ The [original-method Lean project](lean/README.md) proves all three allocation e
 - **Round 50, support order statistics and Möbius inversion ($>1.730833924012$)** · [PDF](advances/round50/round50.pdf) · [Markdown](advances/round50/round50.md) · [LaTeX](advances/round50/round50.tex) · [Exact check](advances/round50/odd-zeta-count-round50-opt.py)
 - **Earlier full-grid counting paper ($>1.72553601$):** [PDF](advances/paper.pdf) · [LaTeX](advances/paper.tex) · [15-prime certificate](advances/checks/odd-zeta-count-fifteen-prime-check.py)
 - **Relative Smith factors paper:** [PDF](advances/growth-order.pdf) · [LaTeX](advances/growth-order.tex) · [Markdown](advances/growth-order.md)
-- **Lean 4 formalization (`OddZetaCount`):** [Root library](lean/OddZetaCount.lean) · [Main counting theorems](lean/OddZetaCount/MainCountingTheorem.lean) · [Kernel axiom audit](lean/OddZetaCount/AxiomAudit.lean)
+- **Lean 4 formalization (`OddZetaCount`)** · [Counting bound](lean/OddZetaCount/OriginalCounting.lean) · [Root library](lean/OddZetaCount.lean) · [Kernel axiom audit](lean/OddZetaCount/AxiomAudit.lean)
 - **Proof notes, root-grid addenda, and exact Python verifiers:** [Full index](advances/README.md)
 
 ## Key Advances
@@ -67,7 +67,7 @@ The first command also runs the ten-node coverage certificate. It verifies the i
 
 The [main library](lean/OddZetaCount.lean) uses Lean 4.34.0-rc2, a pinned Mathlib and the [vendored PNT dependency](lean/PNTDependency/). The [separate independent proof](independent/) uses Lean 4.34.1 to match its upstream dependency. The two verifications share the same [counting definition](lean/OddZetaCount/Statement.lean).
 
-**Scope of the original method.** The two coefficients and the limiting totient moments have closed proofs. For the Round 50 counting result, the original argument still requires the aggregate price bounds and concrete probe estimates listed in [the proof map](lean/README.md#two-remaining-inputs-for-round-50). In particular, the axiom audit of an implication checks the proof with its hypotheses. The unconditional original asymptotic bound below has a single power of the logarithm in the denominator. The separate proof above closes both counting statements using the external odd-zeta theorem.
+**Scope of the original method.** The eight-prime proof establishes the counting bound with coefficient $1.730833924012$ and implies the older $1.72553601$ threshold by monotonicity. The fifteen-prime formula has its own arithmetic proof. The [proof map](lean/README.md#the-fixed-span-proof) explains how the full-grid argument chooses the two integer spans. The independent project above supplies the exact count by a different argument.
 
 ### Machine-Verified Flagship Theorems
 
@@ -82,7 +82,10 @@ The [main library](lean/OddZetaCount.lean) uses Lean 4.34.0-rc2, a pinned Mathli
 | `Round50.eightPrime_scale_parameters` | The rounded rank, slope, average weight and variance for the eight-prime scale set | [CapParameters.lean](lean/OddZetaCount/CapParameters.lean) |
 | `probe_budget_exp` | Determinant bound for an injective integer probe matrix with the specified basis and row estimates | [ProbeBudget.lean](lean/OddZetaCount/ProbeBudget.lean) |
 | `Round50.eventual_large_support` | Unconditional uniform bound for $q\ge19$ with zero additive error | [PriceLimits.lean](lean/OddZetaCount/PriceLimits.lean) |
-| `Round50.counting_of_prices_and_probes` | The original-method conclusion under the two explicit hypotheses | [FullGridTransfer.lean](lean/OddZetaCount/FullGridTransfer.lean) |
+| `Round50.all_prices`, `Round50.loss_unconditional` | All support sizes, with zero additive error for sufficiently large cutoffs | [AllPrices.lean](lean/OddZetaCount/AllPrices.lean) |
+| `FixedSpan.eventual_height_kernel` | The integral root kernel and its covolume estimate | [HeightKernel.lean](lean/OddZetaCount/HeightKernel.lean) |
+| `Round50.actual_probes` | Integer probes constructed from a cover of the irrational indices | [ProbeAssembly.lean](lean/OddZetaCount/ProbeAssembly.lean) |
+| `Round50.original_counting` | Unconditional strict lower bound with coefficient $1.730833924012$ | [OriginalCounting.lean](lean/OddZetaCount/OriginalCounting.lean) |
 | `RankAllocation.cap_rank_loss` | Finite loss bound for cap scales given the support and price conditions | [RankAllocation.lean](lean/OddZetaCount/RankAllocation.lean) |
 | `Round50.counting_of_feasibleBound`, `fifteenPrime_counting_of_feasibleBound` | Transfer from the stated finite-scale estimate to the two sharp count bounds | [CountingTransfer.lean](lean/OddZetaCount/CountingTransfer.lean) |
 | `fifteenPrime_counting_constant_gt_172553601` | Kernel-certified 15-prime constant $(K_{15}-\gamma_{15})(3\pi^2/(16(Z_{15}^2/\gamma_{15}-W)))^{1/3} > 1.72553601$ for $W \ge W_{15}^{\mathrm{lo}}$ with $W< Z_{15}^2/\gamma_{15}$ | [DirectedEuler.lean](lean/OddZetaCount/DirectedEuler.lean) · [MainCountingTheorem.lean](lean/OddZetaCount/MainCountingTheorem.lean) |
