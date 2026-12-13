@@ -48,7 +48,17 @@ The proof derives the finite-dimensional loss estimate from the first hypothesis
 
 The earlier theorem `Round50.counting_of_priceLimits_and_probes` required seventeen individual limits. The [layer argument](../advances/round50/layers.md) proves the necessary inequalities for all fifteen intermediate supports without assuming their exact limits. The unconditional theorem [Round50.eventual_all_clipped](OddZetaCount/ClippedProof.lean) covers every $q\ge4$ with the same cutoff and zero additive error.
 
-The theorem `Round50.counting_of_allocations_and_probes` has three remaining hypotheses. They are the two eventual lower bounds for the greedy and direct allocations at $q=2,3$, and `Round50.RealizesProbes (fun _ => 0)`. The four comparisons in [MaskBill](OddZetaCount/MaskBill.lean) are evaluated by the Lean kernel.
+The theorem `Round50.counting_of_allocations_and_probes` reduces the counting statement to two eventual price lower bounds and the construction of the integer probes. [DirectMass](OddZetaCount/DirectMass.lean) proves the direct lower bound at $q=3$ unconditionally. The remaining work concerns the greedy price at $q=2$ and the construction of the probes.
+
+### Short allocations
+
+At $q=3$ the selected multiples for $m>B/6$ have multipliers in $1,2,3,4,5$. Their exact effect is given by [a piecewise affine tree](OddZetaCount/DirectTree.lean). [DirectIdentity](OddZetaCount/DirectIdentity.lean) identifies this tree with the unweighted price. Its integral averaged over the cap masks exceeds $89/1000$. The total loss from the omitted Euler factors is at most the difference of the masked and true first moments. The margin $0.089+Z_8/3>0.132281$ suffices.
+
+At $q=2$ the [descending recursion](OddZetaCount/GreedyRecurrence.lean) follows from the original fold over the selected scales. The [ten-node interpolant](OddZetaCount/PriceCubic.lean) has a cubic lower bound. [EulerMoments](OddZetaCount/EulerMoments.lean) verifies the three moment comparisons for the actual primes from 23 through 100000 and proves the required weighted table ratio is strictly above one half. [PriceModelTransfer](OddZetaCount/PriceModelTransfer.lean) proves that a faithful tree model and ten rational integral bounds suffice to recover the greedy limit. The integral table by itself cannot discharge those inputs.
+
+### Sliding windows
+
+[ProbeZero](OddZetaCount/ProbeZero.lean) counts zeros of the shifted Cauchy transform. [WindowBasis](OddZetaCount/WindowBasis.lean) gives the finite rational span, including repeated poles. [SlidingKernel](OddZetaCount/SlidingKernel.lean) identifies the signed kernel with the factorial windows. [SlidingSummable](OddZetaCount/SlidingSummable.lean) proves convergence and nonvanishing for the specified numerator data. Its theorem `factorial_row_injective` proves injectivity for integer matrices whose action has the required row formula. The existence and quantitative estimates of those matrices still need to be established.
 
 ## Reproduction
 

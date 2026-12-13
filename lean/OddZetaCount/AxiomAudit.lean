@@ -100,3 +100,12 @@ audit_project_axioms OddZetaCount
 #print axioms OddZetaCount.Round50.Layers.valid9
 #print axioms OddZetaCount.Round50.eventual_all_clipped
 #print axioms OddZetaCount.Round50.counting_of_allocations_and_probes
+#print axioms OddZetaCount.Round50.Direct.directBudget_lower
+#print axioms OddZetaCount.Round50.Direct.eval_price
+#print axioms OddZetaCount.Round50.Direct.eventual_direct
+#print axioms OddZetaCount.PriceCubic.interpolation_moment_bounds
+#print axioms OddZetaCount.PriceCubic.interpolation_weightedTable_above_half
+#print axioms OddZetaCount.PriceCubic.barePrice_recurrence
+#print axioms OddZetaCount.PriceCubic.greedy_of_price_model
+#print axioms OddZetaCount.FixedSpan.ProbeNumerators.exists_nonzero_row
+#print axioms OddZetaCount.FixedSpan.factorial_row_injective
