@@ -16,7 +16,7 @@ Sorting the supports of cancelling rows and applying Möbius inversion reduces t
 
 **Context.** On [12 December 2026](https://github.com/openai/math/blob/main/history.md#december-12-2026), OpenAI released a separate [preprint on algebraic independence of odd zeta values](https://github.com/openai/math/blob/main/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/README.md). Its statement implies $N_s=(s-1)/2$. Our paper studies what the full-grid method achieves independently.
 
-**Lean verification.** [The original full-grid proof](lean/OddZetaCount/OriginalCounting.lean) establishes the displayed strict bound for the actual count. The theorem `OddZetaCount.Round50.original_counting` has no hypotheses. Its [proof map](lean/README.md) traces the calculation from the arithmetic of the selected scales to the determinant contradiction.
+**Lean verification.** [The original full-grid proof](lean/OddZetaCount/OriginalCounting.lean) establishes the displayed strict bound for the actual count. The theorem `OddZetaCount.Round50.original_counting` has no hypotheses. The [expanded statement](lean/OddZetaCount/ExplicitCount.lean) writes out the count using Mathlib’s `riemannZeta` and `Irrational`. Its [proof map](lean/README.md) traces the calculation from the arithmetic of the selected scales to the determinant contradiction.
 
 ## Independent verification of the numerical conclusions
 
@@ -85,6 +85,8 @@ The [main library](lean/OddZetaCount.lean) uses Lean 4.34.0-rc2, a pinned Mathli
 | `Round50.all_prices`, `Round50.loss_unconditional` | All support sizes, with zero additive error for sufficiently large cutoffs | [AllPrices.lean](lean/OddZetaCount/AllPrices.lean) |
 | `FixedSpan.eventual_height_kernel` | The integral root kernel and its covolume estimate | [HeightKernel.lean](lean/OddZetaCount/HeightKernel.lean) |
 | `Round50.actual_probes` | Integer probes constructed from a cover of the irrational indices | [ProbeAssembly.lean](lean/OddZetaCount/ProbeAssembly.lean) |
+| `Round50.realizes_probes`, `Round50.original_feasible` | Full realization and feasibility for every prescribed fixed ratio | [AllProbes.lean](lean/OddZetaCount/AllProbes.lean) |
+| `Round50.odd_cutoff_explicit` | Bound for every sufficiently large odd cutoff, with the irrationality predicate written out | [ExplicitCount.lean](lean/OddZetaCount/ExplicitCount.lean) |
 | `Round50.original_counting` | Unconditional strict lower bound with coefficient $1.730833924012$ | [OriginalCounting.lean](lean/OddZetaCount/OriginalCounting.lean) |
 | `RankAllocation.cap_rank_loss` | Finite loss bound for cap scales given the support and price conditions | [RankAllocation.lean](lean/OddZetaCount/RankAllocation.lean) |
 | `Round50.counting_of_feasibleBound`, `fifteenPrime_counting_of_feasibleBound` | Transfer from the stated finite-scale estimate to the two sharp count bounds | [CountingTransfer.lean](lean/OddZetaCount/CountingTransfer.lean) |

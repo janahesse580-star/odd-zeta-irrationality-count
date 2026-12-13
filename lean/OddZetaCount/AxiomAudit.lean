@@ -133,3 +133,13 @@ audit_project_axioms OddZetaCount
 #print axioms OddZetaCount.Round50.original_counting
 #print axioms OddZetaCount.Round50.original_counting_le
 #print axioms OddZetaCount.Round50.original_counting_172553601
+#print axioms OddZetaCount.kernel_strips
+#print axioms OddZetaCount.semicircle_mean
+#print axioms OddZetaCount.fixedSpanF_lt_pi_sq_div_eight
+#print axioms OddZetaCount.FixedSpan.spanGain_limit
+#print axioms OddZetaCount.FixedSpan.dominant_window
+#print axioms OddZetaCount.Round50.realizes_probes
+#print axioms OddZetaCount.Round50.original_probe_construction
+#print axioms OddZetaCount.Round50.original_feasible
+#print axioms OddZetaCount.Round50.counting_via_full_probes
+#print axioms OddZetaCount.Round50.odd_cutoff_explicit

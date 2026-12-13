@@ -48,6 +48,12 @@ $$
 4. [KernelExistence](OddZetaCount/KernelExistence.lean) produces an injective integer matrix. [WindowUniform](OddZetaCount/WindowUniform.lean) controls the triangular row operations. [WindowSum](OddZetaCount/WindowSum.lean) bounds the logarithmic row sum by a finite telescoping argument. [RowSize](OddZetaCount/RowSize.lean) and [ExtraCost](OddZetaCount/ExtraCost.lean) include the arithmetic factors, rank defect and factorial cost.
 5. [ProbeAssembly](OddZetaCount/ProbeAssembly.lean) applies the three bounds at the same $n$ with common normalization $(sn\tau)^2$. The strict margin contradicts [the determinant inequality](OddZetaCount/ProbeTransfer.lean). The original proof has no dependency on the independent project or on the output of the numerical scripts.
 
+### Every fixed ratio
+
+[AllProbes](OddZetaCount/AllProbes.lean) also proves the general statement `Round50.RealizesProbes (fun _ => 0)` from the earlier formulation. Its proof constructs probes for every positive $\beta$, including values outside the range of the final counting argument. [StrictSpan](OddZetaCount/StrictSpan.lean) bounds the limiting gain strictly below $\pi^2/8$ at each fixed $0<r<1$. The proof integrates over two strips and uses the mean of the logarithmic semicircle profile. [SpanExactLimit](OddZetaCount/SpanExactLimit.lean) controls the finite-span error. [DominatingSpan](OddZetaCount/DominatingSpan.lean) selects a longer integer window with at least the prescribed gain and no greater cost.
+
+This gives `original_probe_construction` and `original_feasible`. The earlier reduction therefore also yields the count unconditionally through `counting_via_full_probes`. The two derivations share the same integral root lattice and probe estimates. [ExplicitCount](OddZetaCount/ExplicitCount.lean) states the bound for all sufficiently large odd cutoffs, spelling out the set of irrational values directly in the theorem type.
+
 ### Uniform bound and the finite list
 
 [PriceLimits](OddZetaCount/PriceLimits.lean) proves the large-support estimate independently of any price-limit assumptions. It uses a [gap in the possible support sizes](OddZetaCount/StrongPoint.lean), a [triangular sum](OddZetaCount/SmallWeight.lean), a [count of scales in a terminal band](OddZetaCount/ScaleDifference.lean) and the [normalized weight limit](OddZetaCount/StrongSum.lean). See the [mathematical note](../advances/round50/large-support.md) for the proof.
@@ -81,6 +87,9 @@ The [axiom audit](OddZetaCount/AxiomAudit.lean) checks every declaration in the 
 
 ~~~lean
 #check OddZetaCount.Round50.original_counting
+#check OddZetaCount.Round50.odd_cutoff_explicit
+#print axioms OddZetaCount.Round50.realizes_probes
+#print axioms OddZetaCount.Round50.odd_cutoff_explicit
 #print axioms OddZetaCount.Round50.original_counting
 #print axioms OddZetaCount.Round50.original_counting_172553601
 ~~~

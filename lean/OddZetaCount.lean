@@ -177,3 +177,10 @@ import OddZetaCount.DegreeChoice
 import OddZetaCount.ExtraCost
 import OddZetaCount.ProbeAssembly
 import OddZetaCount.OriginalCounting
+import OddZetaCount.KernelStrips
+import OddZetaCount.SpanExactLimit
+import OddZetaCount.SemicircleMean
+import OddZetaCount.StrictSpan
+import OddZetaCount.DominatingSpan
+import OddZetaCount.AllProbes
+import OddZetaCount.ExplicitCount
