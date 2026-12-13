@@ -24,7 +24,7 @@ The [independent Lean proof](independent/) uses the pinned OpenAI odd-zeta theor
 
 ## Uniform support refinement
 
-Lean now proves the required loss bound simultaneously for **every support size $q\ge4$**, using a single cutoff independent of $q$. The [layer argument](advances/round50/layers.md) handles the fifteen intermediate sizes with four rational checks. The [large-support argument](advances/round50/large-support.md) handles all larger sizes. The coefficient is unchanged. See the [formalization map](lean/README.md) for the precise remaining hypotheses of the original counting argument.
+The [original-method Lean project](lean/README.md) proves all three allocation estimates, including the actual greedy prices at $q=2$. In particular [all_prices and loss_unconditional](lean/OddZetaCount/AllPrices.lean) have no remaining price or asymptotic hypotheses. The order and coefficient are unchanged. The analytic construction and estimates of the probes are still needed for the original counting proof.
 
 ## Main Manuscripts
 

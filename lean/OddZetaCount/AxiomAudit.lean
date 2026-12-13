@@ -109,3 +109,11 @@ audit_project_axioms OddZetaCount
 #print axioms OddZetaCount.PriceCubic.greedy_of_price_model
 #print axioms OddZetaCount.FixedSpan.ProbeNumerators.exists_nonzero_row
 #print axioms OddZetaCount.FixedSpan.factorial_row_injective
+#print axioms OddZetaCount.PriceCubic.Cells.model_faithful
+#print axioms OddZetaCount.PriceCubic.Cells.ten_integrals
+#print axioms OddZetaCount.PriceCubic.Cells.eventual_greedy
+#print axioms OddZetaCount.Round50.all_prices
+#print axioms OddZetaCount.Round50.loss_unconditional
+#print axioms OddZetaCount.Round50.counting_from_probes
+#print axioms OddZetaCount.Round50.rank_window
+#print axioms OddZetaCount.FixedSpan.fullGrid_integer_matrix
