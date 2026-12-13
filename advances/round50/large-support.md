@@ -2,6 +2,8 @@
 
 This note simplifies the large-support estimate in Section 4 of the [Round 50 paper](round50.md). The earlier proof uses a separate integral calculation through support size 63. Here only sizes 4 through 18 require that step. The bound below holds with zero additive error for every sufficiently large scale cutoff. One cutoff works simultaneously for all integers $q\ge19$.
 
+**Update.** The [layer argument](layers.md) now covers all fifteen intermediate sizes. The reduction below explains the earlier step.
+
 Let $S_B$ be the eight-prime cap with $c=396157/10^6$. For $m\in S_B$, put $w_m=\varphi(m)/B$. Let $t_m$ be the number of multiples of $m$ in $S_B$ and $z_B=\sum_{m\in S_B}w_m$. We prove
 
 $$

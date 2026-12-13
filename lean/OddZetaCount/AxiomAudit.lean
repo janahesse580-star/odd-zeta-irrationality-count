@@ -94,3 +94,9 @@ audit_project_axioms OddZetaCount
 #print axioms OddZetaCount.Round50.eventual_large_support
 #print axioms OddZetaCount.Round50.PriceLimits.eventual_prices
 #print axioms OddZetaCount.Round50.counting_of_priceLimits_and_probes
+#print axioms OddZetaCount.Round50.support_half
+#print axioms OddZetaCount.Round50.Layers.bill_limit
+#print axioms OddZetaCount.Round50.Layers.clipped_le_bill
+#print axioms OddZetaCount.Round50.Layers.valid9
+#print axioms OddZetaCount.Round50.eventual_all_clipped
+#print axioms OddZetaCount.Round50.counting_of_allocations_and_probes

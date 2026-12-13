@@ -46,7 +46,9 @@ The proof derives the finite-dimensional loss estimate from the first hypothesis
 
 [PriceLimits](OddZetaCount/PriceLimits.lean) proves the large-support estimate independently of any price-limit assumptions. It uses a [gap in the possible support sizes](OddZetaCount/StrongPoint.lean), a [triangular sum](OddZetaCount/SmallWeight.lean), a [count of scales in a terminal band](OddZetaCount/ScaleDifference.lean) and the [normalized weight limit](OddZetaCount/StrongSum.lean). See the [mathematical note](../advances/round50/large-support.md) for the proof.
 
-The final transfer theorem is `Round50.counting_of_priceLimits_and_probes`. Its two inputs are the seventeen strict comparisons in `Round50.PriceLimits` (two allocation totals, and the fifteen clipped-loss limits for $4\le q\le18$) and `Round50.RealizesProbes (fun _ => 0)`. These input types are part of the theorem, so they are visible even when the axiom audit succeeds.
+The earlier theorem `Round50.counting_of_priceLimits_and_probes` required seventeen individual limits. The [layer argument](../advances/round50/layers.md) proves the necessary inequalities for all fifteen intermediate supports without assuming their exact limits. The unconditional theorem [Round50.eventual_all_clipped](OddZetaCount/ClippedProof.lean) covers every $q\ge4$ with the same cutoff and zero additive error.
+
+The theorem `Round50.counting_of_allocations_and_probes` has three remaining hypotheses. They are the two eventual lower bounds for the greedy and direct allocations at $q=2,3$, and `Round50.RealizesProbes (fun _ => 0)`. The four comparisons in [MaskBill](OddZetaCount/MaskBill.lean) are evaluated by the Lean kernel.
 
 ## Reproduction
 

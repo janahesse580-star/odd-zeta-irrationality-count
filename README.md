@@ -24,7 +24,7 @@ The [independent Lean proof](independent/) uses the pinned OpenAI odd-zeta theor
 
 ## Uniform support refinement
 
-The [support bound](advances/round50/large-support.md) removes every support size $q\ge19$ from the list of required numerical comparisons. [Lean proves](lean/OddZetaCount/PriceLimits.lean) that the loss is at most $z_B/q$ for all sufficiently large $B$ with a single cutoff independent of $q$. The coefficient is unchanged. The original proof still requires seventeen individual limits and the probe construction.
+Lean now proves the required loss bound simultaneously for **every support size $q\ge4$**, using a single cutoff independent of $q$. The [layer argument](advances/round50/layers.md) handles the fifteen intermediate sizes with four rational checks. The [large-support argument](advances/round50/large-support.md) handles all larger sizes. The coefficient is unchanged. See the [formalization map](lean/README.md) for the precise remaining hypotheses of the original counting argument.
 
 ## Main Manuscripts
 
